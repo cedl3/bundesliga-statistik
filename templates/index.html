@@ -1,0 +1,43 @@
+{% extends "base.html" %}{% import "macros.html" as M with context %}
+{% block title %}Aktuelle Saison {{ M.seasonfmt(current) }}{% endblock %}
+{% block content %}
+<h1>Luftpistole Bundesliga <span class="muted">{{ M.seasonfmt(current) }}</span></h1>
+<p class="lede">Tabellen, Ergebnisse und Statistiken aus {{ seasons|length }} Saisons DSB-Bundesliga.{% if last_day %} Gespielt bis einschließlich {{ last_day }}. Wettkampftag.{% endif %}</p>
+
+<div class="grid2">
+{% for lt in leagues if lt.tier == 1 %}
+<section class="card">
+  <h2>{{ M.L(lt.season, lt.slug, lt.name) }}</h2>
+  {{ M.table(lt) }}
+</section>
+{% endfor %}
+</div>
+
+<section class="card">
+<h2>Nord gegen Süd <span class="muted">· Saison {{ M.seasonfmt(current) }}</span></h2>
+{% include "nordsued.html" %}
+</section>
+
+<div class="grid2">
+<section class="card">
+<h2>Beste Einzelergebnisse</h2>
+{% set rows = summary.top_results[:10] %}{% include "results_table.html" %}
+</section>
+<section class="card">
+<h2>Bester Schnitt (1. BL)</h2>
+<p class="muted small">Mindestens {{ MIN_DUELS_SEASON }} Duelle.</p>
+<table class="data"><thead><tr><th>#</th><th>Schütze</th><th>Verein</th><th class="num">Duelle</th><th class="num">S:N</th><th class="num">Schnitt</th></tr></thead><tbody>
+{% for r in summary.top_avg[:10] %}<tr><td class="num muted">{{ loop.index }}</td><td>{{ M.P(r.pk) }}</td><td>{{ M.T(r.tk, r.team) }}</td><td class="num">{{ r.n }}</td><td class="num">{{ r.wins }}:{{ r.losses }}</td><td class="num strong">{{ r.avg|de(2) }}</td></tr>{% endfor %}
+</tbody></table>
+</section>
+</div>
+
+<section class="card">
+<h2>2. Bundesliga</h2>
+<div class="grid3">
+{% for lt in leagues if lt.tier == 2 %}
+<div><h3>{{ M.L(lt.season, lt.slug, lt.name) }}</h3>{{ M.table(lt, compact=True) }}</div>
+{% endfor %}
+</div>
+</section>
+{% endblock %}

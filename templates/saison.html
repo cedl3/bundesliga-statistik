@@ -1,0 +1,34 @@
+{% extends "base.html" %}{% import "macros.html" as M with context %}
+{% block title %}Saison {{ M.seasonfmt(s) }}{% endblock %}
+{% block content %}
+<p class="crumbs"><a href="{{ base }}saisons.html">Alle Saisons</a></p>
+<h1>Saison {{ M.seasonfmt(s) }}</h1>
+<p class="pills">{% for lt in leagues %}{{ M.L(lt.season, lt.slug, lt.name) }}{% endfor %}</p>
+<div class="grid2">
+{% for lt in leagues if lt.tier == 1 %}<section class="card"><h2>{{ M.L(lt.season, lt.slug, lt.name) }}</h2>{{ M.table(lt) }}</section>{% endfor %}
+</div>
+<section class="card"><h2>Nord gegen Süd</h2>{% include "nordsued.html" %}</section>
+<div class="grid2">
+<section class="card"><h2>Saisonbestleistungen Einzel</h2>{% set rows = sm.top_results %}{% include "results_table.html" %}</section>
+<section class="card"><h2>Beste Mannschaftsergebnisse</h2>
+<table class="data"><thead><tr><th class="num">Ringe</th><th>Verein</th><th>Gegner</th><th>WK</th></tr></thead><tbody>
+{% for r in sm.top_teams %}<tr><td class="num strong">{{ r.total }}</td><td>{{ M.T(r.tk, r.team) }}</td><td class="small">{{ M.T(r.opp|tkey, r.opp) }}</td><td class="small muted">{{ M.L(r.m.season, r.m.league, r.m.league_name) }}, WK {{ r.m.day }}</td></tr>{% endfor %}
+</tbody></table></section>
+</div>
+<div class="grid2">
+<section class="card"><h2>Bester Schnitt 1. Bundesliga</h2><p class="muted small">Mindestens {{ MIN_DUELS_SEASON }} Duelle.</p>
+<table class="data"><thead><tr><th>#</th><th>Schütze</th><th>Verein</th><th class="num">Duelle</th><th class="num">S:N</th><th class="num">Schnitt</th></tr></thead><tbody>
+{% for r in sm.top_avg %}<tr><td class="num muted">{{ loop.index }}</td><td>{{ M.P(r.pk) }}</td><td>{{ M.T(r.tk, r.team) }} <span class="muted small">{{ r.league_name.split()[-1] }}</span></td><td class="num">{{ r.n }}</td><td class="num">{{ r.wins }}:{{ r.losses }}</td><td class="num strong">{{ r.avg|de(2) }}</td></tr>{% endfor %}
+</tbody></table></section>
+<section class="card"><h2>Längste Siegesserien</h2>
+<table class="data"><thead><tr><th>Schütze</th><th>Verein</th><th class="num">Siege am Stück</th><th class="num">Bilanz</th></tr></thead><tbody>
+{% for r in sm.top_streak %}<tr><td>{{ M.P(r.pk) }}</td><td>{{ M.T(r.tk, r.team) }}</td><td class="num strong">{{ r.streak }}</td><td class="num">{{ r.wins }}:{{ r.losses }}</td></tr>{% endfor %}
+</tbody></table>
+{% if sm.unbeaten %}<h3>Ungeschlagen (min. {{ MIN_DUELS_SEASON }} Duelle)</h3><p>{% for r in sm.unbeaten %}{{ M.P(r.pk) }} ({{ r.wins }}:0){% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+</section>
+</div>
+<section class="card"><h2>Bester Schnitt 2. Bundesliga</h2>
+<table class="data"><thead><tr><th>#</th><th>Schütze</th><th>Verein</th><th>Liga</th><th class="num">Duelle</th><th class="num">Schnitt</th></tr></thead><tbody>
+{% for r in sm.top_avg_2 %}<tr><td class="num muted">{{ loop.index }}</td><td>{{ M.P(r.pk) }}</td><td>{{ M.T(r.tk, r.team) }}</td><td class="small muted">{{ r.league_name }}</td><td class="num">{{ r.n }}</td><td class="num strong">{{ r.avg|de(2) }}</td></tr>{% endfor %}
+</tbody></table></section>
+{% endblock %}

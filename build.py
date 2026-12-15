@@ -1,0 +1,596 @@
+#!/usr/bin/env python3
+"""Erzeugt die statische Website aus data/seasons/*.json nach site/.
+
+Aufruf: python3 build.py
+"""
+import json
+import re
+import shutil
+import unicodedata
+from collections import defaultdict
+from pathlib import Path
+
+from jinja2 import Environment, FileSystemLoader, select_autoescape
+
+ROOT = Path(__file__).resolve().parent
+DATA = ROOT / "data" / "seasons"
+OUT = ROOT / "site"
+MIN_VALID = 300      # Ergebnisse darunter (Abbruch, Nichtantritt) zählen nicht in Schnitte
+MIN_DUELS_LIFE = 30  # Mindestduelle für ewige Bestenliste
+MIN_DUELS_SEASON = 5
+
+
+# ---------------------------------------------------------------- Helpers
+def slugify(s):
+    s = s.lower().replace("ä", "ae").replace("ö", "oe").replace("ü", "ue").replace("ß", "ss")
+    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", "-", s).strip("-") or "x"
+
+
+def person_key(name):
+    n = re.sub(r"\s+", " ", name.strip())
+    n = re.sub(r"\s*,\s*", ", ", n)
+    return slugify(n)
+
+
+def team_key(name):
+    n = name.lower()
+    n = re.sub(r"\bv\.\s*", "von ", n)
+    n = re.sub(r"\be\.\s*v\.?", "", n)
+    n = n.replace("-", " ")
+    return slugify(n)
+
+
+def de(x, nd=1):
+    if x is None:
+        return "–"
+    s = f"{x:,.{nd}f}"
+    return s.replace(",", "X").replace(".", ",").replace("X", ".")
+
+
+def de_date(iso):
+    if not iso:
+        return ""
+    y, m, d = iso.split("-")
+    return f"{d}.{m}.{y}"
+
+
+def avg(vals):
+    vals = [v for v in vals if v is not None and v >= MIN_VALID]
+    return sum(vals) / len(vals) if vals else None
+
+
+def longest_streak(results):
+    """results: Liste von (bool, record) chronologisch -> (länge, start_rec, end_rec, aktuell)."""
+    best, cur, start, bstart, bend = 0, 0, None, None, None
+    for win, rec in results:
+        if win:
+            cur += 1
+            if cur == 1:
+                start = rec
+            if cur > best:
+                best, bstart, bend = cur, start, rec
+        else:
+            cur = 0
+    return best, bstart, bend, cur
+
+
+# ---------------------------------------------------------------- Laden
+def load():
+    seasons = []
+    for f in sorted(DATA.glob("*.json")):
+        seasons.append(json.loads(f.read_text(encoding="utf-8")))
+    return seasons
+
+
+def compute_table(lg):
+    t = {}
+    for d in lg["matchdays"]:
+        for m in d["matches"]:
+            for side in ("home", "away"):
+                t.setdefault(m[side], {"team": m[side], "ind": [0, 0], "pts": [0, 0], "rings": 0, "n": 0})
+            if not m["played"]:
+                continue
+            h, a = t[m["home"]], t[m["away"]]
+            hp, ap = m["home_points"] or 0, m["away_points"] or 0
+            h["ind"][0] += hp; h["ind"][1] += ap
+            a["ind"][0] += ap; a["ind"][1] += hp
+            hw = 2 if hp > ap else 0
+            aw = 2 if ap > hp else 0
+            h["pts"][0] += hw; h["pts"][1] += aw
+            a["pts"][0] += aw; a["pts"][1] += hw
+            h["n"] += 1; a["n"] += 1
+            h["rings"] += m["home_total"] or 0
+            a["rings"] += m["away_total"] or 0
+    rows = sorted(t.values(), key=lambda r: (-r["pts"][0], r["pts"][1], -(r["ind"][0] - r["ind"][1]), -r["rings"]))
+    for i, r in enumerate(rows, 1):
+        r["rank"] = i
+    return rows
+
+
+def build_model(seasons):
+    duels = []       # eine Zeile pro Schütze und Duell
+    matches = []     # eine Zeile pro Begegnung
+    team_names = {}  # key -> letzter Name
+    roster = {}      # person_key -> Kaderinfo (live)
+    league_tables = {}
+    seq = 0
+    for si, sd in enumerate(seasons):
+        s = sd["season"]
+        for slug, lg in sd["leagues"].items():
+            table = compute_table(lg)
+            if lg.get("table"):  # Live-Tabelle der DSB-Seite bevorzugen
+                live = {r["team"]: r for r in lg["table"]}
+                for r in table:
+                    lr = live.get(r["team"])
+                    if lr and lr["team_points"][0] is not None:
+                        r["rank"] = lr["rank"]
+                        r["pts"] = lr["team_points"]
+                        r["ind"] = lr["ind_points"]
+                table.sort(key=lambda r: r["rank"])
+            for r in table:
+                r["key"] = team_key(r["team"])
+            league_tables[(s, slug)] = {**{k: lg[k] for k in ("name", "tier", "group", "slug")},
+                                        "season": s, "table": table, "matchdays": lg["matchdays"]}
+            for club_team, club in (lg.get("clubs") or {}).items():
+                for p in club.get("roster", []):
+                    parts = p["display"].split()
+                    roster.setdefault(slugify(p["display"]), {**p, "club_team": club_team, "website": club.get("website")})
+            for d in lg["matchdays"]:
+                for m in d["matches"]:
+                    seq += 1
+                    hk, ak = team_key(m["home"]), team_key(m["away"])
+                    team_names[hk] = m["home"]
+                    team_names[ak] = m["away"]
+                    mrec = {"seq": seq, "season": s, "si": si, "league": slug, "league_name": lg["name"],
+                            "tier": lg["tier"], "group": lg["group"], "day": d["day"], "date": d["date"],
+                            **{k: m[k] for k in ("home", "away", "home_total", "away_total",
+                                                  "home_points", "away_points", "played", "duels")},
+                            "hk": hk, "ak": ak}
+                    matches.append(mrec)
+                    for du in m["duels"]:
+                        for side, other, tk, ok, tn, on in (("home", "away", hk, ak, m["home"], m["away"]),
+                                                            ("away", "home", ak, hk, m["away"], m["home"])):
+                            me, op = du[side], du[other]
+                            if not me["name"]:
+                                continue
+                            duels.append({
+                                "seq": seq, "season": s, "si": si, "league": slug, "league_name": lg["name"],
+                                "tier": lg["tier"], "group": lg["group"], "day": d["day"], "date": d["date"],
+                                "pos": du["pos"], "name": me["name"], "pk": person_key(me["name"]),
+                                "team": tn, "tk": tk, "opp_team": on, "otk": ok,
+                                "opp": op["name"], "opk": person_key(op["name"]) if op["name"] else None,
+                                "total": me["total"], "opp_total": op["total"],
+                                "win": me["point"] == 1, "point": me["point"],
+                                "shootoff": me["shootoff"], "opp_shootoff": op["shootoff"],
+                                "series": me["series"], "home": side == "home",
+                            })
+    return duels, matches, team_names, roster, league_tables
+
+
+# ---------------------------------------------------------------- Statistiken
+def shooter_stats(dl):
+    dl = sorted(dl, key=lambda r: r["seq"])
+    vals = [r["total"] for r in dl]
+    wins = sum(r["win"] for r in dl)
+    streak, s0, s1, cur = longest_streak([(r["win"], r) for r in dl])
+    so = [r for r in dl if r["shootoff"] is not None or r["opp_shootoff"] is not None]
+    best = max(dl, key=lambda r: r["total"] or 0)
+    valid = [v for v in vals if v and v >= MIN_VALID]
+    return {
+        "n": len(dl), "wins": wins, "losses": len(dl) - wins,
+        "winpct": 100 * wins / len(dl) if dl else 0,
+        "avg": avg(vals), "best": best["total"], "best_rec": best,
+        "worst": min(valid) if valid else None,
+        "n390": sum(1 for v in vals if v and v >= 390), "n385": sum(1 for v in vals if v and v >= 385),
+        "streak": streak, "streak_from": s0, "streak_to": s1, "cur_streak": cur,
+        "so_n": len(so), "so_w": sum(r["win"] for r in so),
+        "first": dl[0]["season"], "last": dl[-1]["season"],
+        "seasons": sorted({r["season"] for r in dl}),
+    }
+
+
+def build_stats(duels, matches, team_names, league_tables, seasons_list):
+    by_person = defaultdict(list)
+    for r in duels:
+        by_person[r["pk"]].append(r)
+    persons = {}
+    for pk, dl in by_person.items():
+        dl.sort(key=lambda r: r["seq"])
+        names = defaultdict(int)
+        for r in dl:
+            names[r["name"]] += 1
+        st = shooter_stats(dl)
+        st["pk"] = pk
+        st["name"] = max(names, key=names.get)
+        st["teams"] = list(dict.fromkeys(r["team"] for r in reversed(dl)))
+        st["team_keys"] = list(dict.fromkeys(r["tk"] for r in reversed(dl)))
+        st["last_team"] = dl[-1]["team"]
+        st["last_tk"] = dl[-1]["tk"]
+        st["tier1_n"] = sum(1 for r in dl if r["tier"] == 1)
+        st["tier1_avg"] = avg([r["total"] for r in dl if r["tier"] == 1])
+        per = defaultdict(list)
+        for r in dl:
+            per[(r["season"], r["league"])].append(r)
+        st["per_season"] = []
+        for (s, lgs), rl in sorted(per.items()):
+            ss = shooter_stats(rl)
+            ss.update(season=s, league=lgs, league_name=rl[0]["league_name"], team=rl[-1]["team"], tk=rl[-1]["tk"])
+            st["per_season"].append(ss)
+        # Schwelle passend zum Niveau: nächste 5er-Marke über dem eigenen Schnitt
+        a = st["avg"] or 0
+        st["thr"] = int(a // 5) * 5 + 5
+        st["n_thr"] = sum(1 for r in dl if (r["total"] or 0) >= st["thr"])
+        st["n_thr2"] = sum(1 for r in dl if (r["total"] or 0) >= st["thr"] + 5)
+        st["duels"] = dl
+        persons[pk] = st
+    return persons
+
+
+def season_summary(season, duels, matches, persons):
+    sd = [r for r in duels if r["season"] == season]
+    sm = [m for m in matches if m["season"] == season and m["played"]]
+    out = {"season": season, "groups": []}
+    # Nord/Süd-Vergleich 1. BL
+    for grp in ("Nord", "Süd"):
+        g = [r for r in sd if r["tier"] == 1 and r["group"] == grp]
+        gm = [m for m in sm if m["tier"] == 1 and m["group"] == grp]
+        if not g:
+            continue
+        totals = [m["home_total"] for m in gm if m["home_total"]] + [m["away_total"] for m in gm if m["away_total"]]
+        totals = [t for t in totals if t >= 5 * MIN_VALID]
+        best = max(g, key=lambda r: r["total"] or 0)
+        bestteam = max(gm, key=lambda m: max(m["home_total"] or 0, m["away_total"] or 0)) if gm else None
+        so = [r for r in g if r["home"] and (r["shootoff"] is not None or r["opp_shootoff"] is not None)]
+        homewins = sum(1 for m in gm if (m["home_points"] or 0) > (m["away_points"] or 0))
+        out["groups"].append({
+            "group": grp, "duels": len(g) // 2, "matches": len(gm), "avg": avg([r["total"] for r in g]),
+            "team_avg": sum(totals) / len(totals) if totals else None,
+            "n390": sum(1 for r in g if (r["total"] or 0) >= 390),
+            "n385": sum(1 for r in g if (r["total"] or 0) >= 385),
+            "best": best, "best_team": bestteam,
+            "best_team_total": max(bestteam["home_total"] or 0, bestteam["away_total"] or 0) if bestteam else None,
+            "best_team_name": (bestteam["home"] if (bestteam["home_total"] or 0) >= (bestteam["away_total"] or 0) else bestteam["away"]) if bestteam else None,
+            "shootoffs": len(so),
+            "home_pct": 100 * homewins / len(gm) if gm else None,
+            "clean": sum(1 for m in gm if {m["home_points"], m["away_points"]} == {5, 0}),
+        })
+    # Bestleistungen
+    valid = [r for r in sd if r["total"]]
+    out["top_results"] = sorted(valid, key=lambda r: (-r["total"], r["seq"]))[:15]
+    teamres = []
+    for m in sm:
+        for side, tk in (("home", "hk"), ("away", "ak")):
+            if m[f"{side}_total"]:
+                teamres.append({"team": m[side], "tk": m[tk], "total": m[f"{side}_total"], "m": m,
+                                "opp": m["away" if side == "home" else "home"]})
+    out["top_teams"] = sorted(teamres, key=lambda r: -r["total"])[:10]
+    per = defaultdict(list)
+    for r in sd:
+        per[r["pk"]].append(r)
+    rows = []
+    for pk, rl in per.items():
+        st = shooter_stats(rl)
+        if st["n"] >= MIN_DUELS_SEASON and st["avg"]:
+            rows.append({**st, "pk": pk, "name": persons[pk]["name"], "team": rl[-1]["team"], "tk": rl[-1]["tk"],
+                         "league_name": rl[-1]["league_name"], "tier": rl[-1]["tier"]})
+    out["top_avg"] = sorted([r for r in rows if r["tier"] == 1], key=lambda r: -r["avg"])[:20]
+    out["top_avg_2"] = sorted([r for r in rows if r["tier"] == 2], key=lambda r: -r["avg"])[:10]
+    out["unbeaten"] = sorted([r for r in rows if r["losses"] == 0], key=lambda r: -r["n"])
+    out["top_streak"] = sorted(rows, key=lambda r: (-r["streak"], -r["avg"]))[:10]
+    return out
+
+
+def team_streaks(matches):
+    by_team = defaultdict(list)
+    for m in sorted(matches, key=lambda m: m["seq"]):
+        if not m["played"]:
+            continue
+        hw = (m["home_points"] or 0) > (m["away_points"] or 0)
+        by_team[m["hk"]].append((hw, m))
+        by_team[m["ak"]].append((not hw, m))
+    out = []
+    for tk, res in by_team.items():
+        n, s0, s1, cur = longest_streak(res)
+        out.append({"tk": tk, "streak": n, "from": s0, "to": s1, "cur": cur})
+    return sorted(out, key=lambda r: -r["streak"])
+
+
+# ---------------------------------------------------------------- Charts (SVG)
+def line_chart(series, labels, width=720, height=260, ylabel="", fmt=lambda v: de(v, 1)):
+    """series: [(name, css_var, [werte|None])]. Einfache Linien mit Hover-Punkten."""
+    vals = [v for _, _, vs in series for v in vs if v is not None]
+    if not vals:
+        return ""
+    lo, hi = min(vals), max(vals)
+    pad = max(1.0, (hi - lo) * 0.15)
+    lo, hi = lo - pad, hi + pad
+    L, R, T, B = 48, 16, 16, 34
+    W, H = width - L - R, height - T - B
+    n = len(labels)
+    x = lambda i: L + (W * i / (n - 1) if n > 1 else W / 2)  # noqa: E731
+    y = lambda v: T + H - (v - lo) / (hi - lo) * H  # noqa: E731
+    parts = [f'<svg class="chart" viewBox="0 0 {width} {height}" role="img" aria-label="{ylabel}">']
+    # Gitter
+    import math
+    step = 10 ** math.floor(math.log10(max(hi - lo, 1e-9)))
+    if (hi - lo) / step < 4:
+        step /= 2
+    v = math.ceil(lo / step) * step
+    while v <= hi:
+        parts.append(f'<line class="grid" x1="{L}" x2="{L + W}" y1="{y(v):.1f}" y2="{y(v):.1f}"/>'
+                     f'<text class="axis" x="{L - 6}" y="{y(v) + 4:.1f}" text-anchor="end">{fmt(v) if step < 1 else de(v, 0)}</text>')
+        v += step
+    every = max(1, math.ceil(n / 10))
+    for i, lab in enumerate(labels):
+        if i % every == 0 or i == n - 1:
+            parts.append(f'<text class="axis" x="{x(i):.1f}" y="{height - 10}" text-anchor="middle">{lab}</text>')
+    for name, var, vs in series:
+        segs, cur = [], []
+        for i, v in enumerate(vs):
+            if v is None:
+                if cur:
+                    segs.append(cur)
+                cur = []
+            else:
+                cur.append(f"{x(i):.1f},{y(v):.1f}")
+        if cur:
+            segs.append(cur)
+        for sg in segs:
+            parts.append(f'<polyline fill="none" stroke="var({var})" stroke-width="2" points="{" ".join(sg)}"/>')
+        for i, v in enumerate(vs):
+            if v is not None:
+                tip = f"{name + ' · ' if len(series) > 1 else ''}{labels[i]}: {fmt(v)}"
+                parts.append(f'<circle class="pt" cx="{x(i):.1f}" cy="{y(v):.1f}" r="4" fill="var({var})" '
+                             f'stroke="var(--surface)" stroke-width="2" data-tip="{tip}"/>')
+    parts.append("</svg>")
+    return "".join(parts)
+
+
+def histogram_block(groups, hid, title="Ergebnisverteilung"):
+    """groups: Liste (label, [ringe]) – erste Gruppe wird angezeigt. 5er-Schritte, gemeinsame Achse."""
+    groups = [(lab, [v for v in vals if v and v >= MIN_VALID]) for lab, vals in groups]
+    groups = [(lab, vals) for lab, vals in groups if vals]
+    if not groups:
+        return ""
+    allv = [v for _, vals in groups for v in vals]
+    lo, hi = (min(allv) // 5) * 5, max((max(allv) // 5) * 5, 390)
+    lo = min(lo, hi - 30)  # mindestens 7 Klassen, damit kleine Stichproben vergleichbar bleiben
+    bins = list(range(lo, hi + 5, 5))
+    width, L, R, T = 720, 40, 8, 14
+    B = 26 if (width - L - R) / len(bins) >= 52 else 48
+    height = 190 + B
+    W, H = width - L - R, height - T - B
+    bw = W / len(bins)
+    every = max(1, round(len(bins) / 12))
+    out = [f'<div class="hist" id="{hid}">']
+    if len(groups) > 1:
+        out.append(f'<select class="hsel" aria-label="Saison wählen" data-target="{hid}">' +
+                   "".join(f'<option value="{i}">{lab}</option>' for i, (lab, _) in enumerate(groups)) + "</select>")
+    import math
+    for gi, (lab, vals) in enumerate(groups):
+        counts = [sum(1 for v in vals if b <= v < b + 5) for b in bins]
+        mx = max(counts)
+        step = 1
+        for k in range(0, 6):
+            for f in (1, 2, 5):
+                if mx / (f * 10 ** k) <= 5:
+                    step = f * 10 ** k
+                    break
+            else:
+                continue
+            break
+        top = math.ceil(mx / step) * step
+        y = lambda c: T + H - c / top * H  # noqa: E731
+        svg = [f'<svg class="chart" viewBox="0 0 {width} {height}" role="img" aria-label="{title} {lab}">']
+        c = 0
+        while c <= top:
+            svg.append(f'<line class="grid" x1="{L}" x2="{L + W}" y1="{y(c):.1f}" y2="{y(c):.1f}"/>'
+                       f'<text class="axis" x="{L - 6}" y="{y(c) + 4:.1f}" text-anchor="end">{c}</text>')
+            c += step
+        n = len(vals)
+        for i, (b, cnt) in enumerate(zip(bins, counts)):
+            x0 = L + i * bw + 1
+            w = max(bw - 2, 1)
+            tip = f"{b}–{b + 4} Ringe: {cnt} Ergebnis{'se' if cnt != 1 else ''} ({de(100 * cnt / n, 0)} %)"
+            if cnt:
+                h = T + H - y(cnt)
+                r = min(4, w / 2, h)
+                yt = y(cnt)
+                svg.append(f'<path class="bar" d="M{x0:.1f},{T + H} V{yt + r:.1f} Q{x0:.1f},{yt:.1f} {x0 + r:.1f},{yt:.1f} '
+                           f'H{x0 + w - r:.1f} Q{x0 + w:.1f},{yt:.1f} {x0 + w:.1f},{yt + r:.1f} V{T + H} Z"/>')
+            svg.append(f'<rect class="hit" x="{L + i * bw:.1f}" y="{T}" width="{bw:.1f}" height="{H}" data-tip="{tip}"/>')
+            cx = L + i * bw + bw / 2
+            if bw >= 52:
+                svg.append(f'<text class="axis" x="{cx:.1f}" y="{T + H + 16}" text-anchor="middle">{b}–{b + 4}</text>')
+            else:  # schmale Balken: Beschriftung schräg
+                svg.append(f'<text class="axis" x="{cx:.1f}" y="{T + H + 12}" text-anchor="end" '
+                           f'transform="rotate(-40 {cx:.1f} {T + H + 12})">{b}–{b + 4}</text>')
+        svg.append('</svg>')
+        mean = sum(vals) / n
+        srt = sorted(vals)
+        med = srt[n // 2] if n % 2 else (srt[n // 2 - 1] + srt[n // 2]) / 2
+        rows = "".join(f"<tr><td>{b}–{b + 4}</td><td class='num'>{cnt}</td><td class='num'>{de(100 * cnt / n, 1)} %</td></tr>"
+                       for b, cnt in zip(bins, counts) if cnt)
+        out.append(f'<div class="hgroup" data-i="{gi}"{" hidden" if gi else ""}>'
+                   f'<p class="small muted">{n} Ergebnisse · Schnitt {de(mean, 2)} · Median {de(med, 1)} · '
+                   f'häufigster Bereich {bins[counts.index(mx)]}–{bins[counts.index(mx)] + 4}</p>'
+                   + "".join(svg) +
+                   f'<details><summary class="small">Als Tabelle</summary><table class="data"><thead><tr><th>Ringe</th>'
+                   f'<th class="num">Anzahl</th><th class="num">Anteil</th></tr></thead><tbody>{rows}</tbody></table></details></div>')
+    out.append("</div>")
+    return "".join(out)
+
+
+def season_groups(recs, season_ids):
+    """Alle Saisons + jede Saison einzeln (neueste zuerst)."""
+    by = defaultdict(list)
+    for r in recs:
+        by[r["season"]].append(r["total"])
+    groups = []
+    if len(by) > 1:
+        groups.append(("Alle Saisons", [r["total"] for r in recs]))
+    for s in reversed(season_ids):
+        if s in by:
+            groups.append((f"Saison {s[:4]}/{s[5:]}", by[s]))
+    return groups
+
+
+# ---------------------------------------------------------------- Rendern
+def main():
+    seasons = load()
+    season_ids = [s["season"] for s in seasons]
+    current = season_ids[-1]
+    duels, matches, team_names, roster, league_tables = build_model(seasons)
+    persons = build_stats(duels, matches, team_names, league_tables, season_ids)
+
+    # Vereine
+    teams = defaultdict(lambda: {"matches": [], "history": []})
+    for m in matches:
+        teams[m["hk"]]["matches"].append(m)
+        teams[m["ak"]]["matches"].append(m)
+    for (s, slug), lt in league_tables.items():
+        for r in lt["table"]:
+            teams[r["key"]]["history"].append({"season": s, "league": slug, "league_name": lt["name"],
+                                               "tier": lt["tier"], "rank": r["rank"], "pts": r["pts"],
+                                               "ind": r["ind"], "n_teams": len(lt["table"])})
+    tstreaks = {t["tk"]: t for t in team_streaks(matches)}
+    team_list = []
+    for tk, t in teams.items():
+        t["key"] = tk
+        t["name"] = team_names.get(tk, tk)
+        t["history"].sort(key=lambda h: h["season"], reverse=True)
+        t["current"] = next((h for h in t["history"] if h["season"] == current), None)
+        t["streak"] = tstreaks.get(tk)
+        played = [m for m in t["matches"] if m["played"]]
+        t["n"] = len(played)
+        t["w"] = sum(1 for m in played if (m["home_points"] if m["hk"] == tk else m["away_points"]) >
+                     (m["away_points"] if m["hk"] == tk else m["home_points"]))
+        totals = [(m["home_total"] if m["hk"] == tk else m["away_total"], m) for m in played]
+        totals = [(v, m) for v, m in totals if v]
+        t["best_total"] = max(totals, key=lambda x: x[0]) if totals else None
+        t["tier1_seasons"] = sum(1 for h in t["history"] if h["tier"] == 1)
+        sh = defaultdict(list)
+        for r in duels:
+            if r["tk"] == tk:
+                sh[r["pk"]].append(r)
+        t["shooters"] = sorted(({**shooter_stats(rl), "pk": pk, "name": persons[pk]["name"]} for pk, rl in sh.items()),
+                               key=lambda r: (-r["n"], -(r["avg"] or 0)))
+        t["shooters_current"] = [s for s in t["shooters"] if current in s["seasons"]]
+        for s in t["shooters_current"]:
+            s["cur"] = shooter_stats([r for r in sh[s["pk"]] if r["season"] == current])
+        t["shooters_current"].sort(key=lambda s: -(s["cur"]["avg"] or 0))
+        team_list.append(t)
+    team_list.sort(key=lambda t: t["name"].lower())
+
+    # Rekorde (lifetime)
+    plist = list(persons.values())
+    rec = {
+        "avg": sorted([p for p in plist if p["tier1_n"] >= MIN_DUELS_LIFE and p["tier1_avg"]], key=lambda p: -p["tier1_avg"])[:25],
+        "duels": sorted(plist, key=lambda p: -p["n"])[:15],
+        "wins": sorted(plist, key=lambda p: -p["wins"])[:15],
+        "streak": sorted(plist, key=lambda p: (-p["streak"], -(p["avg"] or 0)))[:15],
+        "n390": sorted([p for p in plist if p["n390"]], key=lambda p: -p["n390"])[:15],
+        "winpct": sorted([p for p in plist if p["n"] >= 50], key=lambda p: -p["winpct"])[:15],
+        "shootoff": sorted([p for p in plist if p["so_n"] >= 5], key=lambda p: (-p["so_w"] / p["so_n"], -p["so_n"]))[:10],
+        "results": sorted([r for r in duels if r["total"]], key=lambda r: (-r["total"], r["seq"]))[:20],
+        "team_streak": [t for t in team_streaks(matches)][:10],
+    }
+    teamres = []
+    for m in matches:
+        if m["played"] and m["duels"]:
+            for side, k in (("home", "hk"), ("away", "ak")):
+                if m[f"{side}_total"]:
+                    teamres.append({"team": m[side], "tk": m[k], "total": m[f"{side}_total"], "m": m})
+    rec["team_results"] = sorted(teamres, key=lambda r: -r["total"])[:15]
+    # Ewige Tabelle 1. BL
+    eternal = defaultdict(lambda: {"seasons": 0, "pts": 0, "ind": 0, "n": 0, "titles": 0})
+    for (s, slug), lt in league_tables.items():
+        if lt["tier"] != 1:
+            continue
+        for r in lt["table"]:
+            e = eternal[r["key"]]
+            e["seasons"] += 1
+            e["pts"] += (r["pts"][0] or 0)
+            e["ind"] += (r["ind"][0] or 0)
+            e["titles"] += 1 if (r["rank"] == 1 and s != current) else 0
+    rec["eternal"] = sorted(({"tk": k, **v} for k, v in eternal.items()), key=lambda e: (-e["pts"], -e["ind"]))[:30]
+
+    # Saisons
+    summaries = {s: season_summary(s, duels, matches, persons) for s in season_ids}
+    # Nord/Süd-Verlauf
+    lab = [s for s in season_ids]
+    nord = [next((g["avg"] for g in summaries[s]["groups"] if g["group"] == "Nord"), None) for s in season_ids]
+    sued = [next((g["avg"] for g in summaries[s]["groups"] if g["group"] == "Süd"), None) for s in season_ids]
+    ns_chart = line_chart([("Nord", "--c-nord", nord), ("Süd", "--c-sued", sued)], [s[2:] for s in lab],
+                          ylabel="Durchschnitt Einzelergebnis pro Saison, 1. Bundesliga Nord und Süd")
+    ns_rows = list(zip(season_ids, nord, sued))
+
+    env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=select_autoescape(["html"]))
+    env.filters.update(de=de, date=de_date, pk=person_key, tkey=team_key, tk=lambda k: team_names.get(k, k))
+    env.globals.update(current=current, seasons=season_ids, team_names=team_names, persons=persons,
+                       MIN_DUELS_LIFE=MIN_DUELS_LIFE, MIN_DUELS_SEASON=MIN_DUELS_SEASON, MIN_VALID=MIN_VALID,
+                       generated=seasons[-1].get("scraped_at", "")[:10])
+
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    for sub in ("liga", "saison", "verein", "schuetze"):
+        (OUT / sub).mkdir(parents=True)
+    shutil.copy(ROOT / "templates" / "style.css", OUT / "style.css")
+    shutil.copy(ROOT / "templates" / "app.js", OUT / "app.js")
+
+    def render(tpl, path, **ctx):
+        depth = path.count("/")
+        html = env.get_template(tpl).render(base="../" * depth, **ctx)
+        (OUT / path).write_text(html, encoding="utf-8")
+
+    cur_leagues = [lt for (s, _), lt in league_tables.items() if s == current]
+    cur_leagues.sort(key=lambda l: (l["tier"], l["group"] != "Nord", l["slug"]))
+    last_day = None
+    for lt in cur_leagues:
+        if lt["tier"] == 1:
+            played_days = [d for d in lt["matchdays"] if any(m["played"] for m in d["matches"])]
+            if played_days:
+                last_day = max(last_day or 0, played_days[-1]["day"])
+    render("index.html", "index.html", leagues=cur_leagues, summary=summaries[current], last_day=last_day,
+           ns_chart=ns_chart)
+
+    by_league = defaultdict(list)
+    for r in duels:
+        by_league[(r["season"], r["league"])].append(r["total"])
+    for (s, slug), lt in league_tables.items():
+        render("liga.html", f"liga/{s}-{slug}.html", lt=lt,
+               hist=histogram_block([(lt["name"], by_league[(s, slug)])], "h-liga"))
+    for s in season_ids:
+        lgs = sorted([lt for (ss, _), lt in league_tables.items() if ss == s],
+                     key=lambda l: (l["tier"], l["group"] != "Nord", l["slug"]))
+        render("saison.html", f"saison/{s}.html", s=s, sm=summaries[s], leagues=lgs)
+    render("saisons.html", "saisons.html", summaries=summaries, ns_chart=ns_chart, ns_rows=ns_rows,
+           champions={s: {lt["group"]: lt["table"][0] for (ss, _), lt in league_tables.items()
+                          if ss == s and lt["tier"] == 1 and lt["table"]} for s in season_ids})
+    by_team = defaultdict(list)
+    for r in duels:
+        by_team[r["tk"]].append(r)
+    for t in team_list:
+        render("verein.html", f"verein/{t['key']}.html", t=t,
+               hist=histogram_block(season_groups(by_team[t["key"]], season_ids), "h-verein"))
+    render("vereine.html", "vereine.html", teams=team_list)
+    for p in plist:
+        chart = ""
+        if len(p["per_season"]) >= 2:
+            ps = defaultdict(list)
+            for r in p["duels"]:
+                ps[r["season"]].append(r["total"])
+            ss = [s for s in season_ids if s >= p["first"] and s <= p["last"]]
+            chart = line_chart([("Schnitt", "--c-nord", [avg(ps[s]) if s in ps else None for s in ss])],
+                               [s[2:] for s in ss], ylabel="Saisondurchschnitt")
+        info = roster.get(slugify(" ".join(reversed([x.strip() for x in p["name"].split(",", 1)]))))
+        render("schuetze.html", f"schuetze/{p['pk']}.html", p=p, chart=chart, info=info,
+               hist=histogram_block(season_groups(p["duels"], season_ids), "h-p"))
+    render("schuetzen.html", "schuetzen.html", plist=sorted(plist, key=lambda p: p["name"].lower()))
+    render("rekorde.html", "rekorde.html", rec=rec)
+    print(f"Fertig: {len(list(OUT.rglob('*.html')))} Seiten in {OUT}")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% import "macros.html" as M with context %}
+{% block title %}{{ lt.name }} {{ M.seasonfmt(lt.season) }}{% endblock %}
+{% block content %}
+<p class="crumbs"><a href="{{ base }}saison/{{ lt.season }}.html">Saison {{ M.seasonfmt(lt.season) }}</a></p>
+<h1>{{ lt.name }} <span class="muted">{{ M.seasonfmt(lt.season) }}</span></h1>
+<section class="card"><h2>Tabelle</h2>{{ M.table(lt) }}</section>
+{% if hist %}<section class="card"><h2>Ergebnisverteilung</h2>{{ hist|safe }}</section>{% endif %}
+
+{% for d in lt.matchdays %}
+<section class="card">
+<h2>{{ d.day }}. Wettkampf{% if d.date %} <span class="muted">· {{ d.date|date }}</span>{% endif %}</h2>
+{% for m in d.matches %}{{ M.match(m, lt.season) }}{% endfor %}
+</section>
+{% endfor %}
+{% endblock %}

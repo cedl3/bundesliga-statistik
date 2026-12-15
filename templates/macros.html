@@ -1,0 +1,43 @@
+{% macro P(pk, name=None) %}<a href="{{ base }}schuetze/{{ pk }}.html">{{ name or persons[pk].name }}</a>{% endmacro %}
+{% macro T(tk, name=None) %}<a href="{{ base }}verein/{{ tk }}.html">{{ name or (tk|tk) }}</a>{% endmacro %}
+{% macro L(season, slug, name) %}<a href="{{ base }}liga/{{ season }}-{{ slug }}.html">{{ name }}</a>{% endmacro %}
+{% macro seasonfmt(s) %}{{ s[:4] }}/{{ s[5:] }}{% endmacro %}
+
+{% macro table(lt, compact=False) %}
+<table class="data standings">
+<thead><tr><th class="num">Pl.</th><th>Verein</th>{% if not compact %}<th class="num">Wettkämpfe</th>{% endif %}<th class="num" title="Einzelpunkte">Einzel</th><th class="num" title="Mannschaftspunkte">Punkte</th></tr></thead>
+<tbody>
+{% for r in lt.table %}
+<tr{% if r.rank == 1 %} class="lead"{% endif %}><td class="num">{{ r.rank }}</td><td>{{ T(r.key, r.team) }}</td>{% if not compact %}<td class="num">{{ r.n }}</td>{% endif %}
+<td class="num">{{ r.ind[0] }}:{{ r.ind[1] }}</td><td class="num strong">{{ r.pts[0] }}:{{ r.pts[1] }}</td></tr>
+{% endfor %}
+</tbody></table>
+{% endmacro %}
+
+{% macro match(m, season, open=False) %}
+{% set hk = m.home|lower %}
+<details class="match"{% if open %} open{% endif %}>
+<summary>
+  <span class="team home{% if m.played and m.home_points > m.away_points %} win{% endif %}">{{ T(m.home|tkey, m.home) }}</span>
+  <span class="score">{% if m.played %}<small>{{ m.home_total or '' }}</small> <b>{{ m.home_points }}:{{ m.away_points }}</b> <small>{{ m.away_total or '' }}</small>{% else %}<span class="muted">{{ m.time or '–' }}</span>{% endif %}</span>
+  <span class="team away{% if m.played and m.away_points > m.home_points %} win{% endif %}">{{ T(m.away|tkey, m.away) }}</span>
+</summary>
+{% if m.duels %}
+<table class="data duels">
+<tbody>
+{% for d in m.duels %}
+<tr>
+  <td class="num muted">{{ d.pos }}</td>
+  <td class="{% if d.home.point == 1 %}win{% endif %}"><a href="{{ base }}schuetze/{{ d.home.name|pk }}.html">{{ d.home.name }}</a></td>
+  <td class="num ser muted">{{ d.home.series|join(' · ') }}</td>
+  <td class="num strong">{{ d.home.total }}{% if d.home.shootoff is not none %}<sup title="Stechen">{{ d.home.shootoff }}</sup>{% endif %}</td>
+  <td class="num">{{ d.home.point }}:{{ d.away.point }}</td>
+  <td class="num strong">{{ d.away.total }}{% if d.away.shootoff is not none %}<sup title="Stechen">{{ d.away.shootoff }}</sup>{% endif %}</td>
+  <td class="num ser muted">{{ d.away.series|join(' · ') }}</td>
+  <td class="right {% if d.away.point == 1 %}win{% endif %}"><a href="{{ base }}schuetze/{{ d.away.name|pk }}.html">{{ d.away.name }}</a></td>
+</tr>
+{% endfor %}
+</tbody></table>
+{% elif m.played %}<p class="muted small">Keine Einzelergebnisse im Archiv.</p>{% endif %}
+</details>
+{% endmacro %}

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{% endblock %} · LP-Bundesliga Statistik</title>
+<link rel="stylesheet" href="{{ base }}style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="{{ base }}index.html"><span class="dot"></span>LP-Bundesliga<span class="muted"> Statistik</span></a>
+  <nav>
+    <a href="{{ base }}index.html">Aktuell</a>
+    <a href="{{ base }}saisons.html">Saisons</a>
+    <a href="{{ base }}vereine.html">Vereine</a>
+    <a href="{{ base }}schuetzen.html">Schützen</a>
+    <a href="{{ base }}rekorde.html">Rekorde</a>
+  </nav>
+</header>
+<main>
+{% block content %}{% endblock %}
+</main>
+<footer>
+  Daten: <a href="https://bundesliga.dsb.de/luftpistole">bundesliga.dsb.de</a> und DSB-Bundesliga-Archiv (2010/11–2025/26).
+  Inoffizielle Auswertung, Stand {{ generated|date if generated else '' }}.
+  Schnitte ohne Ergebnisse unter {{ MIN_VALID }} Ringen (Abbruch/Nichtantritt).
+</footer>
+<div id="tip" class="tip" hidden></div>
+<script src="{{ base }}app.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+<table class="data"><thead><tr><th class="num">Ringe</th><th>Schütze</th><th>Verein</th><th>Gegner</th><th>Liga</th></tr></thead><tbody>
+{% for r in rows %}<tr><td class="num strong">{{ r.total }}</td><td>{{ M.P(r.pk) }}</td><td>{{ M.T(r.tk, r.team) }}</td>
+<td class="small">{{ M.P(r.opk, r.opp) if r.opk else '' }} ({{ r.opp_total }})</td>
+<td class="small muted nowrap">{{ M.L(r.season, r.league, r.tier ~ '. BL ' ~ r.group) }}{% if r.season != current %} {{ r.season[2:] }}{% endif %} · WK {{ r.day }}</td></tr>{% endfor %}
+</tbody></table>

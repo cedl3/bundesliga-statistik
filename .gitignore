@@ -1,0 +1,7 @@
+# wird von GitHub Actions gebaut, nicht einchecken
+site/
+archiv/
+__pycache__/
+*.pyc
+.venv/
+.DS_Store

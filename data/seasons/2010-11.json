@@ -1,0 +1,5992 @@
+{
+ "season": "2010-11",
+ "source": "https://bundesliga.dsb.de/informationen/archiv",
+ "imported_from": "archiv",
+ "scraped_at": "2026-12-14T13:57:52+00:00",
+ "leagues": {
+  "1-bl-nord": {
+   "name": "1. Bundesliga Nord",
+   "tier": 1,
+   "group": "Nord",
+   "slug": "1-bl-nord",
+   "table": [],
+   "matchdays": [
+    {
+     "day": 1,
+     "date": "2010-10-17",
+     "matches": [
+      {
+       "id": null,
+       "no": null,
+       "time": null,
+       "venue": null,
+       "home": "Sp.Sch. Fahrdorf",
+       "away": "PSV Neustadt/Sachsen",
+       "home_total": 1876,
+       "home_points": 5,
+       "away_points": 0,
+       "away_total": 1862,
+       "played": true,
+       "duels": [
+        {
+         "pos": 1,
+         "home": {
+          "name": "Pettersson, Alexander",
+          "total": 380,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Svetlik, Pavel",
+          "total": 378,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 2,
+         "home": {
+          "name": "Vollertsen, Stefan",
+          "total": 371,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Putzmann, Mathias",
+          "total": 370,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 3,
+         "home": {
+          "name": "Hofmann, Matthias",
+          "total": 377,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Falkenberg, Anneliese",
+          "total": 372,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 4,
+         "home": {
+          "name": "Detlefsen, Boris",
+          "total": 371,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Bäcker, Michael",
+          "total": 370,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 5,
+         "home": {
+          "name": "Droppelmann, Henrik",
+          "total": 377,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Dukino, Willem",
+          "total": 372,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        }
+       ]
+      },
+      {
+       "id": null,
+       "no": null,
+       "time": null,
+       "venue": null,
+       "home": "SSGi Bremen-Bassum I",
+       "away": "SV Bassum v. 1848",
+       "home_total": 1857,
+       "home_points": 4,
+       "away_points": 1,
+       "away_total": 1853,
+       "played": true,
+       "duels": [
+        {
+         "pos": 1,
+         "home": {
+          "name": "Nestruejev, Mikhail",
+          "total": 359,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Rother, Denis",
+          "total": 374,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 2,
+         "home": {
+          "name": "Michel, Pierre",
+          "total": 376,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Brandt, Christian",
+          "total": 367,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 3,
+         "home": {
+          "name": "Gevorgjan, Artur",
+          "total": 377,
+          "point": 1,
+          "shootoff": 9,
+          "series": []
+         },
+         "away": {
+          "name": "Recker, Nina",
+          "total": 377,
+          "point": 0,
+          "shootoff": 8,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 4,
+         "home": {
+          "name": "Sandmann, Sascha",
+          "total": 371,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Dreyer, Sabrina",
+          "total": 369,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 5,
+         "home": {
+          "name": "Noeske, Antje",
+          "total": 374,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Reindl, Andreas",
+          "total": 366,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        }
+       ]
+      },
+      {
+       "id": null,
+       "no": null,
+       "time": null,
+       "venue": null,
+       "home": "SB Broistedt",
+       "away": "PSV Olympia Berlin",
+       "home_total": 1878,
+       "home_points": 2,
+       "away_points": 3,
+       "away_total": 1882,
+       "played": true,
+       "duels": [
+        {
+         "pos": 1,
+         "home": {
+          "name": "Meyer, Hans Jörg",
+          "total": 381,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Knapik, Wojciech",
+          "total": 385,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 2,
+         "home": {
+          "name": "Peirick, Michael",
+          "total": 379,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Schmidt, Florian",
+          "total": 378,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 3,
+         "home": {
+          "name": "Scheuber, Patrick",
+          "total": 374,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Rexin, Torsten",
+          "total": 377,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 4,
+         "home": {
+          "name": "Ullrich, Florian",
+          "total": 366,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Buchmann, Holger",
+          "total": 364,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 5,
+         "home": {
+          "name": "Hoppe, Thomas",
+          "total": 378,
+          "point": 0,
+          "shootoff": 9,
+          "series": []
+         },
+         "away": {
+          "name": "Thurmann, Stefanie",
+          "total": 378,
+          "point": 1,
+          "shootoff": 10,
+          "series": []
+         },
+         "flags": []
+        }
+       ]
+      },
+      {
+       "id": null,
+       "no": null,
+       "time": null,
+       "venue": null,
+       "home": "SV 1935 Kriftel",
+       "away": "Braunschweiger SG",
+       "home_total": 1891,
+       "home_points": 5,
+       "away_points": 0,
+       "away_total": 1850,
+       "played": true,
+       "duels": [
+        {
+         "pos": 1,
+         "home": {
+          "name": "Reitz, Christian",
+          "total": 382,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Sagun-Lewandowska, Miroslawa",
+          "total": 375,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 2,
+         "home": {
+          "name": "Szpek, Slawomira",
+          "total": 371,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Samojlenko, Valerij",
+          "total": 370,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 3,
+         "home": {
+          "name": "Sänger, Dominik",
+          "total": 379,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Meyer, Patrick",
+          "total": 375,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 4,
+         "home": {
+          "name": "Heinen, Dirk",
+          "total": 382,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Freier, Sven",
+          "total": 369,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 5,
+         "home": {
+          "name": "Rink, Thomas",
+          "total": 377,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Naß, Dirk",
+          "total": 361,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "day": 2,
+     "date": "2010-10-17",
+     "matches": [
+      {
+       "id": null,
+       "no": null,
+       "time": null,
+       "venue": null,
+       "home": "PSV Olympia Berlin",
+       "away": "SSGi Bremen-Bassum I",
+       "home_total": 1900,
+       "home_points": 4,
+       "away_points": 1,
+       "away_total": 1878,
+       "played": true,
+       "duels": [
+        {
+         "pos": 1,
+         "home": {
+          "name": "Knapik, Wojciech",
+          "total": 391,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Michel, Pierre",
+          "total": 372,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 2,
+         "home": {
+          "name": "Schmidt, Florian",
+          "total": 378,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Gevorgjan, Artur",
+          "total": 377,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 3,
+         "home": {
+          "name": "Rexin, Torsten",
+          "total": 376,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Sandmann, Sascha",
+          "total": 374,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 4,
+         "home": {
+          "name": "Schulze, Robert",
+          "total": 374,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Hettig, Günter",
+          "total": 377,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 5,
+         "home": {
+          "name": "Thurmann, Stefanie",
+          "total": 381,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Noeske, Antje",
+          "total": 378,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        }
+       ]
+      },
+      {
+       "id": null,
+       "no": null,
+       "time": null,
+       "venue": null,
+       "home": "Braunschweiger SG",
+       "away": "Sp.Sch. Fahrdorf",
+       "home_total": 1861,
+       "home_points": 2,
+       "away_points": 3,
+       "away_total": 1867,
+       "played": true,
+       "duels": [
+        {
+         "pos": 1,
+         "home": {
+          "name": "Sagun-Lewandowska, Miroslawa",
+          "total": 377,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Pettersson, Alexander",
+          "total": 376,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 2,
+         "home": {
+          "name": "Samojlenko, Valerij",
+          "total": 373,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Vollertsen, Stefan",
+          "total": 375,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 3,
+         "home": {
+          "name": "Meyer, Patrick",
+          "total": 369,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Hofmann, Matthias",
+          "total": 376,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 4,
+         "home": {
+          "name": "Freier, Sven",
+          "total": 369,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Detlefsen, Boris",
+          "total": 366,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 5,
+         "home": {
+          "name": "Hanse, Marco",
+          "total": 373,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Droppelmann, Henrik",
+          "total": 374,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        }
+       ]
+      },
+      {
+       "id": null,
+       "no": null,
+       "time": null,
+       "venue": null,
+       "home": "SB Broistedt",
+       "away": "SV Bassum v. 1848",
+       "home_total": 1897,
+       "home_points": 4,
+       "away_points": 1,
+       "away_total": 1840,
+       "played": true,
+       "duels": [
+        {
+         "pos": 1,
+         "home": {
+          "name": "Meyer, Hans Jörg",
+          "total": 391,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Rother, Denis",
+          "total": 371,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 2,
+         "home": {
+          "name": "Peirick, Michael",
+          "total": 370,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Brandt, Christian",
+          "total": 375,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 3,
+         "home": {
+          "name": "Scheuber, Patrick",
+          "total": 388,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Recker, Nina",
+          "total": 368,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 4,
+         "home": {
+          "name": "Ullrich, Florian",
+          "total": 373,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Dreyer, Sabrina",
+          "total": 366,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 5,
+         "home": {
+          "name": "Keune, Andreas",
+          "total": 375,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Reindl, Andreas",
+          "total": 360,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        }
+       ]
+      },
+      {
+       "id": null,
+       "no": null,
+       "time": null,
+       "venue": null,
+       "home": "SV 1935 Kriftel",
+       "away": "PSV Neustadt/Sachsen",
+       "home_total": 1888,
+       "home_points": 4,
+       "away_points": 1,
+       "away_total": 1859,
+       "played": true,
+       "duels": [
+        {
+         "pos": 1,
+         "home": {
+          "name": "Reitz, Christian",
+          "total": 389,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Svetlik, Pavel",
+          "total": 389,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 2,
+         "home": {
+          "name": "Szpek, Slawomira",
+          "total": 374,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Putzmann, Mathias",
+          "total": 375,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 3,
+         "home": {
+          "name": "Sänger, Dominik",
+          "total": 379,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Falkenberg, Anneliese",
+          "total": 370,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 4,
+         "home": {
+          "name": "Heinen, Dirk",
+          "total": 378,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Bäcker, Michael",
+          "total": 370,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 5,
+         "home": {
+          "name": "Rink, Thomas",
+          "total": 368,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Dorn, Andreas",
+          "total": 355,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "day": 3,
+     "date": "2010-10-31",
+     "matches": [
+      {
+       "id": null,
+       "no": null,
+       "time": null,
+       "venue": null,
+       "home": "PSV Neustadt/Sachsen",
+       "away": "SB Broistedt",
+       "home_total": 1862,
+       "home_points": 0,
+       "away_points": 5,
+       "away_total": 1884,
+       "played": true,
+       "duels": [
+        {
+         "pos": 1,
+         "home": {
+          "name": "Svetlik, Pavel",
+          "total": 382,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Meyer, Hans Jörg",
+          "total": 384,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 2,
+         "home": {
+          "name": "Putzmann, Mathias",
+          "total": 374,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Scheuber, Patrick",
+          "total": 375,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 3,
+         "home": {
+          "name": "Falkenberg, Anneliese",
+          "total": 370,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Hoppe, Thomas",
+          "total": 379,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 4,
+         "home": {
+          "name": "Bäcker, Michael",
+          "total": 371,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Keune, Andreas",
+          "total": 372,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 5,
+         "home": {
+          "name": "Simon, Manfred",
+          "total": 365,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Ullrich, Florian",
+          "total": 374,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        }
+       ]
+      },
+      {
+       "id": null,
+       "no": null,
+       "time": null,
+       "venue": null,
+       "home": "SV Bassum v. 1848",
+       "away": "SV 1935 Kriftel",
+       "home_total": 1849,
+       "home_points": 1,
+       "away_points": 4,
+       "away_total": 1888,
+       "played": true,
+       "duels": [
+        {
+         "pos": 1,
+         "home": {
+          "name": "Rother, Denis",
+          "total": 377,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Reitz, Christian",
+          "total": 380,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 2,
+         "home": {
+          "name": "Recker, Nina",
+          "total": 371,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Heinen, Dirk",
+          "total": 382,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 3,
+         "home": {
+          "name": "Brandt, Christian",
+          "total": 375,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Sänger, Dominik",
+          "total": 381,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 4,
+         "home": {
+          "name": "Dreyer, Sabrina",
+          "total": 371,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Szpek, Slawomira",
+          "total": 368,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 5,
+         "home": {
+          "name": "Reindl, Andreas",
+          "total": 355,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Rink, Thomas",
+          "total": 377,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        }
+       ]
+      },
+      {
+       "id": null,
+       "no": null,
+       "time": null,
+       "venue": null,
+       "home": "Sp.Sch. Fahrdorf",
+       "away": "SSGi Bremen-Bassum I",
+       "home_total": 1869,
+       "home_points": 2,
+       "away_points": 3,
+       "away_total": 1878,
+       "played": true,
+       "duels": [
+        {
+         "pos": 1,
+         "home": {
+          "name": "Pettersson, Alexander",
+          "total": 377,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Kostevych, Olena",
+          "total": 390,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 2,
+         "home": {
+          "name": "Hofmann, Matthias",
+          "total": 372,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Gevorgjan, Artur",
+          "total": 379,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 3,
+         "home": {
+          "name": "Droppelmann, Henrik",
+          "total": 376,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Noeske, Antje",
+          "total": 370,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 4,
+         "home": {
+          "name": "Vollertsen, Stefan",
+          "total": 379,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Michel, Pierre",
+          "total": 373,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 5,
+         "home": {
+          "name": "Moll, Erich",
+          "total": 365,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Sandmann, Sascha",
+          "total": 366,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        }
+       ]
+      },
+      {
+       "id": null,
+       "no": null,
+       "time": null,
+       "venue": null,
+       "home": "Braunschweiger SG",
+       "away": "PSV Olympia Berlin",
+       "home_total": 1859,
+       "home_points": 0,
+       "away_points": 5,
+       "away_total": 1884,
+       "played": true,
+       "duels": [
+        {
+         "pos": 1,
+         "home": {
+          "name": "Sagun-Lewandowska, Miroslawa",
+          "total": 376,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Knapik, Wojciech",
+          "total": 380,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 2,
+         "home": {
+          "name": "Hanse, Marco",
+          "total": 365,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Thurmann, Stefanie",
+          "total": 379,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 3,
+         "home": {
+          "name": "Meyer, Patrick",
+          "total": 375,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Rexin, Torsten",
+          "total": 376,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 4,
+         "home": {
+          "name": "Samojlenko, Valerij",
+          "total": 376,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Potteck, Uwe",
+          "total": 380,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 5,
+         "home": {
+          "name": "Freier, Sven",
+          "total": 367,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Buchmann, Holger",
+          "total": 369,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "day": 4,
+     "date": "2010-10-31",
+     "matches": [
+      {
+       "id": null,
+       "no": null,
+       "time": null,
+       "venue": null,
+       "home": "SSGi Bremen-Bassum I",
+       "away": "SV 1935 Kriftel",
+       "home_total": 1883,
+       "home_points": 4,
+       "away_points": 1,
+       "away_total": 1874,
+       "played": true,
+       "duels": [
+        {
+         "pos": 1,
+         "home": {
+          "name": "Kostevych, Olena",
+          "total": 388,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Reitz, Christian",
+          "total": 385,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 2,
+         "home": {
+          "name": "Gevorgjan, Artur",
+          "total": 371,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Heinen, Dirk",
+          "total": 369,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 3,
+         "home": {
+          "name": "Hettig, Günter",
+          "total": 373,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Sänger, Dominik",
+          "total": 384,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 4,
+         "home": {
+          "name": "Noeske, Antje",
+          "total": 379,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Szpek, Slawomira",
+          "total": 374,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 5,
+         "home": {
+          "name": "Michel, Pierre",
+          "total": 372,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Rink, Thomas",
+          "total": 362,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        }
+       ]
+      },
+      {
+       "id": null,
+       "no": null,
+       "time": null,
+       "venue": null,
+       "home": "PSV Olympia Berlin",
+       "away": "PSV Neustadt/Sachsen",
+       "home_total": 1884,
+       "home_points": 5,
+       "away_points": 0,
+       "away_total": 1862,
+       "played": true,
+       "duels": [
+        {
+         "pos": 1,
+         "home": {
+          "name": "Knapik, Wojciech",
+          "total": 384,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Svetlik, Pavel",
+          "total": 381,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 2,
+         "home": {
+          "name": "Thurmann, Stefanie",
+          "total": 377,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Putzmann, Mathias",
+          "total": 374,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 3,
+         "home": {
+          "name": "Rexin, Torsten",
+          "total": 378,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Falkenberg, Anneliese",
+          "total": 373,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 4,
+         "home": {
+          "name": "Potteck, Uwe",
+          "total": 373,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Bäcker, Michael",
+          "total": 369,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 5,
+         "home": {
+          "name": "Schulze, Robert",
+          "total": 372,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Simon, Manfred",
+          "total": 365,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        }
+       ]
+      },
+      {
+       "id": null,
+       "no": null,
+       "time": null,
+       "venue": null,
+       "home": "Braunschweiger SG",
+       "away": "SB Broistedt",
+       "home_total": 1851,
+       "home_points": 0,
+       "away_points": 5,
+       "away_total": 1881,
+       "played": true,
+       "duels": [
+        {
+         "pos": 1,
+         "home": {
+          "name": "Sagun-Lewandowska, Miroslawa",
+          "total": 376,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Meyer, Hans Jörg",
+          "total": 382,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 2,
+         "home": {
+          "name": "Meyer, Patrick",
+          "total": 374,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Scheuber, Patrick",
+          "total": 376,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 3,
+         "home": {
+          "name": "Samojlenko, Valerij",
+          "total": 376,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Hoppe, Thomas",
+          "total": 379,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 4,
+         "home": {
+          "name": "Freier, Sven",
+          "total": 362,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Keune, Andreas",
+          "total": 375,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 5,
+         "home": {
+          "name": "Naß, Dirk",
+          "total": 363,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Ullrich, Florian",
+          "total": 369,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        }
+       ]
+      },
+      {
+       "id": null,
+       "no": null,
+       "time": null,
+       "venue": null,
+       "home": "Sp.Sch. Fahrdorf",
+       "away": "SV Bassum v. 1848",
+       "home_total": 1852,
+       "home_points": 4,
+       "away_points": 1,
+       "away_total": 1835,
+       "played": true,
+       "duels": [
+        {
+         "pos": 1,
+         "home": {
+          "name": "Pettersson, Alexander",
+          "total": 372,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Rother, Denis",
+          "total": 375,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 2,
+         "home": {
+          "name": "Hofmann, Matthias",
+          "total": 375,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Recker, Nina",
+          "total": 371,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 3,
+         "home": {
+          "name": "Droppelmann, Henrik",
+          "total": 373,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Brandt, Christian",
+          "total": 367,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 4,
+         "home": {
+          "name": "Vollertsen, Stefan",
+          "total": 370,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Behrmann, Gerrit",
+          "total": 363,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 5,
+         "home": {
+          "name": "Detlefsen, Boris",
+          "total": 362,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Dreyer, Sabrina",
+          "total": 359,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "day": 5,
+     "date": "2010-11-15",
+     "matches": [
+      {
+       "id": null,
+       "no": null,
+       "time": null,
+       "venue": null,
+       "home": "SB Broistedt",
+       "away": "SSGi Bremen-Bassum I",
+       "home_total": 1886,
+       "home_points": 3,
+       "away_points": 2,
+       "away_total": 1872,
+       "played": true,
+       "duels": [
+        {
+         "pos": 1,
+         "home": {
+          "name": "Meyer, Hans Jörg",
+          "total": 384,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Kostevych, Olena",
+          "total": 383,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 2,
+         "home": {
+          "name": "Hoppe, Thomas",
+          "total": 368,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Gevorgjan, Artur",
+          "total": 372,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 3,
+         "home": {
+          "name": "Scheuber, Patrick",
+          "total": 386,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Noeske, Antje",
+          "total": 369,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 4,
+         "home": {
+          "name": "Peirick, Michael",
+          "total": 378,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Hettig, Günter",
+          "total": 372,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 5,
+         "home": {
+          "name": "Keune, Andreas",
+          "total": 370,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Sandmann, Sascha",
+          "total": 376,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        }
+       ]
+      },
+      {
+       "id": null,
+       "no": null,
+       "time": null,
+       "venue": null,
+       "home": "Sp.Sch. Fahrdorf",
+       "away": "SV 1935 Kriftel",
+       "home_total": 1869,
+       "home_points": 2,
+       "away_points": 3,
+       "away_total": 1875,
+       "played": true,
+       "duels": [
+        {
+         "pos": 1,
+         "home": {
+          "name": "Pettersson, Alexander",
+          "total": 380,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Reitz, Christian",
+          "total": 384,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 2,
+         "home": {
+          "name": "Hofmann, Matthias",
+          "total": 373,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Sänger, Dominik",
+          "total": 372,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 3,
+         "home": {
+          "name": "Droppelmann, Henrik",
+          "total": 376,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Bartkow-Kwiatowska, Beata",
+          "total": 380,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 4,
+         "home": {
+          "name": "Vollertsen, Stefan",
+          "total": 379,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Heinen, Dirk",
+          "total": 372,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 5,
+         "home": {
+          "name": "Detlefsen, Boris",
+          "total": 361,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Rink, Thomas",
+          "total": 367,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        }
+       ]
+      },
+      {
+       "id": null,
+       "no": null,
+       "time": null,
+       "venue": null,
+       "home": "PSV Neustadt/Sachsen",
+       "away": "Braunschweiger SG",
+       "home_total": 1877,
+       "home_points": 3,
+       "away_points": 2,
+       "away_total": 1872,
+       "played": true,
+       "duels": [
+        {
+         "pos": 1,
+         "home": {
+          "name": "Svetlik, Pavel",
+          "total": 382,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Gather, Markus",
+          "total": 374,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 2,
+         "home": {
+          "name": "Putzmann, Mathias",
+          "total": 380,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Sagun-Lewandowska, Miroslawa",
+          "total": 368,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 3,
+         "home": {
+          "name": "Falkenberg, Anneliese",
+          "total": 379,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Samojlenko, Valerij",
+          "total": 383,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 4,
+         "home": {
+          "name": "Bäcker, Michael",
+          "total": 375,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Meyer, Patrick",
+          "total": 373,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 5,
+         "home": {
+          "name": "Dr. Barth, Jürgen",
+          "total": 361,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Hanse, Marco",
+          "total": 374,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        }
+       ]
+      },
+      {
+       "id": null,
+       "no": null,
+       "time": null,
+       "venue": null,
+       "home": "SV Bassum v. 1848",
+       "away": "PSV Olympia Berlin",
+       "home_total": 1855,
+       "home_points": 0,
+       "away_points": 5,
+       "away_total": 1890,
+       "played": true,
+       "duels": [
+        {
+         "pos": 1,
+         "home": {
+          "name": "Rother, Denis",
+          "total": 374,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Knapik, Wojciech",
+          "total": 388,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 2,
+         "home": {
+          "name": "Recker, Nina",
+          "total": 369,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Thurmann, Stefanie",
+          "total": 373,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 3,
+         "home": {
+          "name": "Brandt, Christian",
+          "total": 370,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Rexin, Torsten",
+          "total": 378,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 4,
+         "home": {
+          "name": "Dreyer, Sabrina",
+          "total": 367,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Potteck, Uwe",
+          "total": 375,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 5,
+         "home": {
+          "name": "Behrmann, Gerrit",
+          "total": 375,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Buchmann, Holger",
+          "total": 376,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "day": 6,
+     "date": "2010-12-12",
+     "matches": [
+      {
+       "id": null,
+       "no": null,
+       "time": null,
+       "venue": null,
+       "home": "PSV Neustadt/Sachsen",
+       "away": "SV Bassum v. 1848",
+       "home_total": 1862,
+       "home_points": 4,
+       "away_points": 1,
+       "away_total": 1852,
+       "played": true,
+       "duels": [
+        {
+         "pos": 1,
+         "home": {
+          "name": "Svetlik, Pavel",
+          "total": 371,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Rother, Denis",
+          "total": 368,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 2,
+         "home": {
+          "name": "Putzmann, Mathias",
+          "total": 368,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Schwenker, Martina",
+          "total": 366,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 3,
+         "home": {
+          "name": "Falkenberg, Anneliese",
+          "total": 378,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Recker, Nina",
+          "total": 370,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 4,
+         "home": {
+          "name": "Bäcker, Michael",
+          "total": 380,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Brandt, Christian",
+          "total": 373,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 5,
+         "home": {
+          "name": "Simon, Manfred",
+          "total": 365,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Behrmann, Gerrit",
+          "total": 375,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        }
+       ]
+      },
+      {
+       "id": null,
+       "no": null,
+       "time": null,
+       "venue": null,
+       "home": "SV 1935 Kriftel",
+       "away": "SB Broistedt",
+       "home_total": 1858,
+       "home_points": 2,
+       "away_points": 3,
+       "away_total": 1884,
+       "played": true,
+       "duels": [
+        {
+         "pos": 1,
+         "home": {
+          "name": "Reitz, Christian",
+          "total": 380,
+          "point": 1,
+          "shootoff": 10,
+          "series": []
+         },
+         "away": {
+          "name": "Meyer, Hans Jörg",
+          "total": 380,
+          "point": 0,
+          "shootoff": 9,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 2,
+         "home": {
+          "name": "Bartkow-Kwiatowska, Beata",
+          "total": 383,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Scheuber, Patrick",
+          "total": 380,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 3,
+         "home": {
+          "name": "Sänger, Dominik",
+          "total": 372,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Hoppe, Thomas",
+          "total": 376,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 4,
+         "home": {
+          "name": "Heinen, Dirk",
+          "total": 355,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Peirick, Michael",
+          "total": 375,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 5,
+         "home": {
+          "name": "Rink, Thomas",
+          "total": 368,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Keune, Andreas",
+          "total": 373,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        }
+       ]
+      },
+      {
+       "id": null,
+       "no": null,
+       "time": null,
+       "venue": null,
+       "home": "SSGi Bremen-Bassum I",
+       "away": "Braunschweiger SG",
+       "home_total": 1864,
+       "home_points": 3,
+       "away_points": 2,
+       "away_total": 1842,
+       "played": true,
+       "duels": [
+        {
+         "pos": 1,
+         "home": {
+          "name": "Gevorgjan, Artur",
+          "total": 376,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Samojlenko, Valerij",
+          "total": 374,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 2,
+         "home": {
+          "name": "Noeske, Antje",
+          "total": 376,
+          "point": 0,
+          "shootoff": 8,
+          "series": []
+         },
+         "away": {
+          "name": "Sagun-Lewandowska, Miroslawa",
+          "total": 376,
+          "point": 1,
+          "shootoff": 9,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 3,
+         "home": {
+          "name": "Hettig, Günter",
+          "total": 370,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Gather, Markus",
+          "total": 377,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 4,
+         "home": {
+          "name": "Sandmann, Sascha",
+          "total": 370,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Meyer, Patrick",
+          "total": 357,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 5,
+         "home": {
+          "name": "Grieskamp, Albert",
+          "total": 372,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Hanse, Marco",
+          "total": 358,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        }
+       ]
+      },
+      {
+       "id": null,
+       "no": null,
+       "time": null,
+       "venue": null,
+       "home": "PSV Olympia Berlin",
+       "away": "Sp.Sch. Fahrdorf",
+       "home_total": 1872,
+       "home_points": 5,
+       "away_points": 0,
+       "away_total": 1830,
+       "played": true,
+       "duels": [
+        {
+         "pos": 1,
+         "home": {
+          "name": "Knapik, Wojciech",
+          "total": 382,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Pettersson, Alexander",
+          "total": 367,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 2,
+         "home": {
+          "name": "Thurmann, Stefanie",
+          "total": 374,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Droppelmann, Henrik",
+          "total": 367,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 3,
+         "home": {
+          "name": "Rexin, Torsten",
+          "total": 376,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Vollertsen, Stefan",
+          "total": 372,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 4,
+         "home": {
+          "name": "Potteck, Uwe",
+          "total": 372,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Hofmann, Matthias",
+          "total": 370,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 5,
+         "home": {
+          "name": "Buchmann, Holger",
+          "total": 368,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Moll, Erich",
+          "total": 354,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "day": 7,
+     "date": "2010-12-12",
+     "matches": [
+      {
+       "id": null,
+       "no": null,
+       "time": null,
+       "venue": null,
+       "home": "SB Broistedt",
+       "away": "Sp.Sch. Fahrdorf",
+       "home_total": 1886,
+       "home_points": 5,
+       "away_points": 0,
+       "away_total": 1840,
+       "played": true,
+       "duels": [
+        {
+         "pos": 1,
+         "home": {
+          "name": "Meyer, Hans Jörg",
+          "total": 382,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Pettersson, Alexander",
+          "total": 373,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 2,
+         "home": {
+          "name": "Hoppe, Thomas",
+          "total": 380,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Droppelmann, Henrik",
+          "total": 369,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 3,
+         "home": {
+          "name": "Peirick, Michael",
+          "total": 379,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Vollertsen, Stefan",
+          "total": 375,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 4,
+         "home": {
+          "name": "Keune, Andreas",
+          "total": 373,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Hofmann, Matthias",
+          "total": 363,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 5,
+         "home": {
+          "name": "Ullrich, Florian",
+          "total": 372,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Moll, Erich",
+          "total": 360,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        }
+       ]
+      },
+      {
+       "id": null,
+       "no": null,
+       "time": null,
+       "venue": null,
+       "home": "Braunschweiger SG",
+       "away": "SV Bassum v. 1848",
+       "home_total": 1886,
+       "home_points": 5,
+       "away_points": 0,
+       "away_total": 1843,
+       "played": true,
+       "duels": [
+        {
+         "pos": 1,
+         "home": {
+          "name": "Samojlenko, Valerij",
+          "total": 378,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Rother, Denis",
+          "total": 376,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 2,
+         "home": {
+          "name": "Sagun-Lewandowska, Miroslawa",
+          "total": 374,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Recker, Nina",
+          "total": 373,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 3,
+         "home": {
+          "name": "Gather, Markus",
+          "total": 374,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Poggenburg, Florian",
+          "total": 363,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 4,
+         "home": {
+          "name": "Meyer, Patrick",
+          "total": 376,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Brandt, Christian",
+          "total": 371,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 5,
+         "home": {
+          "name": "Hanse, Marco",
+          "total": 384,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Behrmann, Gerrit",
+          "total": 360,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        }
+       ]
+      },
+      {
+       "id": null,
+       "no": null,
+       "time": null,
+       "venue": null,
+       "home": "SSGi Bremen-Bassum I",
+       "away": "PSV Neustadt/Sachsen",
+       "home_total": 1882,
+       "home_points": 3,
+       "away_points": 2,
+       "away_total": 1865,
+       "played": true,
+       "duels": [
+        {
+         "pos": 1,
+         "home": {
+          "name": "Gevorgjan, Artur",
+          "total": 377,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Svetlik, Pavel",
+          "total": 379,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 2,
+         "home": {
+          "name": "Noeske, Antje",
+          "total": 378,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Putzmann, Mathias",
+          "total": 371,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 3,
+         "home": {
+          "name": "Michel, Pierre",
+          "total": 372,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Falkenberg, Anneliese",
+          "total": 376,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 4,
+         "home": {
+          "name": "Sandmann, Sascha",
+          "total": 377,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Bäcker, Michael",
+          "total": 369,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 5,
+         "home": {
+          "name": "Grieskamp, Albert",
+          "total": 378,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Simon, Manfred",
+          "total": 370,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        }
+       ]
+      },
+      {
+       "id": null,
+       "no": null,
+       "time": null,
+       "venue": null,
+       "home": "PSV Olympia Berlin",
+       "away": "SV 1935 Kriftel",
+       "home_total": 1875,
+       "home_points": 2,
+       "away_points": 3,
+       "away_total": 1879,
+       "played": true,
+       "duels": [
+        {
+         "pos": 1,
+         "home": {
+          "name": "Knapik, Wojciech",
+          "total": 380,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Reitz, Christian",
+          "total": 384,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 2,
+         "home": {
+          "name": "Thurmann, Stefanie",
+          "total": 375,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Bartkow-Kwiatowska, Beata",
+          "total": 379,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 3,
+         "home": {
+          "name": "Rexin, Torsten",
+          "total": 379,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Sänger, Dominik",
+          "total": 378,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 4,
+         "home": {
+          "name": "Potteck, Uwe",
+          "total": 369,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "van der Burg, Thomas",
+          "total": 373,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 5,
+         "home": {
+          "name": "Buchmann, Holger",
+          "total": 372,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Rink, Thomas",
+          "total": 365,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "clubs": {}
+  },
+  "1-bl-sued": {
+   "name": "1. Bundesliga Süd",
+   "tier": 1,
+   "group": "Süd",
+   "slug": "1-bl-sued",
+   "table": [],
+   "matchdays": [
+    {
+     "day": 1,
+     "date": "2010-10-17",
+     "matches": [
+      {
+       "id": null,
+       "no": null,
+       "time": null,
+       "venue": null,
+       "home": "Singoldschützen Großaitingen",
+       "away": "ESV Weil am Rhein",
+       "home_total": 1848,
+       "home_points": 2,
+       "away_points": 3,
+       "away_total": 1874,
+       "played": true,
+       "duels": [
+        {
+         "pos": 1,
+         "home": {
+          "name": "Wieler, Ralf",
+          "total": 361,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Kucana, Arben",
+          "total": 384,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 2,
+         "home": {
+          "name": "Hämmerle, Wilhelm",
+          "total": 372,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Schebesta, Christian",
+          "total": 370,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 3,
+         "home": {
+          "name": "Kugelmann, Sebastian",
+          "total": 379,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Abt, Markus",
+          "total": 372,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 4,
+         "home": {
+          "name": "Zieglmeir, Leonhard",
+          "total": 369,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Brunner, Jan",
+          "total": 373,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 5,
+         "home": {
+          "name": "Zerle, Peter",
+          "total": 367,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Ustaoglu, Mustafa",
+          "total": 375,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        }
+       ]
+      },
+      {
+       "id": null,
+       "no": null,
+       "time": null,
+       "venue": null,
+       "home": "Sgi Ludwigsburg",
+       "away": "SV Kelheim-Gmünd",
+       "home_total": 1877,
+       "home_points": 2,
+       "away_points": 3,
+       "away_total": 1784,
+       "played": true,
+       "duels": [
+        {
+         "pos": 1,
+         "home": {
+          "name": "Beaman, Brian",
+          "total": 379,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Rosner, Sebastian",
+          "total": 378,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 2,
+         "home": {
+          "name": "Brunner, Florian",
+          "total": 373,
+          "point": 0,
+          "shootoff": 9,
+          "series": []
+         },
+         "away": {
+          "name": "Sekaric, Jasna",
+          "total": 373,
+          "point": 1,
+          "shootoff": 10,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 3,
+         "home": {
+          "name": "Schneider, Andreas",
+          "total": 382,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Schultheiß, Christoph",
+          "total": 375,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 4,
+         "home": {
+          "name": "Dzierzon, Frederic",
+          "total": 373,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Dorjsuren, Munkhbayar",
+          "total": 378,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 5,
+         "home": {
+          "name": "Hochmuth, Julia",
+          "total": 370,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Piechaczek, Tobias",
+          "total": 375,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        }
+       ]
+      },
+      {
+       "id": null,
+       "no": null,
+       "time": null,
+       "venue": null,
+       "home": "SG Ulrichshögl",
+       "away": "Sgi Waldenburg",
+       "home_total": 1870,
+       "home_points": 0,
+       "away_points": 5,
+       "away_total": 1913,
+       "played": true,
+       "duels": [
+        {
+         "pos": 1,
+         "home": {
+          "name": "Fait, Vigilio,",
+          "total": 378,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Gontcharov, Vladimir",
+          "total": 379,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 2,
+         "home": {
+          "name": "Schönmetzler, Sandra",
+          "total": 375,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Ustaoglu, Abdullah",
+          "total": 385,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 3,
+         "home": {
+          "name": "Steinberger, Tobias",
+          "total": 360,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Käfer, Philipp",
+          "total": 378,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 4,
+         "home": {
+          "name": "Altbauer, Regina",
+          "total": 375,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Heise, Michael",
+          "total": 387,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 5,
+         "home": {
+          "name": "Heilgemeier, Manuel",
+          "total": 382,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Heise, Andreas",
+          "total": 384,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        }
+       ]
+      },
+      {
+       "id": null,
+       "no": null,
+       "time": null,
+       "venue": null,
+       "home": "SpSch TSV Ötlingen",
+       "away": "SSG Dynamit Fürth",
+       "home_total": 1883,
+       "home_points": 3,
+       "away_points": 2,
+       "away_total": 1860,
+       "played": true,
+       "duels": [
+        {
+         "pos": 1,
+         "home": {
+          "name": "Badaracchi, Mauro",
+          "total": 391,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Meyerhoff, Susanne",
+          "total": 380,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 2,
+         "home": {
+          "name": "Lengerer, Patrik",
+          "total": 377,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Verdicchio-Krause, Claudia",
+          "total": 378,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 3,
+         "home": {
+          "name": "Braun, Leo",
+          "total": 370,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Pfundstein, Kathrin",
+          "total": 365,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 4,
+         "home": {
+          "name": "Geipel, Markus",
+          "total": 366,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Pfizenmeier, Dan Christian",
+          "total": 373,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 5,
+         "home": {
+          "name": "Rieger, Achim",
+          "total": 379,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Roth, Volker",
+          "total": 364,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "day": 2,
+     "date": "2010-10-17",
+     "matches": [
+      {
+       "id": null,
+       "no": null,
+       "time": null,
+       "venue": null,
+       "home": "SSG Dynamit Fürth",
+       "away": "Singoldschützen Großaitingen",
+       "home_total": 1891,
+       "home_points": 5,
+       "away_points": 0,
+       "away_total": 1817,
+       "played": true,
+       "duels": [
+        {
+         "pos": 1,
+         "home": {
+          "name": "Meyerhoff, Susanne",
+          "total": 386,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Wieler, Ralf",
+          "total": 356,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 2,
+         "home": {
+          "name": "Verdicchio-Krause, Claudia",
+          "total": 383,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Hämmerle, Wilhelm",
+          "total": 365,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 3,
+         "home": {
+          "name": "Pfundstein, Kathrin",
+          "total": 379,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Kugelmann, Sebastian",
+          "total": 364,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 4,
+         "home": {
+          "name": "Pfizenmeier, Dan Christian",
+          "total": 378,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Zieglmeir, Leonhard",
+          "total": 368,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 5,
+         "home": {
+          "name": "Krause, Gordon",
+          "total": 365,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Zerle, Peter",
+          "total": 364,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        }
+       ]
+      },
+      {
+       "id": null,
+       "no": null,
+       "time": null,
+       "venue": null,
+       "home": "ESV Weil am Rhein",
+       "away": "SpSch TSV Ötlingen",
+       "home_total": 1869,
+       "home_points": 0,
+       "away_points": 5,
+       "away_total": 1901,
+       "played": true,
+       "duels": [
+        {
+         "pos": 1,
+         "home": {
+          "name": "Kucana, Arben",
+          "total": 380,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Badaracchi, Mauro",
+          "total": 382,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 2,
+         "home": {
+          "name": "Schebesta, Christian",
+          "total": 368,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Lengerer, Patrik",
+          "total": 381,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 3,
+         "home": {
+          "name": "Abt, Markus",
+          "total": 381,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Braun, Leo",
+          "total": 382,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 4,
+         "home": {
+          "name": "Brunner, Jan",
+          "total": 369,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Geipel, Markus",
+          "total": 380,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 5,
+         "home": {
+          "name": "Ustaoglu, Mustafa",
+          "total": 371,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Rieger, Achim",
+          "total": 376,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        }
+       ]
+      },
+      {
+       "id": null,
+       "no": null,
+       "time": null,
+       "venue": null,
+       "home": "Sgi Waldenburg",
+       "away": "Sgi Ludwigsburg",
+       "home_total": 1915,
+       "home_points": 5,
+       "away_points": 0,
+       "away_total": 1874,
+       "played": true,
+       "duels": [
+        {
+         "pos": 1,
+         "home": {
+          "name": "Gontcharov, Vladimir",
+          "total": 382,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Beaman, Brian",
+          "total": 376,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 2,
+         "home": {
+          "name": "Ustaoglu, Abdullah",
+          "total": 386,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Brunner, Florian",
+          "total": 385,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 3,
+         "home": {
+          "name": "Heise, Michael",
+          "total": 384,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Schneider, Andreas",
+          "total": 378,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 4,
+         "home": {
+          "name": "Heise, Andreas",
+          "total": 387,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Dzierzon, Frederic",
+          "total": 368,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 5,
+         "home": {
+          "name": "Renner, Wolfgang",
+          "total": 376,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Roth, Franz",
+          "total": 367,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        }
+       ]
+      },
+      {
+       "id": null,
+       "no": null,
+       "time": null,
+       "venue": null,
+       "home": "SV Kelheim-Gmünd",
+       "away": "SG Ulrichshögl",
+       "home_total": 1889,
+       "home_points": 3,
+       "away_points": 2,
+       "away_total": 1875,
+       "played": true,
+       "duels": [
+        {
+         "pos": 1,
+         "home": {
+          "name": "Rosner, Sebastian",
+          "total": 374,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Fait, Vigilio,",
+          "total": 378,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 2,
+         "home": {
+          "name": "Sekaric, Jasna",
+          "total": 378,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Schönmetzler, Sandra",
+          "total": 368,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 3,
+         "home": {
+          "name": "Schultheiß, Christoph",
+          "total": 375,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Steinberger, Tobias",
+          "total": 371,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 4,
+         "home": {
+          "name": "Dorjsuren, Munkhbayar",
+          "total": 380,
+          "point": 0,
+          "shootoff": 9,
+          "series": []
+         },
+         "away": {
+          "name": "Altbauer, Regina",
+          "total": 380,
+          "point": 1,
+          "shootoff": 10,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 5,
+         "home": {
+          "name": "Piechaczek, Tobias",
+          "total": 382,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Heilgemeier, Manuel",
+          "total": 378,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "day": 3,
+     "date": "2010-10-31",
+     "matches": [
+      {
+       "id": null,
+       "no": null,
+       "time": null,
+       "venue": null,
+       "home": "ESV Weil am Rhein",
+       "away": "SV Kelheim-Gmünd",
+       "home_total": 1868,
+       "home_points": 2,
+       "away_points": 3,
+       "away_total": 1886,
+       "played": true,
+       "duels": [
+        {
+         "pos": 1,
+         "home": {
+          "name": "Kucana, Arben",
+          "total": 375,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Piechaczek, Tobias",
+          "total": 371,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 2,
+         "home": {
+          "name": "Abt, Markus",
+          "total": 381,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Karsch, Thomas",
+          "total": 374,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 3,
+         "home": {
+          "name": "Ustaoglu, Mustafa",
+          "total": 373,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Rosner, Sebastian",
+          "total": 381,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 4,
+         "home": {
+          "name": "Brunner, Jan",
+          "total": 365,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Sekaric, Jasna",
+          "total": 382,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 5,
+         "home": {
+          "name": "Schebesta, Christian",
+          "total": 374,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Schultheiß, Christoph",
+          "total": 378,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        }
+       ]
+      },
+      {
+       "id": null,
+       "no": null,
+       "time": null,
+       "venue": null,
+       "home": "Singoldschützen Großaitingen",
+       "away": "SpSch TSV Ötlingen",
+       "home_total": 1815,
+       "home_points": 0,
+       "away_points": 5,
+       "away_total": 1863,
+       "played": true,
+       "duels": [
+        {
+         "pos": 1,
+         "home": {
+          "name": "Kugelmann, Sebastian",
+          "total": 373,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Lengerer, Patrik",
+          "total": 380,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 2,
+         "home": {
+          "name": "Hämmerle, Wilhelm",
+          "total": 362,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Braun, Leo",
+          "total": 381,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 3,
+         "home": {
+          "name": "Zieglmeir, Leonhard",
+          "total": 358,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Geipel, Markus",
+          "total": 378,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 4,
+         "home": {
+          "name": "Zerle, Peter",
+          "total": 361,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Kobarg, Jörg",
+          "total": 362,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 5,
+         "home": {
+          "name": "Wieler, Ralf",
+          "total": 361,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Scharpf, Stefan",
+          "total": 362,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        }
+       ]
+      },
+      {
+       "id": null,
+       "no": null,
+       "time": null,
+       "venue": null,
+       "home": "Sgi Waldenburg",
+       "away": "SSG Dynamit Fürth",
+       "home_total": 1897,
+       "home_points": 4,
+       "away_points": 1,
+       "away_total": 1876,
+       "played": true,
+       "duels": [
+        {
+         "pos": 1,
+         "home": {
+          "name": "Ustaoglu, Abdullah",
+          "total": 388,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Meyerhoff, Susanne",
+          "total": 381,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 2,
+         "home": {
+          "name": "Heise, Michael",
+          "total": 380,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Verdicchio-Krause, Claudia",
+          "total": 378,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 3,
+         "home": {
+          "name": "Heise, Andreas",
+          "total": 370,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Pfizenmeier, Dan Christian",
+          "total": 366,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 4,
+         "home": {
+          "name": "Gontcharov, Vladimir",
+          "total": 383,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Pfundstein, Kathrin",
+          "total": 374,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 5,
+         "home": {
+          "name": "Renner, Wolfgang",
+          "total": 376,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Kelch, Christian",
+          "total": 377,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        }
+       ]
+      },
+      {
+       "id": null,
+       "no": null,
+       "time": null,
+       "venue": null,
+       "home": "SG Ulrichshögl",
+       "away": "Sgi Ludwigsburg",
+       "home_total": 1854,
+       "home_points": 1,
+       "away_points": 4,
+       "away_total": 1875,
+       "played": true,
+       "duels": [
+        {
+         "pos": 1,
+         "home": {
+          "name": "Heilgemeier, Manuel",
+          "total": 374,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Schneider, Andreas",
+          "total": 377,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 2,
+         "home": {
+          "name": "Fait, Vigilio,",
+          "total": 376,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Brunner, Florian",
+          "total": 381,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 3,
+         "home": {
+          "name": "Altbauer, Regina",
+          "total": 368,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Gloor, Paddy",
+          "total": 375,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 4,
+         "home": {
+          "name": "Schönmetzler, Sandra",
+          "total": 369,
+          "point": 1,
+          "shootoff": 9,
+          "series": []
+         },
+         "away": {
+          "name": "Dzierzon, Frederic",
+          "total": 369,
+          "point": 0,
+          "shootoff": 8,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 5,
+         "home": {
+          "name": "Steinberger, Tobias",
+          "total": 367,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Hochmuth, Julia",
+          "total": 373,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "day": 4,
+     "date": "2010-10-31",
+     "matches": [
+      {
+       "id": null,
+       "no": null,
+       "time": null,
+       "venue": null,
+       "home": "SSG Dynamit Fürth",
+       "away": "ESV Weil am Rhein",
+       "home_total": 1884,
+       "home_points": 5,
+       "away_points": 0,
+       "away_total": 1856,
+       "played": true,
+       "duels": [
+        {
+         "pos": 1,
+         "home": {
+          "name": "Meyerhoff, Susanne",
+          "total": 379,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Kucana, Arben",
+          "total": 374,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 2,
+         "home": {
+          "name": "Verdicchio-Krause, Claudia",
+          "total": 383,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Abt, Markus",
+          "total": 376,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 3,
+         "home": {
+          "name": "Pfizenmeier, Dan Christian",
+          "total": 373,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Ustaoglu, Mustafa",
+          "total": 370,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 4,
+         "home": {
+          "name": "Pfundstein, Kathrin",
+          "total": 377,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Schebesta, Christian",
+          "total": 367,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 5,
+         "home": {
+          "name": "Kelch, Christian",
+          "total": 372,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Gottlieb, Michaela",
+          "total": 369,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        }
+       ]
+      },
+      {
+       "id": null,
+       "no": null,
+       "time": null,
+       "venue": null,
+       "home": "Sgi Ludwigsburg",
+       "away": "Singoldschützen Großaitingen",
+       "home_total": 1885,
+       "home_points": 4,
+       "away_points": 1,
+       "away_total": 1826,
+       "played": true,
+       "duels": [
+        {
+         "pos": 1,
+         "home": {
+          "name": "Schneider, Andreas",
+          "total": 377,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Kugelmann, Sebastian",
+          "total": 378,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 2,
+         "home": {
+          "name": "Brunner, Florian",
+          "total": 377,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Hämmerle, Wilhelm",
+          "total": 360,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 3,
+         "home": {
+          "name": "Gloor, Paddy",
+          "total": 381,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Zieglmeir, Leonhard",
+          "total": 366,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 4,
+         "home": {
+          "name": "Hochmuth, Julia",
+          "total": 381,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Zerle, Peter",
+          "total": 353,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 5,
+         "home": {
+          "name": "Roth, Franz",
+          "total": 369,
+          "point": 1,
+          "shootoff": 7,
+          "series": []
+         },
+         "away": {
+          "name": "Wieler, Ralf",
+          "total": 369,
+          "point": 0,
+          "shootoff": 6,
+          "series": []
+         },
+         "flags": []
+        }
+       ]
+      },
+      {
+       "id": null,
+       "no": null,
+       "time": null,
+       "venue": null,
+       "home": "SV Kelheim-Gmünd",
+       "away": "Sgi Waldenburg",
+       "home_total": 1871,
+       "home_points": 2,
+       "away_points": 3,
+       "away_total": 1893,
+       "played": true,
+       "duels": [
+        {
+         "pos": 1,
+         "home": {
+          "name": "Piechaczek, Tobias",
+          "total": 375,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Ustaoglu, Abdullah",
+          "total": 387,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 2,
+         "home": {
+          "name": "Karsch, Thomas",
+          "total": 373,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Heise, Michael",
+          "total": 382,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 3,
+         "home": {
+          "name": "Rosner, Sebastian",
+          "total": 378,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Heise, Andreas",
+          "total": 377,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 4,
+         "home": {
+          "name": "Sekaric, Jasna",
+          "total": 381,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Gontcharov, Vladimir",
+          "total": 380,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 5,
+         "home": {
+          "name": "Schultheiß, Christoph",
+          "total": 364,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Renner, Wolfgang",
+          "total": 367,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        }
+       ]
+      },
+      {
+       "id": null,
+       "no": null,
+       "time": null,
+       "venue": null,
+       "home": "SpSch TSV Ötlingen",
+       "away": "SG Ulrichshögl",
+       "home_total": 1872,
+       "home_points": 3,
+       "away_points": 2,
+       "away_total": 1871,
+       "played": true,
+       "duels": [
+        {
+         "pos": 1,
+         "home": {
+          "name": "Lengerer, Patrik",
+          "total": 379,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Heilgemeier, Manuel",
+          "total": 372,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 2,
+         "home": {
+          "name": "Rieger, Achim",
+          "total": 374,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Fait, Vigilio,",
+          "total": 379,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 3,
+         "home": {
+          "name": "Braun, Leo",
+          "total": 381,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Altbauer, Regina",
+          "total": 375,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 4,
+         "home": {
+          "name": "Geipel, Markus",
+          "total": 372,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Schönmetzler, Sandra",
+          "total": 369,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 5,
+         "home": {
+          "name": "Kobarg, Jörg",
+          "total": 366,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Steinberger, Tobias",
+          "total": 376,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "day": 5,
+     "date": "2010-11-15",
+     "matches": [
+      {
+       "id": null,
+       "no": null,
+       "time": null,
+       "venue": null,
+       "home": "SG Ulrichshögl",
+       "away": "ESV Weil am Rhein",
+       "home_total": 1847,
+       "home_points": 3,
+       "away_points": 2,
+       "away_total": 1852,
+       "played": true,
+       "duels": [
+        {
+         "pos": 1,
+         "home": {
+          "name": "Heilgemeier, Manuel",
+          "total": 370,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Kucana, Arben",
+          "total": 366,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 2,
+         "home": {
+          "name": "Altbauer, Regina",
+          "total": 366,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Abt, Markus",
+          "total": 374,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 3,
+         "home": {
+          "name": "Steiner, Sylvia",
+          "total": 370,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Ustaoglu, Mustafa",
+          "total": 369,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 4,
+         "home": {
+          "name": "Schönmetzler, Sandra",
+          "total": 365,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Schebesta, Christian",
+          "total": 372,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 5,
+         "home": {
+          "name": "Steinberger, Tobias",
+          "total": 376,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Brunner, Jan",
+          "total": 371,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        }
+       ]
+      },
+      {
+       "id": null,
+       "no": null,
+       "time": null,
+       "venue": null,
+       "home": "SV Kelheim-Gmünd",
+       "away": "SpSch TSV Ötlingen",
+       "home_total": 1866,
+       "home_points": 4,
+       "away_points": 1,
+       "away_total": 1870,
+       "played": true,
+       "duels": [
+        {
+         "pos": 1,
+         "home": {
+          "name": "Sekaric, Jasna",
+          "total": 379,
+          "point": 1,
+          "shootoff": 10,
+          "series": []
+         },
+         "away": {
+          "name": "Lengerer, Patrik",
+          "total": 379,
+          "point": 0,
+          "shootoff": 9,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 2,
+         "home": {
+          "name": "Rosner, Sebastian",
+          "total": 375,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Braun, Leo",
+          "total": 381,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 3,
+         "home": {
+          "name": "Piechaczek, Tobias",
+          "total": 375,
+          "point": 1,
+          "shootoff": 9,
+          "series": []
+         },
+         "away": {
+          "name": "Rieger, Achim",
+          "total": 375,
+          "point": 0,
+          "shootoff": 8,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 4,
+         "home": {
+          "name": "Schultheiß, Christoph",
+          "total": 372,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Geipel, Markus",
+          "total": 371,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 5,
+         "home": {
+          "name": "Kapica, Martin",
+          "total": 365,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Barner, Daniel",
+          "total": 364,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        }
+       ]
+      },
+      {
+       "id": null,
+       "no": null,
+       "time": null,
+       "venue": null,
+       "home": "SSG Dynamit Fürth",
+       "away": "Sgi Ludwigsburg",
+       "home_total": 1857,
+       "home_points": 3,
+       "away_points": 2,
+       "away_total": 1873,
+       "played": true,
+       "duels": [
+        {
+         "pos": 1,
+         "home": {
+          "name": "Meyerhoff, Susanne",
+          "total": 383,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Brunner, Florian",
+          "total": 379,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 2,
+         "home": {
+          "name": "Verdicchio-Krause, Claudia",
+          "total": 378,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Schneider, Andreas",
+          "total": 374,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 3,
+         "home": {
+          "name": "Pfundstein, Kathrin",
+          "total": 377,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Gloor, Paddy",
+          "total": 373,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 4,
+         "home": {
+          "name": "Pfizenmeier, Dan Christian",
+          "total": 358,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Hochmuth, Julia",
+          "total": 369,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 5,
+         "home": {
+          "name": "Roth, Volker",
+          "total": 361,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Dzierzon, Frederic",
+          "total": 378,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        }
+       ]
+      },
+      {
+       "id": null,
+       "no": null,
+       "time": null,
+       "venue": null,
+       "home": "Singoldschützen Großaitingen",
+       "away": "Sgi Waldenburg",
+       "home_total": 1841,
+       "home_points": 0,
+       "away_points": 5,
+       "away_total": 1883,
+       "played": true,
+       "duels": [
+        {
+         "pos": 1,
+         "home": {
+          "name": "Kugelmann, Sebastian",
+          "total": 377,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Ustaoglu, Abdullah",
+          "total": 377,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 2,
+         "home": {
+          "name": "Zieglmeir, Leonhard",
+          "total": 368,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Heise, Michael",
+          "total": 380,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 3,
+         "home": {
+          "name": "Hämmerle, Wilhelm",
+          "total": 368,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Heise, Andreas",
+          "total": 376,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 4,
+         "home": {
+          "name": "Wieler, Ralf",
+          "total": 360,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Käfer, Philipp",
+          "total": 373,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 5,
+         "home": {
+          "name": "Zerle, Peter",
+          "total": 368,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Renner, Wolfgang",
+          "total": 377,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "day": 6,
+     "date": "2011-01-09",
+     "matches": [
+      {
+       "id": null,
+       "no": null,
+       "time": null,
+       "venue": null,
+       "home": "SG Ulrichshögl",
+       "away": "SSG Dynamit Fürth",
+       "home_total": 1862,
+       "home_points": 3,
+       "away_points": 2,
+       "away_total": 1850,
+       "played": true,
+       "duels": [
+        {
+         "pos": 1,
+         "home": {
+          "name": "Fait, Vigilio,",
+          "total": 375,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Meyerhoff, Susanne",
+          "total": 378,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 2,
+         "home": {
+          "name": "Heilgemeier, Manuel",
+          "total": 372,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Verdicchio-Krause, Claudia",
+          "total": 371,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 3,
+         "home": {
+          "name": "Altbauer, Regina",
+          "total": 375,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Pfundstein, Kathrin",
+          "total": 381,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 4,
+         "home": {
+          "name": "Steinberger, Tobias",
+          "total": 364,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Pfizenmeier, Dan Christian",
+          "total": 363,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 5,
+         "home": {
+          "name": "Schönmetzler, Sandra",
+          "total": 376,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Krause, Gordon",
+          "total": 357,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        }
+       ]
+      },
+      {
+       "id": null,
+       "no": null,
+       "time": null,
+       "venue": null,
+       "home": "ESV Weil am Rhein",
+       "away": "Sgi Waldenburg",
+       "home_total": 1861,
+       "home_points": 0,
+       "away_points": 5,
+       "away_total": 1896,
+       "played": true,
+       "duels": [
+        {
+         "pos": 1,
+         "home": {
+          "name": "Abt, Markus",
+          "total": 376,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Ustaoglu, Abdullah",
+          "total": 379,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 2,
+         "home": {
+          "name": "Kucana, Arben",
+          "total": 379,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Heise, Michael",
+          "total": 381,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 3,
+         "home": {
+          "name": "Ustaoglu, Mustafa",
+          "total": 367,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Gontcharov, Vladimir",
+          "total": 377,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 4,
+         "home": {
+          "name": "Schebesta, Christian",
+          "total": 370,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Heise, Andreas",
+          "total": 385,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 5,
+         "home": {
+          "name": "Brunner, Jan",
+          "total": 369,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Renner, Wolfgang",
+          "total": 374,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        }
+       ]
+      },
+      {
+       "id": null,
+       "no": null,
+       "time": null,
+       "venue": null,
+       "home": "SV Kelheim-Gmünd",
+       "away": "Singoldschützen Großaitingen",
+       "home_total": 1880,
+       "home_points": 4,
+       "away_points": 1,
+       "away_total": 1839,
+       "played": true,
+       "duels": [
+        {
+         "pos": 1,
+         "home": {
+          "name": "Dorjsuren, Munkhbayar",
+          "total": 373,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Kugelmann, Sebastian",
+          "total": 374,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 2,
+         "home": {
+          "name": "Rosner, Sebastian",
+          "total": 383,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Zieglmeir, Leonhard",
+          "total": 373,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 3,
+         "home": {
+          "name": "Piechaczek, Tobias",
+          "total": 374,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Hämmerle, Wilhelm",
+          "total": 366,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 4,
+         "home": {
+          "name": "Karsch, Thomas",
+          "total": 370,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Zerle, Peter",
+          "total": 364,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 5,
+         "home": {
+          "name": "Schultheiß, Christoph",
+          "total": 380,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Wieler, Ralf",
+          "total": 362,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        }
+       ]
+      },
+      {
+       "id": null,
+       "no": null,
+       "time": null,
+       "venue": null,
+       "home": "SpSch TSV Ötlingen",
+       "away": "Sgi Ludwigsburg",
+       "home_total": 1874,
+       "home_points": 2,
+       "away_points": 3,
+       "away_total": 1878,
+       "played": true,
+       "duels": [
+        {
+         "pos": 1,
+         "home": {
+          "name": "Badaracchi, Mauro",
+          "total": 379,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Schneider, Andreas",
+          "total": 382,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 2,
+         "home": {
+          "name": "Lengerer, Patrik",
+          "total": 386,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Beaman, Brian",
+          "total": 391,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 3,
+         "home": {
+          "name": "Braun, Leo",
+          "total": 373,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Hochmuth, Julia",
+          "total": 372,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 4,
+         "home": {
+          "name": "Rieger, Achim",
+          "total": 371,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Dzierzon, Frederic",
+          "total": 362,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 5,
+         "home": {
+          "name": "Kobarg, Jörg",
+          "total": 365,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Roth, Franz",
+          "total": 371,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "day": 7,
+     "date": "2011-01-09",
+     "matches": [
+      {
+       "id": null,
+       "no": null,
+       "time": null,
+       "venue": null,
+       "home": "Singoldschützen Großaitingen",
+       "away": "SG Ulrichshögl",
+       "home_total": 1845,
+       "home_points": 0,
+       "away_points": 5,
+       "away_total": 1885,
+       "played": true,
+       "duels": [
+        {
+         "pos": 1,
+         "home": {
+          "name": "Kugelmann, Sebastian",
+          "total": 369,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Fait, Vigilio,",
+          "total": 387,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 2,
+         "home": {
+          "name": "Zieglmeir, Leonhard",
+          "total": 374,
+          "point": 0,
+          "shootoff": 7,
+          "series": []
+         },
+         "away": {
+          "name": "Heilgemeier, Manuel",
+          "total": 374,
+          "point": 1,
+          "shootoff": 10,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 3,
+         "home": {
+          "name": "Hämmerle, Wilhelm",
+          "total": 376,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Altbauer, Regina",
+          "total": 380,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 4,
+         "home": {
+          "name": "Zerle, Peter",
+          "total": 364,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Steinberger, Tobias",
+          "total": 366,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 5,
+         "home": {
+          "name": "Wieler, Ralf",
+          "total": 362,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Schönmetzler, Sandra",
+          "total": 378,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        }
+       ]
+      },
+      {
+       "id": null,
+       "no": null,
+       "time": null,
+       "venue": null,
+       "home": "Sgi Waldenburg",
+       "away": "SpSch TSV Ötlingen",
+       "home_total": 1893,
+       "home_points": 2,
+       "away_points": 3,
+       "away_total": 1883,
+       "played": true,
+       "duels": [
+        {
+         "pos": 1,
+         "home": {
+          "name": "Ustaoglu, Abdullah",
+          "total": 385,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Badaracchi, Mauro",
+          "total": 387,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 2,
+         "home": {
+          "name": "Heise, Michael",
+          "total": 386,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Lengerer, Patrik",
+          "total": 383,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 3,
+         "home": {
+          "name": "Gontcharov, Vladimir",
+          "total": 377,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Braun, Leo",
+          "total": 383,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 4,
+         "home": {
+          "name": "Heise, Andreas",
+          "total": 366,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Rieger, Achim",
+          "total": 367,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 5,
+         "home": {
+          "name": "Renner, Wolfgang",
+          "total": 379,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Kobarg, Jörg",
+          "total": 363,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        }
+       ]
+      },
+      {
+       "id": null,
+       "no": null,
+       "time": null,
+       "venue": null,
+       "home": "Sgi Ludwigsburg",
+       "away": "ESV Weil am Rhein",
+       "home_total": 1866,
+       "home_points": 3,
+       "away_points": 2,
+       "away_total": 1864,
+       "played": true,
+       "duels": [
+        {
+         "pos": 1,
+         "home": {
+          "name": "Schneider, Andreas",
+          "total": 380,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Abt, Markus",
+          "total": 371,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 2,
+         "home": {
+          "name": "Beaman, Brian",
+          "total": 374,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Kucana, Arben",
+          "total": 377,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 3,
+         "home": {
+          "name": "Hochmuth, Julia",
+          "total": 374,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Ustaoglu, Mustafa",
+          "total": 370,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 4,
+         "home": {
+          "name": "Zintel, Reinhard",
+          "total": 363,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Schebesta, Christian",
+          "total": 377,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 5,
+         "home": {
+          "name": "Roth, Franz",
+          "total": 375,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Gottlieb, Michaela",
+          "total": 369,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        }
+       ]
+      },
+      {
+       "id": null,
+       "no": null,
+       "time": null,
+       "venue": null,
+       "home": "SSG Dynamit Fürth",
+       "away": "SV Kelheim-Gmünd",
+       "home_total": 1855,
+       "home_points": 3,
+       "away_points": 2,
+       "away_total": 1880,
+       "played": true,
+       "duels": [
+        {
+         "pos": 1,
+         "home": {
+          "name": "Meyerhoff, Susanne",
+          "total": 382,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Dorjsuren, Munkhbayar",
+          "total": 375,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 2,
+         "home": {
+          "name": "Verdicchio-Krause, Claudia",
+          "total": 375,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Rosner, Sebastian",
+          "total": 373,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 3,
+         "home": {
+          "name": "Pfundstein, Kathrin",
+          "total": 381,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Piechaczek, Tobias",
+          "total": 374,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 4,
+         "home": {
+          "name": "Pfizenmeier, Dan Christian",
+          "total": 369,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Karsch, Thomas",
+          "total": 373,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 5,
+         "home": {
+          "name": "Roth, Volker",
+          "total": 348,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Schultheiß, Christoph",
+          "total": 385,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "clubs": {}
+  }
+ }
+}

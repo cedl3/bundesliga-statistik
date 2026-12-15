@@ -1,0 +1,32 @@
+# LP-Bundesliga Statistik
+
+Statische Statistik-Website zur DSB-Bundesliga Luftpistole (1. und 2. Bundesliga, seit 2010/11).
+
+## Ablauf
+
+```bash
+pip install -r requirements.txt                   # pdftotext (poppler-utils) wird fürs Archiv gebraucht
+python3 scraper/scrape.py                         # laufende Saison von bundesliga.dsb.de -> data/seasons/<saison>.json
+python3 scraper/import_archive.py archiv --download   # einmalig: Archiv-ZIPs 2010/11–2025/26 laden und einlesen
+python3 build.py                                  # erzeugt site/ (reines HTML/CSS/JS, kein Server nötig)
+```
+
+`site/index.html` direkt im Browser öffnen oder den Ordner auf einen beliebigen Webspace bzw. GitHub Pages legen.
+
+## Hinweise
+
+- Die DSB-Seite zeigt nur die laufende Saison; ältere Saisons kommen aus dem Archiv (PDF bzw. Excel).
+- Schützen werden über den Namen zusammengeführt („Nachname, Vorname“). Abweichende Schreibweisen ergeben getrennte Profile.
+- Vereine werden über einen normalisierten Namen zusammengeführt („v.“ = „von“, Bindestriche, „e.V.“).
+- Schnitte ignorieren Ergebnisse unter 300 Ringen (Abbruch/Nichtantritt).
+- Tabellen der Archivsaisons werden aus den Begegnungen berechnet (ohne Strafpunkte, ohne Bundesligafinale).
+- Bekannte Lücken im Archiv: 2020/21 (Corona, keine Saison), einige 2. BL-Begegnungen und der 2. Wettkampftag 1. BL Süd 2024/25 ohne Einzelergebnisse.
+
+## Hosting (GitHub Pages)
+
+Die Seite wird automatisch von GitHub Actions gebaut (`.github/workflows/website.yml`), `site/` wird nicht eingecheckt.
+
+- **Änderungen veröffentlichen:** Code, Vorlagen oder Daten ändern und nach `main` pushen. Ein paar Minuten später ist die neue Version online.
+- **Automatische Aktualisierung:** Samstags und sonntags um 21 Uhr (MEZ) sowie montags und mittwochs früh holt der Job die laufende Saison von bundesliga.dsb.de. Nur wenn es neue Ergebnisse gibt, werden die Daten committet und die Seite neu veröffentlicht.
+- **Manuell aktualisieren:** Im Repository unter *Actions → Website aktualisieren und veröffentlichen → Run workflow*.
+- **Neue Saison:** Der Scraper erkennt die Saison selbst und legt `data/seasons/<saison>.json` an. Für die Spieltermine `data/termine.json` ergänzen.

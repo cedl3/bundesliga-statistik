@@ -1,0 +1,93 @@
+name: Website aktualisieren und veröffentlichen
+
+on:
+  # Nach Wettkampftagen neue Ergebnisse holen (Zeiten in UTC):
+  # Sa + So 20:00 UTC (21 Uhr MEZ), Mo + Mi 05:00 UTC für Nachträge/Korrekturen
+  schedule:
+    - cron: "0 20 * * 6,0"
+    - cron: "0 5 * * 1,3"
+  # Jede Änderung an Code, Vorlagen oder Daten wird sofort veröffentlicht
+  push:
+    branches: [main]
+  # Manuell starten: Actions -> diesen Workflow -> "Run workflow"
+  workflow_dispatch:
+    inputs:
+      scrape:
+        description: "Neue Daten von bundesliga.dsb.de holen"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: website
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      deploy: ${{ steps.decide.outputs.deploy }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Daten holen
+        id: scrape
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.scrape)
+        run: |
+          python scraper/scrape.py
+          # Nur committen, wenn sich mehr als der Zeitstempel geändert hat
+          if git diff -U0 data | grep -E '^[+-] ' | grep -vq '"scraped_at"'; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data
+            git commit -m "Daten aktualisiert ($(date -u +%Y-%m-%d))"
+            git pull --rebase
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            git checkout -- data
+            echo "Keine neuen Ergebnisse."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Entscheiden, ob veröffentlicht wird
+        id: decide
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "${{ steps.scrape.outputs.changed }}" != "true" ]; then
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Website bauen
+        if: steps.decide.outputs.deploy == 'true'
+        run: |
+          python build.py
+          touch site/.nojekyll
+
+      - uses: actions/upload-pages-artifact@v5
+        if: steps.decide.outputs.deploy == 'true'
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.deploy == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

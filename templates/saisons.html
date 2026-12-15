@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% import "macros.html" as M with context %}
+{% block title %}Alle Saisons{% endblock %}
+{% block content %}
+<h1>Alle Saisons</h1>
+<section class="card">
+<h2>Nord gegen Süd über die Jahre</h2>
+<p class="muted small">Durchschnitt pro Einzelergebnis in der 1. Bundesliga. 2020/21 fiel aus.</p>
+<div class="legend"><span><i style="background:var(--c-nord)"></i>Nord</span><span><i style="background:var(--c-sued)"></i>Süd</span></div>
+{{ ns_chart|safe }}
+<details><summary class="small">Als Tabelle</summary>
+<table class="data"><thead><tr><th>Saison</th><th class="num">Nord</th><th class="num">Süd</th></tr></thead><tbody>
+{% for s, n, so in ns_rows %}<tr><td>{{ M.seasonfmt(s) }}</td><td class="num">{{ n|de(2) }}</td><td class="num">{{ so|de(2) }}</td></tr>{% endfor %}</tbody></table></details>
+</section>
+<section class="card">
+<table class="data"><thead><tr><th>Saison</th><th>Meister Nord</th><th>Meister Süd</th><th class="num">Schnitt Nord</th><th class="num">Schnitt Süd</th><th>Bestes Einzelergebnis</th></tr></thead><tbody>
+{% for s in seasons|reverse %}{% set sm = summaries[s] %}{% set ch = champions[s] %}
+<tr><td><a href="saison/{{ s }}.html"><b>{{ M.seasonfmt(s) }}</b></a>{% if s == current %} <span class="badge">läuft</span>{% endif %}</td>
+<td>{% if ch.Nord %}{{ M.T(ch.Nord.key, ch.Nord.team) }}{% endif %}</td>
+<td>{% if ch['Süd'] %}{{ M.T(ch['Süd'].key, ch['Süd'].team) }}{% endif %}</td>
+{% for g in ['Nord','Süd'] %}<td class="num">{% for x in sm.groups if x.group == g %}{{ x.avg|de(2) }}{% endfor %}</td>{% endfor %}
+<td>{% if sm.top_results %}{% set r = sm.top_results[0] %}<b>{{ r.total }}</b> {{ M.P(r.pk) }}{% endif %}</td></tr>
+{% endfor %}</tbody></table>
+<p class="muted small">„Meister“ = Tabellenerster nach der Runde (das Bundesligafinale ist nicht enthalten).</p>
+</section>
+{% endblock %}

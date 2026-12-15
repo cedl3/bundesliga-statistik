@@ -1,0 +1,35 @@
+{% extends "base.html" %}{% import "macros.html" as M with context %}
+{% block title %}{{ p.name }}{% endblock %}
+{% block content %}
+<p class="crumbs"><a href="{{ base }}schuetzen.html">Schützen</a></p>
+<h1>{{ p.name }}</h1>
+<p class="lede">{% for tk in p.team_keys %}{{ M.T(tk) }}{% if not loop.last %} · {% endif %}{% endfor %}
+<br><span class="muted">{{ p.seasons|length }} Saison{{ 'en' if p.seasons|length != 1 }} ({{ M.seasonfmt(p.first) }} bis {{ M.seasonfmt(p.last) }}){% if info %} · Jahrgang {{ info.jahrgang }} · {{ info.nation }}{% endif %}</span></p>
+<div class="kpis">
+  <div><b>{{ p.avg|de(2) }}</b><span>Schnitt lifetime</span></div>
+  <div><b>{{ p.n }}</b><span>Duelle</span></div>
+  <div><b>{{ p.wins }}:{{ p.losses }}</b><span>Bilanz ({{ p.winpct|de(0) }} %)</span></div>
+  <div><b>{{ p.best }}</b><span>Bestleistung</span></div>
+  <div><b>{{ p.streak }}</b><span>Längste Siegesserie</span></div>
+  <div><b>{{ p.cur_streak }}</b><span>Aktuelle Serie</span></div>
+  <div><b>{{ p.n_thr }}</b><span>Ergebnisse ab {{ p.thr }} ({{ (100 * p.n_thr / p.n)|de(0) }} %)</span></div>
+  <div><b>{{ p.n_thr2 }}</b><span>Ergebnisse ab {{ p.thr + 5 }} ({{ (100 * p.n_thr2 / p.n)|de(0) }} %)</span></div>
+  <div><b>{{ p.so_w }}:{{ p.so_n - p.so_w }}</b><span>Stechen</span></div>
+</div>
+{% if p.streak_from %}<p class="small muted">Längste Siegesserie: {{ p.streak }} Siege von {{ M.seasonfmt(p.streak_from.season) }} ({{ p.streak_from.day }}. WK) bis {{ M.seasonfmt(p.streak_to.season) }} ({{ p.streak_to.day }}. WK).</p>{% endif %}
+{% if chart %}<section class="card"><h2>Schnitt pro Saison</h2>{{ chart|safe }}</section>{% endif %}
+{% if hist %}<section class="card"><h2>Ergebnisverteilung</h2>{{ hist|safe }}</section>{% endif %}
+
+<section class="card"><h2>Saisons</h2>
+<table class="data"><thead><tr><th>Saison</th><th>Verein</th><th>Liga</th><th class="num">Duelle</th><th class="num">S:N</th><th class="num">Schnitt</th><th class="num">Best</th><th class="num">Serie</th></tr></thead><tbody>
+{% for s in p.per_season|reverse %}<tr><td><a href="{{ base }}saison/{{ s.season }}.html">{{ M.seasonfmt(s.season) }}</a></td><td>{{ M.T(s.tk, s.team) }}</td><td class="small">{{ M.L(s.season, s.league, s.league_name) }}</td><td class="num">{{ s.n }}</td><td class="num">{{ s.wins }}:{{ s.losses }}</td><td class="num strong">{{ s.avg|de(2) }}</td><td class="num">{{ s.best }}</td><td class="num">{{ s.streak }}</td></tr>{% endfor %}
+</tbody></table></section>
+<section class="card"><h2>Alle Ergebnisse</h2>
+<table class="data"><thead><tr><th>Saison</th><th>WK</th><th>Verein</th><th class="num">Pos.</th><th class="num">Ringe</th><th class="num"></th><th class="num">Gegner</th><th>Gegner</th><th>Serien</th></tr></thead><tbody>
+{% for r in p.duels|reverse %}<tr><td class="small">{{ M.L(r.season, r.league, r.season) }}</td><td class="small muted">{{ r.day }}.{% if r.date %} <span class="hide-s">{{ r.date|date }}</span>{% endif %}</td><td class="small">{{ M.T(r.tk, r.team) }} <span class="muted">gg.</span> {{ M.T(r.otk, r.opp_team) }}</td>
+<td class="num muted">{{ r.pos }}</td><td class="num strong">{{ r.total }}{% if r.shootoff is not none %}<sup>{{ r.shootoff }}</sup>{% endif %}</td>
+<td class="num"><span class="res {{ 'w' if r.win else 'l' }}">{{ 'S' if r.win else 'N' }}</span></td>
+<td class="num">{{ r.opp_total }}{% if r.opp_shootoff is not none %}<sup>{{ r.opp_shootoff }}</sup>{% endif %}</td><td class="small">{% if r.opk %}{{ M.P(r.opk, r.opp) }}{% endif %}</td><td class="small muted ser">{{ r.series|join(' · ') }}</td></tr>{% endfor %}
+</tbody></table></section>
+<p class="muted small">Schützen werden über den Namen zusammengeführt. Abweichende Schreibweisen im Archiv können zu getrennten Profilen führen.</p>
+{% endblock %}

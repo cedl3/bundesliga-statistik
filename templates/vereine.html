@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% import "macros.html" as M with context %}
+{% block title %}Vereine{% endblock %}
+{% block content %}
+<h1>Vereine</h1>
+<input class="search" type="search" placeholder="Verein suchen …" data-filter="#tv">
+<table class="data sortable" id="tv"><thead><tr><th>Verein</th><th>Aktuelle Liga</th><th class="num">Saisons</th><th class="num">davon 1. BL</th><th class="num">Begegnungen</th><th class="num">Siege</th></tr></thead><tbody>
+{% for t in teams %}<tr><td>{{ M.T(t.key, t.name) }}</td><td class="small">{% if t.current %}{{ M.L(t.current.season, t.current.league, t.current.league_name) }}{% endif %}</td><td class="num">{{ t.history|length }}</td><td class="num">{{ t.tier1_seasons }}</td><td class="num">{{ t.n }}</td><td class="num">{{ t.w }}</td></tr>{% endfor %}
+</tbody></table>
+<p class="muted small">Vereinsnamen werden über die Saisons hinweg zusammengeführt, wenn sie sich nur in Schreibweise unterscheiden (z. B. „v.“ statt „von“). Andere Umbenennungen erscheinen als eigene Einträge.</p>
+{% endblock %}
