@@ -30,7 +30,7 @@
 </section>{% endif %}
 {% if hist %}<section class="card"><h2>Ergebnisverteilung</h2>{{ hist|safe }}</section>{% endif %}
 <div class="grid2">
-<section class="card"><h2>Bilanz nach Position</h2><p class="small muted">Bilanz und Schnitt je Position, alle Saisons. Hervorgehoben: stärkste Position.</p>{{ M.POS(t.pos_all, False) }}
+<section class="card"><h2>Bilanz nach Position</h2><p class="small muted">Bilanz und Schnitt je Position, alle Saisons.</p>{{ M.POS(t.pos_all, False) }}
 {% if t.current %}<h3>Saison {{ M.seasonfmt(current) }}</h3>{{ M.POS(t.pos_cur, False) }}{% endif %}</section>
 <section class="card"><h2>Heim und Auswärts</h2><p class="small muted">Schnitt = Teamergebnis.</p>{{ M.HA(t.ha, 'Wettkämpfe') }}</section>
 </div>

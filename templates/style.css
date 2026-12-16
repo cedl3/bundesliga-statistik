@@ -123,3 +123,8 @@ table.moves tr.grp th{border-bottom:0;padding-bottom:0}table.moves th.gh{text-al
 table.data th.num{max-width:5.5em;overflow:hidden;text-overflow:ellipsis}
 table.data.standings th{white-space:nowrap}
 @media (max-width:640px){table.standings{font-size:13px}table.standings td,table.standings th{padding:5px 4px}table.standings .wkc{display:none}.card{padding:12px 10px}}
+/* Partien: „gegen“ bzw. Ergebnis immer genau in der Mitte, lange Vereinsnamen brechen um */
+details.match>summary{grid-template-columns:minmax(0,1fr) 13em minmax(0,1fr)}
+details.preview>summary{grid-template-columns:52px minmax(0,1fr) auto minmax(0,1fr) 52px}
+details.match>summary .team,details.preview>summary .team{min-width:0;hyphens:auto;-webkit-hyphens:auto}
+@media (max-width:640px){details.match>summary{grid-template-columns:minmax(0,1fr) 9.5em minmax(0,1fr)}details.preview>summary{grid-template-columns:34px minmax(0,1fr) auto minmax(0,1fr) 12px;gap:6px;padding:8px;font-size:14px}details.preview>summary .muted.small{font-size:11px}}
