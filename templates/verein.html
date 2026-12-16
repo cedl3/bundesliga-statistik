@@ -11,7 +11,7 @@
   <div><b>{{ t.w }}:{{ t.n - t.w }}</b><span>Siege:Niederlagen</span></div>
   <div><b>{% if t.best_total %}{{ M.R(t.best_total[1], t.best_total[0]) }}{% else %}–{% endif %}</b><span>Bestes Teamergebnis</span></div>
   {% if t.cur_avg and t.cur_avg.avg %}<div><b>{{ t.cur_avg.avg|de(1) }}</b><span>Ø Teamergebnis {{ M.seasonfmt(current) }} <span class="nw">({{ t.cur_avg.n }} WK)</span></span>{% if t.cur_avg.skipped %}<span class="kn" title="{% for x in t.cur_avg.skipped %}{{ x.m.day }}. WK gegen {{ x.opp }}: {{ x.total }}{% if x.low %}, {% for l in x.low %}{{ persons[l.name|pk].name if (l.name|pk) in persons else l.name }} {{ l.total }}{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}{% if not loop.last %}; {% endif %}{% endfor %}">ohne {{ t.cur_avg.skipped|length }} WK mit Ergebnis unter {{ MIN_VALID }}</span>{% endif %}</div>{% endif %}
-  <div><b>{{ t.streak.streak if t.streak else 0 }}</b><span>Längste Siegesserie{% if t.streak and t.streak.streak %} ({{ M.seasonfmt(t.streak['from'].season) }} WK {{ t.streak['from'].day }} bis {{ M.seasonfmt(t.streak.to.season) }} WK {{ t.streak.to.day }}){% endif %}</span>{% if t.streak and t.streak.running %}<span class="run">läuft noch</span>{% endif %}</div>
+  <div><b>{{ t.streak.streak if t.streak else 0 }}</b><span{% if t.streak and t.streak.streak %} title="{{ M.seasonfmt(t.streak['from'].season) }} WK {{ t.streak['from'].day }} bis {{ M.seasonfmt(t.streak.to.season) }} WK {{ t.streak.to.day }}"{% endif %}>Längste Siegesserie</span>{% if t.streak and t.streak.running %}<span class="run">läuft noch</span>{% endif %}</div>
 </div>
 {% if t.shooters_current %}
 <section class="card"><h2>Setzliste</h2>
