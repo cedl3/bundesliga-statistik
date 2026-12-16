@@ -23,7 +23,7 @@
 </tbody></table></section>
 <section class="card"><h2>Längste Siegesserien</h2>
 <table class="data"><thead><tr><th>Name</th><th>Verein</th><th class="num">Siege am Stück</th><th class="num">Bilanz</th></tr></thead><tbody>
-{% for r in sm.top_streak %}<tr><td>{{ M.P(r.pk) }}{{ M.RUN(r.streak_running) }}</td><td>{{ M.T(r.tk, r.team) }}</td><td class="num strong">{{ r.streak }}</td><td class="num">{{ r.wins }}:{{ r.losses }}</td></tr>{% endfor %}
+{% for r in sm.top_streak %}<tr><td>{{ M.P(r.pk) }}</td><td>{{ M.T(r.tk, r.team) }}</td><td class="num strong">{{ r.streak }}</td><td class="num">{{ r.wins }}:{{ r.losses }}</td></tr>{% endfor %}
 </tbody></table>
 {% if sm.unbeaten %}<h3>Ungeschlagen (mindestens {{ MIN_DUELS_SEASON }} Antritte)</h3><p>{% for r in sm.unbeaten %}{{ M.P(r.pk) }} ({{ r.wins }}:0){% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
 </section>

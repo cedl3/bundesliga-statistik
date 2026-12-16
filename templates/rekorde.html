@@ -12,11 +12,11 @@
 </tbody></table></section>
 <section class="card"><h2>Längste Siegesserien</h2><p class="muted small">Einzelduelle bzw. Wettkämpfe am Stück gewonnen, auch über Saisons hinweg. Serie = Siege am Stück, Saisons = von bis (genaue Wettkämpfe im Tooltip).</p>
 <table class="data one"><thead><tr><th>Name</th><th class="num">Serie</th><th>Saisons</th></tr></thead><tbody>
-{% for p in rec.streak %}<tr><td>{{ M.P(p.pk) }}{{ M.RUN(p.streak_running) }}</td><td class="num strong">{{ p.streak }}</td><td class="small nowrap" title="{{ M.seasonfmt(p.streak_from.season) }} WK {{ p.streak_from.day }} bis {{ M.seasonfmt(p.streak_to.season) }} WK {{ p.streak_to.day }}">{{ M.R(p.streak_from, p.streak_from.season[2:4] ~ '/' ~ p.streak_from.season[5:]) }}{% if p.streak_to.season != p.streak_from.season %}–{{ M.R(p.streak_to, p.streak_to.season[2:4] ~ '/' ~ p.streak_to.season[5:]) }}{% endif %}</td></tr>{% endfor %}
+{% for p in rec.streak %}<tr><td>{{ M.P(p.pk) }}</td><td class="num strong">{{ p.streak }}</td><td class="small nowrap" title="{{ M.seasonfmt(p.streak_from.season) }} WK {{ p.streak_from.day }} bis {{ M.seasonfmt(p.streak_to.season) }} WK {{ p.streak_to.day }}">{{ M.R(p.streak_from, p.streak_from.season[2:4] ~ '/' ~ p.streak_from.season[5:]) }}{% if p.streak_to.season != p.streak_from.season %}–{{ M.R(p.streak_to, p.streak_to.season[2:4] ~ '/' ~ p.streak_to.season[5:]) }}{% endif %}</td></tr>{% endfor %}
 </tbody></table>
 <h3>Teams</h3>
 <table class="data one"><thead><tr><th>Verein</th><th class="num">Serie</th><th>Saisons</th></tr></thead><tbody>
-{% for t in rec.team_streak %}<tr><td>{{ M.T(t.tk) }}{{ M.RUN(t.running) }}</td><td class="num strong">{{ t.streak }}</td><td class="small nowrap" title="{{ M.seasonfmt(t['from'].season) }} WK {{ t['from'].day }} bis {{ M.seasonfmt(t.to.season) }} WK {{ t.to.day }}">{{ M.R(t['from'], t['from'].season[2:4] ~ '/' ~ t['from'].season[5:]) }}{% if t.to.season != t['from'].season %}–{{ M.R(t.to, t.to.season[2:4] ~ '/' ~ t.to.season[5:]) }}{% endif %}</td></tr>{% endfor %}
+{% for t in rec.team_streak %}<tr><td>{{ M.T(t.tk) }}</td><td class="num strong">{{ t.streak }}</td><td class="small nowrap" title="{{ M.seasonfmt(t['from'].season) }} WK {{ t['from'].day }} bis {{ M.seasonfmt(t.to.season) }} WK {{ t.to.day }}">{{ M.R(t['from'], t['from'].season[2:4] ~ '/' ~ t['from'].season[5:]) }}{% if t.to.season != t['from'].season %}–{{ M.R(t.to, t.to.season[2:4] ~ '/' ~ t.to.season[5:]) }}{% endif %}</td></tr>{% endfor %}
 </tbody></table></section>
 </div>
 <div class="grid2">
