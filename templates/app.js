@@ -30,7 +30,7 @@ document.querySelectorAll('select.recsel').forEach(sel => {
 // Sortierbare Tabellen
 const val = td => { const t = td.textContent.trim(); const m = t.replace(/\./g,'').replace(',', '.').match(/^-?\d+(\.\d+)?/); return m ? parseFloat(m[0]) : t.toLowerCase(); };
 document.querySelectorAll('table.sortable').forEach(tbl => {
-  tbl.querySelectorAll('th').forEach((th, i) => {
+  [...tbl.tHead.rows[tbl.tHead.rows.length - 1].cells].forEach((th, i) => {
     th.classList.add('sort');
     th.addEventListener('click', () => {
       const body = tbl.tBodies[0], dir = th.dataset.dir === 'desc' ? 1 : -1; th.dataset.dir = dir === 1 ? 'asc' : 'desc';
@@ -74,6 +74,8 @@ document.querySelectorAll('#prog').forEach(box => {
   };
   box.addEventListener('change', calc);
   box.querySelector('[data-act="reset"]').addEventListener('click', () => { box.querySelectorAll('select[data-i]').forEach(s => s.value = ''); calc(); });
+  // Automatische Prognose nur mit ?prognose in der Adresse
+  if (/[?&]prognose\b/.test(location.search)) box.querySelectorAll('[data-act="tip"], .ptipnote, .pavg').forEach(el => el.hidden = false);
   box.querySelector('[data-act="tip"]').addEventListener('click', () => {
     box.querySelectorAll('select[data-i]').forEach(sel => {
       const m = D.open[+sel.dataset.i], ah = D.avg[m.h], aa = D.avg[m.a];
@@ -86,3 +88,206 @@ document.querySelectorAll('#prog').forEach(box => {
   });
   calc();
 });
+// Sprung zu einem Wettkampf (#wk…): aufklappen und kurz hervorheben
+const openAnchor = () => {
+  const id = decodeURIComponent(location.hash.slice(1));
+  if (!id) return;
+  const el = document.getElementById(id);
+  if (!el || !el.matches('details.match')) return;
+  el.open = true;
+  el.classList.remove('hl'); void el.offsetWidth; el.classList.add('hl');
+  el.scrollIntoView({block: 'center'});
+};
+window.addEventListener('hashchange', openAnchor);
+openAnchor();
+// Sprachumschalter Deutsch/Englisch: übersetzt feste Texte im Browser, Namen bleiben unverändert
+const I18N = [
+  // ganze Sätze und lange Wendungen zuerst
+  ['Tabellen, Ergebnisse und Statistiken der DSB-Bundesliga.', 'Tables, results and statistics of the DSB Bundesliga.'],
+  ['Ausgetragen bis einschließlich', 'Completed up to and including'],
+  ['Begegnung anklicken für Vorschau, direkten Vergleich und Bilanz der Schütz*innen.', 'Click a match for a preview, head-to-head record and shooter records.'],
+  ['Bester Schnitt aus den letzten 3 Antritten dieser Saison.', 'Best average over the last 3 appearances this season.'],
+  ['Bester Schnitt aus den letzten 3 Antritten, alle Ligen.', 'Best average over the last 3 appearances, all leagues.'],
+  ['Was wäre wenn? Ergebnisse der offenen Begegnungen auswählen, die Tabelle rechnet sofort mit. Bei Gleichstand der Punkte entscheiden die Einzelpunkte.', 'What if? Pick results for the open matches and the table updates instantly. Ties on points are decided by individual points.'],
+  ['„Prognose eintragen“ setzt für jede Begegnung einen Tipp nach dem Ø Teamergebnis der Saison: Der höhere Schnitt gewinnt, unter 8 Ringen Abstand 3:2, ab 8 Ringen 4:1, ab 20 Ringen 5:0.', '“Fill in forecast” sets a pick for every match from the season’s average team score: the higher average wins, 3:2 below 8 rings difference, 4:1 from 8 rings, 5:0 from 20 rings.'],
+  ['(Grundlage der Prognose)', '(basis of the forecast)'],
+  ['Teamergebnisse, in denen ein Einzelergebnis unter', 'Team scores that include an individual score below'],
+  ['Ringen steckt (Abbruch oder Nichtantritt), zählen nicht.', 'rings (retirement or no-show) are not counted.'],
+  [', nicht gezählt, weil', ', not counted because'],
+  ['das Teamergebnis unter', 'the team score is below'],
+  ['Ringe hat', 'rings'],
+  ['Die beiden Teams sind seit 2010/11 noch nicht aufeinandergetroffen.', 'The two teams have not met since 2010/11.'],
+  ['Alle Einzelduelle zwischen Schütz*innen beider Kader seit 2010/11, auch für frühere Vereine.', 'All individual duels between shooters of both squads since 2010/11, including for former clubs.'],
+  ['Direkte Duelle zwischen den aktuellen Schütz*innen', 'Head-to-head duels between current shooters'],
+  ['Vergangene Duelle im direkten Vergleich', 'Past head-to-head duels'],
+  ['Direkter Vergleich seit 2010/11', 'Head-to-head since 2010/11'],
+  ['Noch kein Einzelduell gegen', 'No individual duel yet against'],
+  ['Keine Schütz*innen in dieser Saison.', 'No shooters this season.'],
+  ['Keine Einzelergebnisse im Archiv.', 'No individual scores in the archive.'],
+  ['Durchschnitt pro Einzelergebnis in der 1. Bundesliga. 2020/21 fiel aus.', 'Average per individual score in the 1st Bundesliga. 2020/21 was cancelled.'],
+  ['„Meister“ = Tabellenerster nach der Vorrunde (das Bundesligafinale ist nicht enthalten). Bei der laufenden Saison steht der aktuelle Tabellenerste, kursiv und grau hinterlegt.', '“Champion” = table leader after the regular season (the Bundesliga final is not included). For the current season the current leader is shown in italics on grey.'],
+  ['Summe der Team- und Einzelpunkte seit', 'Sum of team and individual points since'],
+  [', seitdem es 12 Teams gibt. „Erster“ = Platz 1 nach der Vorrunde (abgeschlossene Saisons).', ', since the league has had 12 teams. “First” = 1st place after the regular season (completed seasons).'],
+  ['Einzelduelle am Stück gewonnen, auch über Saisons hinweg.', 'Individual duels won in a row, also across seasons.'],
+  ['Meiste Siege in knappen Duellen (höchstens 2 Ringe Unterschied), bei Gleichstand die bessere Quote', 'Most wins in close duels (2 rings or less apart), ties broken by win rate'],
+  ['Meiste gewonnene Stechen, bei Gleichstand die bessere Quote', 'Most shoot-offs won, ties broken by win rate'],
+  ['Bilanz und Schnitt je Position, alle Saisons. Hervorgehoben: stärkste Position.', 'Record and average per position, all seasons. Highlighted: strongest position.'],
+  ['Nicht enthalten, weil für diese Saisons keine Angabe zum Ausrichter vorliegt:', 'Not included because no host information is available for these seasons:'],
+  ['Schütz*innen werden über den Namen zusammengeführt. Abweichende Schreibweisen im Archiv können zu getrennten Profilen führen.', 'Shooters are matched by name. Different spellings in the archive can lead to separate profiles.'],
+  ['Saison davor / danach: Schnitt in der letzten Saison beim alten und in der ersten beim neuen Verein. Gesamt: alle Antritte für den jeweiligen Verein.', 'Season before / after: average in the last season at the old club and the first at the new one. Total: all appearances for each club.'],
+  ['Wer ist wohin gewechselt, und wie lief es beim neuen Verein? Verglichen wird zweifach: der Schnitt der letzten Saison beim alten Verein mit dem der ersten Saison beim neuen, und der Schnitt über alle Antritte für den alten mit dem für den neuen Verein.', 'Who moved where, and how did it go at the new club? Two comparisons: the average of the last season at the old club vs. the first season at the new one, and the average over all appearances for the old vs. the new club.'],
+  ['Als Wechsel zählt nur, wer in zwei direkt aufeinanderfolgenden Saisons für verschiedene Vereine angetreten ist. Wer eine Saison pausiert hat, taucht hier nicht auf. Ausnahme: 2020/21 fiel wegen Corona aus, deshalb gilt 2019/20 → 2021/22 als aufeinanderfolgend. Wechsel zwischen Teams desselben Vereins (z. B. II → I) zählen nicht.', 'Only shooters who competed for different clubs in two directly consecutive seasons count as a transfer. Anyone who paused for a season is not listed. Exception: 2020/21 was cancelled due to Covid, so 2019/20 → 2021/22 counts as consecutive. Moves between teams of the same club (e.g. II → I) do not count.'],
+  ['Die Liga-Auswahl zeigt alle Schütz*innen, die je in dieser Liga angetreten sind, mit Häkchen nur die der laufenden Saison.', 'The league filter shows all shooters who ever competed in that league; tick the box for the current season only.'],
+  ['Die Liga-Auswahl zeigt alle Vereine, die je in dieser Liga angetreten sind, mit Häkchen nur die der laufenden Saison. Vereinsnamen werden über die Saisons hinweg zusammengeführt, wenn sie sich nur in der Schreibweise unterscheiden oder der Verein umbenannt wurde.', 'The league filter shows all clubs that ever competed in that league; tick the box for the current season only. Club names are merged across seasons when only the spelling differs or the club was renamed.'],
+  ['Für diese Saison liegen keine Daten beider Gruppen vor.', 'No data for both groups this season.'],
+  ['Inoffizielle Auswertung, Stand', 'Unofficial statistics, as of'],
+  ['Schnitte ohne Ergebnisse unter', 'Averages exclude scores below'],
+  ['Ringen (Abbruch/Nichtantritt).', 'rings (retirement/no-show).'],
+  ['und DSB-Bundesliga-Archiv', 'and DSB Bundesliga archive'],
+  ['im Vergleich zum ewigen Schnitt (blaue Linie), nach Saisons getrennt.', 'compared with the career average (blue line), split by season.'],
+  ['Ergebnisse der letzten', 'Scores of the last'],
+  ['Antritte (orange)', 'appearances (orange)'],
+  ['Rekorde und ewige Bestenlisten', 'Records and all-time lists'],
+  ['Ewige Tabelle 1. Bundesliga', 'All-time table 1st Bundesliga'],
+  ['Bester ewiger Schnitt', 'Best career average'],
+  ['Alle Schütz*innen des Vereins', 'All shooters of the club'],
+  ['Gesamt alter / neuer Verein', 'Total old / new club'],
+  ['Saison davor / danach', 'Season before / after'],
+  ['Saisonbestleistungen Einzel', 'Season best individual scores'],
+  ['Nord gegen Süd über die Jahre', 'North vs. South over the years'],
+  ['Anstehende Wettkämpfe', 'Upcoming matchdays'],
+  ['Frühere Begegnungen', 'Earlier matches'],
+  ['Frühere Partien', 'Earlier matches'],
+  ['Höchste Einzelergebnisse', 'Highest individual scores'],
+  ['Höchste Teamergebnisse', 'Highest team scores'],
+  ['Höchstes Teamergebnis', 'Highest team score'],
+  ['Beste Einzelergebnisse', 'Best individual scores'],
+  ['Beste Teamergebnisse', 'Best team scores'],
+  ['Bestes Teamergebnis', 'Best team score'],
+  ['Bestes Einzelergebnis', 'Best individual score'],
+  ['Ø Teamergebnis', 'Ø team score'],
+  ['Längste Siegesserien', 'Longest winning streaks'],
+  ['Längste Siegesserie', 'Longest winning streak'],
+  ['Aktuelle Siegesserie', 'Current winning streak'],
+  ['Bilanz nach Position', 'Record by position'],
+  ['Schnitt pro Saison', 'Average per season'],
+  ['Schnitt = Teamergebnis.', 'Average = team score.'],
+  ['Knappe Duelle (höchstens 2 Ringe Unterschied)', 'Close duels (2 rings or less apart)'],
+  ['Knappe Duelle', 'Close duels'],
+  ['Ringe Unterschied', 'rings difference'],
+  ['Stechkönig*innen', 'Shoot-off kings and queens'],
+  ['Beste Siegquote', 'Best win rate'],
+  ['Meiste Antritte', 'Most appearances'],
+  ['Meiste Siege', 'Most wins'],
+  ['Meiste', 'Most'],
+  ['Heißeste Hand', 'Hottest hand'],
+  ['Saisonprognose', 'Season forecast'],
+  ['Prognose eintragen', 'Fill in forecast'],
+  ['Zurücksetzen', 'Reset'],
+  ['Heim und Auswärts', 'Home and away'],
+  ['(Verein ist Ausrichter)', '(club is host)'],
+  ['Vereinswechsel', 'Transfers'],
+  ['Zu- und Abgänge', 'Arrivals and departures'],
+  ['Zugänge', 'Arrivals'], ['Abgänge', 'Departures'],
+  ['Ergebnisverteilung', 'Score distribution'],
+  ['Als Tabelle', 'As table'],
+  ['häufigster Bereich', 'most frequent range'],
+  ['Platzierungen', 'Standings history'],
+  ['Nervenstärke', 'Nerves'],
+  ['Ewiger Schnitt', 'Career average'],
+  ['Bestleistung', 'Personal best'],
+  ['Siege:Niederlagen', 'Wins:Losses'],
+  ['Siege am Stück', 'Wins in a row'],
+  ['Siege in Folge', 'wins in a row'],
+  ['ohne Niederlage', 'unbeaten'],
+  ['Erster nach der Vorrunde', 'first after the regular season'],
+  ['Saisons 1. BL', 'seasons 1st BL'],
+  ['Erstes', 'First'],
+  ['Bester Schnitt', 'Best average'],
+  ['Alle Duelle', 'All duels'],
+  ['Alle Ergebnisse', 'All results'],
+  ['Alle Saisons', 'All seasons'],
+  ['Alle Ligen', 'All leagues'],
+  ['nur aktuelle Saison', 'current season only'],
+  ['Name oder Verein suchen', 'Search name or club'],
+  ['Verein suchen', 'Search club'],
+  ['Liga wählen', 'Choose league'],
+  ['Saison wählen', 'Choose season'],
+  ['Ausländerstatus laut Setzliste', 'Foreign player status per ranking list'],
+  ['Die Serie ist noch nicht gerissen', 'The streak is still alive'],
+  ['Veränderung gegenüber aktuellem Platz', 'Change from current position'],
+  ['Zum Wettkampf', 'Go to match'],
+  ['Zum Profil', 'Go to profile'],
+  ['läuft noch', 'ongoing'], ['noch laufend', 'ongoing'], ['läuft', 'ongoing'],
+  ['letzte Wettkämpfe', 'recent matches'],
+  ['damals für', 'then for'],
+  ['kein Duell', 'no duel'],
+  ['Ungeschlagen', 'Unbeaten'],
+  ['Mindestens', 'At least'], ['mindestens', 'at least'],
+  ['Rekorde', 'Records'], ['Aktuelle Saison', 'Current season'], ['Aktuelle Liga', 'Current league'], ['Aktuell:', 'Current:'], ['Aktuell', 'Current'],
+  ['Wechsel', 'Transfers'],
+  ['Schütz*innen', 'Shooters'], ['Gegner*in', 'Opponent'], ['Gegner', 'Opponent'],
+  ['Vereine', 'Clubs'], ['Verein', 'Club'],
+  ['Meister Nord', 'Champion North'], ['Meister Süd', 'Champion South'],
+  ['Schnitt Nord', 'Average North'], ['Schnitt Süd', 'Average South'],
+  ['Nord gegen Süd', 'North vs. South'],
+  ['Teampkt.', 'Team pts'], ['Einzelpkt.', 'Ind. pts'], ['Teampunkte', 'Team points'], ['Einzelpunkte', 'Individual points'],
+  ['Wettkampftag', 'matchday'], ['Wettkämpfe', 'matches'], ['Wettkampf', 'matchday'],
+  ['Begegnungen', 'matches'], ['Saisons', 'seasons'], ['Saison', 'season'],
+  ['Antritte', 'appearances'], ['Antritt', 'appearance'],
+  ['Ergebnisse', 'scores'], ['Ergebnis', 'score'],
+  ['Setzliste', 'Ranking list'], ['Position', 'Position'], ['Pos.', 'Pos.'],
+  ['Tabelle', 'Table'], ['Punkte', 'points'], ['Einzel', 'Ind.'], ['Platz', 'Place'], ['Pl.', 'Pl.'],
+  ['Zeitraum', 'Period'], ['Bilanz', 'Record'], ['Schnitt', 'Average'], ['Median', 'Median'],
+  ['Stechen', 'shoot-offs'], ['Siege', 'wins'], ['Erster', 'First'],
+  ['Heim', 'Home'], ['Auswärts', 'Away'], ['Vorher', 'Before'], ['Danach', 'After'], ['Alt', 'Old'], ['Neu', 'New'],
+  ['Von', 'From'], ['Nach', 'To'], ['Letzte 3', 'Last 3'], ['letzte 3', 'last 3'],
+  ['Teams', 'Teams'], ['Liga:', 'League:'], ['Liga', 'League'], ['Ringe', 'rings'], ['Formkurve', 'Form'],
+  ['Name', 'Name'], ['Gesamt', 'Total'], ['Statistik', 'Statistics'], ['Luftpistole', 'Air Pistol'],
+  ['Daten:', 'Data:'], ['seit', 'since'], ['davon', 'of which'], ['im Archiv', 'in the archive'],
+  ['in der 1. Bundesliga', 'in the 1st Bundesliga'],
+  ['Nord', 'North'], ['Südwest', 'Southwest'], ['Süd', 'South'], ['Ost', 'East'], ['West', 'West'],
+  ['WK gezählt', 'matches counted'], ['Nicht gezählt', 'Not counted'], ['WK mit Ergebnis unter', 'match(es) with a score below'],
+  ['ohne', 'excluding'], ['gegen', 'vs.'], ['gg.', 'vs.'], ['bis', 'to'], ['und', 'and'], ['nur', 'only'],
+  ['WK', 'MD'], ['S:N', 'W:L'], ['Best', 'Best'],
+];
+const L_ = 'A-Za-zÄÖÜäöüß';
+const I18N_RE = I18N.map(([de, en]) => {
+  const esc = de.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const pre = new RegExp('^[' + L_ + ']').test(de) ? '(^|[^' + L_ + '])' : '()';
+  const post = new RegExp('[' + L_ + ']$').test(de) ? '(?![' + L_ + '])' : '';
+  return [new RegExp(pre + esc + post, 'g'), en];
+});
+const trText = t => I18N_RE.reduce((out, [re, en]) => out.replace(re, (m, p, off) => {
+  const lead = !out.slice(0, off + p.length).trim();
+  return p + (lead && /^[a-z]/.test(en) && /^[A-ZÄÖÜ]/.test(m.slice(p.length)) ? en[0].toUpperCase() + en.slice(1) : en);
+}), t);
+const SKIP = el => el.closest('a[href*="schuetze/"], a[href*="verein/"], script, style, .pm span, .ptable td:nth-child(2), .team') || (el.closest('h1') && /\/(schuetze|verein)\//.test(location.pathname));
+const ORIG = new WeakMap();
+const applyLang = lang => {
+  document.documentElement.lang = lang;
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walker.nextNode())) {
+    if (!n.nodeValue.trim() || SKIP(n.parentElement)) continue;
+    if (!ORIG.has(n)) ORIG.set(n, n.nodeValue);
+    n.nodeValue = lang === 'en' ? trText(ORIG.get(n)) : ORIG.get(n);
+  }
+  document.querySelectorAll('[title], [placeholder], [aria-label], [data-tip]').forEach(el => {
+    if (SKIP(el) && !el.matches('a.rl')) return;
+    ['title', 'placeholder', 'aria-label', 'data-tip'].forEach(a => {
+      if (!el.hasAttribute(a)) return;
+      const k = 'orig' + a.replace(/-/g, '');
+      if (!(k in el.dataset)) el.dataset[k] = el.getAttribute(a);
+      el.setAttribute(a, lang === 'en' ? trText(el.dataset[k]) : el.dataset[k]);
+    });
+  });
+  const b = document.querySelector('.langbtn');
+  if (b) { b.textContent = lang === 'en' ? 'Deutsch' : 'English'; b.title = lang === 'en' ? 'Auf Deutsch anzeigen' : 'Show in English'; }
+};
+const langBtn = document.querySelector('.langbtn');
+let LANG = localStorage.getItem('lang') || 'de';
+if (langBtn) langBtn.addEventListener('click', () => { LANG = LANG === 'en' ? 'de' : 'en'; localStorage.setItem('lang', LANG); applyLang(LANG); });
+if (LANG === 'en') applyLang('en');
+// Prognose-Tabelle wird neu gezeichnet: danach erneut übersetzen
+document.addEventListener('change', () => { if (LANG === 'en') setTimeout(() => applyLang('en'), 0); });

@@ -7,17 +7,23 @@
 {% if upcoming %}<section class="card"><h2>Anstehende Wettkämpfe</h2><p class="small muted">Begegnung anklicken für Vorschau, direkten Vergleich und Bilanz der Schütz*innen.</p>{% set days = upcoming %}{% include "upcoming.html" %}</section>{% endif %}
 {% if hot %}<section class="card"><h2>Heißeste Hand</h2><p class="small muted">Bester Schnitt aus den letzten 3 Antritten dieser Saison.</p>{{ M.HOT(hot) }}</section>{% endif %}
 {% if prog %}<section class="card prog" id="prog"><h2>Saisonprognose</h2>
-<p class="small muted">Was wäre wenn? Ergebnisse der offenen Begegnungen auswählen, die Tabelle rechnet sofort mit. „Prognose eintragen“ setzt für jede Begegnung einen Tipp nach dem Saisonschnitt der Teams (höherer Schnitt gewinnt, je größer der Abstand, desto deutlicher). Bei Gleichstand der Punkte entscheiden die Einzelpunkte.</p>
-<script type="application/json" id="prog-data">{{ prog|tojson }}</script>
-<div class="btns"><button type="button" data-act="tip">Prognose eintragen</button><button type="button" data-act="reset">Zurücksetzen</button></div>
+<p class="small muted">Was wäre wenn? Ergebnisse der offenen Begegnungen auswählen, die Tabelle rechnet sofort mit. Bei Gleichstand der Punkte entscheiden die Einzelpunkte.</p>
+<script type="application/json" id="prog-data">{{ prog.data|tojson }}</script>
+<div class="btns"><button type="button" data-act="tip" hidden>Prognose eintragen</button><button type="button" data-act="reset">Zurücksetzen</button></div>
+<p class="small muted ptipnote" hidden>„Prognose eintragen“ setzt für jede Begegnung einen Tipp nach dem Ø Teamergebnis der Saison: Der höhere Schnitt gewinnt, unter 8 Ringen Abstand 3:2, ab 8 Ringen 4:1, ab 20 Ringen 5:0.</p>
 <div class="grid2"><div class="pmatches"></div><div><table class="data standings"><thead><tr><th class="num">Pl.</th><th>Verein</th><th class="num">Einzel</th><th class="num">Punkte</th><th class="num" title="Veränderung gegenüber aktuellem Platz">±</th></tr></thead><tbody class="ptable"></tbody></table></div></div>
+<div class="pavg" hidden><h3>Ø Teamergebnis {{ M.seasonfmt(lt.season) }} (Grundlage der Prognose)</h3>
+<p class="small muted">Teamergebnisse, in denen ein Einzelergebnis unter {{ MIN_VALID }} Ringen steckt (Abbruch oder Nichtantritt), zählen nicht.</p>
+<table class="data"><thead><tr><th>Verein</th><th class="num">Ø</th><th class="num">WK gezählt</th><th>Nicht gezählt</th></tr></thead><tbody>
+{% for x in prog.info %}<tr><td>{{ M.T(x.tk, x.team) }}</td><td class="num strong">{{ x.avg|de(1) if x.avg else '–' }}</td><td class="num">{{ x.n }}</td><td class="small">{% for k in x.skipped %}{{ M.R(k.m, k.m.day ~ '. WK') }} gegen {{ k.opp }}: {{ k.total }}, nicht gezählt, weil {% if k.low %}{% for l in k.low %}{{ persons[l.name|pk].name if (l.name|pk) in persons else l.name }} nur {{ l.total }} Ringe hat{% if not loop.last %} und {% endif %}{% endfor %}{% else %}das Teamergebnis unter {{ 5 * MIN_VALID }} liegt{% endif %}{% if not loop.last %}<br>{% endif %}{% else %}<span class="muted">–</span>{% endfor %}</td></tr>{% endfor %}
+</tbody></table></div>
 </section>{% endif %}
 {% if hist %}<section class="card"><h2>Ergebnisverteilung</h2>{{ hist|safe }}</section>{% endif %}
 
 {% for d in lt.matchdays %}
 <section class="card">
 <h2>{{ d.day }}. Wettkampf{% if d.date %} <span class="muted">· {{ d.date|date }}</span>{% endif %}</h2>
-{% for m in d.matches %}{{ M.match(m, lt.season) }}{% endfor %}
+{% for m in d.matches %}{{ M.match(m, lt.season, aid=True, series=(lt.season == current)) }}{% endfor %}
 </section>
 {% endfor %}
 {% endblock %}

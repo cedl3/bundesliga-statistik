@@ -2,15 +2,11 @@
 {% block title %}Vereinswechsel{% endblock %}
 {% block content %}
 <h1>Vereinswechsel <span class="muted">seit 2010/11</span></h1>
-<p class="lede">Wer ist wohin gewechselt, und wie lief die erste Saison beim neuen Verein? Verglichen wird der Schnitt der letzten Saison beim alten Verein mit dem der ersten Saison beim neuen. Wechsel zwischen Teams desselben Vereins (z. B. II → I) zählen nicht.</p>
+<p class="lede">Wer ist wohin gewechselt, und wie lief es beim neuen Verein? Verglichen wird zweifach: der Schnitt der letzten Saison beim alten Verein mit dem der ersten Saison beim neuen, und der Schnitt über alle Antritte für den alten mit dem für den neuen Verein.</p>
+<p class="small muted">Als Wechsel zählt nur, wer in zwei direkt aufeinanderfolgenden Saisons für verschiedene Vereine angetreten ist. Wer eine Saison pausiert hat, taucht hier nicht auf. Ausnahme: 2020/21 fiel wegen Corona aus, deshalb gilt 2019/20 → 2021/22 als aufeinanderfolgend. Wechsel zwischen Teams desselben Vereins (z. B. II → I) zählen nicht.</p>
 <div class="lfilter">
 <input type="search" data-filter="#moves" placeholder="Name oder Verein suchen">
 <label>Saison: <select class="ssel" data-target="#moves"><option value="">Alle</option>{% for s in move_seasons %}<option value="{{ s }}">{{ M.seasonfmt(s) }}</option>{% endfor %}</select></label>
 </div>
-<section class="card" id="moves">
-<table class="data sortable"><thead><tr><th>Saison</th><th>Name</th><th>Von</th><th>Nach</th><th class="num">Schnitt vorher</th><th class="num">Schnitt danach</th><th class="num">Differenz</th></tr></thead><tbody>
-{% for mv in moves %}<tr data-season="{{ mv.season }}"><td>{{ M.seasonfmt(mv.season) }}</td><td>{{ M.P(mv.pk) }}</td><td>{{ M.T(mv.from_tk) }} <span class="muted small">{{ mv.from_league }}</span></td><td>{{ M.T(mv.to_tk) }} <span class="muted small">{{ mv.to_league }}</span></td>
-<td class="num">{{ mv.before.avg|de(1) if mv.before.avg else '–' }}</td><td class="num">{{ mv.after.avg|de(1) if mv.after.avg else '–' }}</td>
-<td class="num strong {% if mv.diff and mv.diff > 0 %}pos{% elif mv.diff and mv.diff < 0 %}neg{% endif %}">{% if mv.diff is not none %}{{ '+' if mv.diff > 0 }}{{ mv.diff|de(1) }}{% else %}–{% endif %}</td></tr>{% endfor %}
-</tbody></table></section>
+<section class="card" id="moves">{{ M.MOVES(moves, True, True) }}</section>
 {% endblock %}

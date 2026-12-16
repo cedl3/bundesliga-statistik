@@ -15,11 +15,10 @@
 <table class="data"><thead><tr><th>Saison</th><th>Meister Nord</th><th>Meister Süd</th><th class="num">Schnitt Nord</th><th class="num">Schnitt Süd</th></tr></thead><tbody>
 {% for s in seasons|reverse %}{% set sm = summaries[s] %}{% set ch = champions[s] %}
 <tr><td><a href="saison/{{ s }}.html"><b>{{ M.seasonfmt(s) }}</b></a>{% if s == current %} <span class="badge">läuft</span>{% endif %}</td>
-<td>{% if ch.Nord %}{{ M.T(ch.Nord.key, ch.Nord.team) }}{% endif %}</td>
-<td>{% if ch['Süd'] %}{{ M.T(ch['Süd'].key, ch['Süd'].team) }}{% endif %}</td>
+{% for g in ['Nord','Süd'] %}<td{% if s == current %} class="running"{% endif %}>{% if ch[g] %}{{ M.T(ch[g].key, ch[g].team) }}{% if s == current %} <span class="small muted">noch laufend</span>{% endif %}{% endif %}</td>{% endfor %}
 {% for g in ['Nord','Süd'] %}<td class="num">{% for x in sm.groups if x.group == g %}{{ x.avg|de(2) }}{% endfor %}</td>{% endfor %}
 </tr>
 {% endfor %}</tbody></table>
-<p class="muted small">„Meister“ = Tabellenerster nach der Vorrunde (das Bundesligafinale ist nicht enthalten).</p>
+<p class="muted small">„Meister“ = Tabellenerster nach der Vorrunde (das Bundesligafinale ist nicht enthalten). Bei der laufenden Saison steht der aktuelle Tabellenerste, kursiv und grau hinterlegt.</p>
 </section>
 {% endblock %}

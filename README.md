@@ -32,3 +32,8 @@ Die Seite wird automatisch von GitHub Actions gebaut (`.github/workflows/website
 - **Automatische Aktualisierung:** Samstags und sonntags um 21 Uhr (MEZ) sowie montags und mittwochs früh holt der Job die laufende Saison von bundesliga.dsb.de. Nur wenn es neue Ergebnisse gibt, werden die Daten committet und die Seite neu veröffentlicht.
 - **Manuell aktualisieren:** Im Repository unter *Actions → Website aktualisieren und veröffentlichen → Run workflow*.
 - **Neue Saison:** Der Scraper erkennt die Saison selbst und legt `data/seasons/<saison>.json` an. Für die Spieltermine `data/termine.json` ergänzen.
+
+## Hinweise
+- Sprachumschalter: Button „English“ oben rechts übersetzt die festen Texte im Browser (Auswahl wird gespeichert).
+- Automatische Saisonprognose: Button „Prognose eintragen“ erscheint nur mit `?prognose` in der Adresse einer Ligaseite der laufenden Saison.
+- Jedes Ergebnis verlinkt auf die Ligaseite mit Anker `#wk<Tag>-<Heim>-<Gast>`; die Begegnung klappt dort auf.

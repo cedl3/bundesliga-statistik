@@ -27,7 +27,7 @@ details.match>summary:hover{background:color-mix(in srgb,var(--text) 4%,transpar
 .team.away{text-align:right}.team.win{font-weight:700}
 .score{text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}.score b{font-size:16px;margin:0 6px}.score small{color:var(--text2)}
 table.duels{margin:4px 0 12px;font-size:14px}table.duels td.win a{font-weight:700}
-.ser{font-size:12px}sup{font-size:10px;color:var(--accent);margin-left:2px}
+.ser{font-size:11px;display:block;font-weight:400}sup{font-size:10px;color:var(--accent);margin-left:2px}
 .daylabel{margin-top:8px}
 details.season>summary{cursor:pointer;padding:8px 0}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:0 0 18px}
@@ -93,8 +93,8 @@ details.preview>summary:after{text-align:right}
 @media (max-width:640px){details.match>summary{grid-template-columns:1fr 9.5em 1fr;gap:6px}table.duels td.tot{width:3.6em}table.duels td.pt{width:3em}details.preview>summary{grid-template-columns:40px 1fr auto 1fr 40px}}
 table.duels td.tot.win{font-weight:700}.nw{white-space:nowrap}.recsel-l{font-weight:600}
 .badges{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
-.mbadge{display:inline-flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--win);border-radius:8px;padding:5px 10px;font-size:13px;font-weight:600}
-.mbadge small{font-weight:400;color:var(--text2);font-size:11px}
+.mbadge{display:inline-block;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--win);border-radius:6px;padding:2px 8px;font-size:12px;font-weight:600;white-space:nowrap;color:var(--text);text-decoration:none!important}
+a.mbadge:hover{border-color:var(--win);color:var(--text)}
 p.warn{background:#fff6e0;border:1px solid #f0d48a;border-radius:6px;padding:6px 10px;color:#6b4e00}
 td.pos{color:var(--win)}td.neg{color:var(--loss,#b3261e)}
 .tscroll{overflow-x:auto}
@@ -105,3 +105,15 @@ table.setz td.wk,table.setz th.wk{text-align:center;padding-left:4px;padding-rig
 .prog .btns{display:flex;gap:8px;margin:8px 0}
 .prog button{font:inherit;font-size:13px;padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);cursor:pointer}
 @media (prefers-color-scheme:dark){p.warn{background:#3a2e10;border-color:#6b5520;color:#f0d48a}}
+/* Liste 3 */
+table.data.one td{white-space:nowrap}
+table.data.one td.ell{max-width:0;width:100%;overflow:hidden;text-overflow:ellipsis}
+svg .sep{stroke:var(--text2);stroke-width:1;stroke-dasharray:3 3;opacity:.6}
+svg .endlab{font-weight:600}
+details.match.hl{animation:hl 2.4s ease-out}
+@keyframes hl{0%,40%{background:color-mix(in srgb,var(--c-sued) 22%,transparent)}100%{background:transparent}}
+details.match{scroll-margin-top:80px}
+td.running{font-style:italic;background:color-mix(in srgb,var(--text) 7%,transparent)}
+.kpis .kn{display:block;font-size:11px;color:var(--text2);margin-top:2px;cursor:help;text-decoration:underline dotted}
+table.moves tr.grp th{border-bottom:0;padding-bottom:0}table.moves th.gh{text-align:center;border-bottom:1px solid var(--line)}
+.langbtn{margin-left:auto;font:inherit;font-size:13px;font-weight:600;padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--text);cursor:pointer}
