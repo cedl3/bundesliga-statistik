@@ -1,6 +1,6 @@
-{% if compact %}<table class="data one"><thead><tr><th class="num">Ringe</th><th>Name</th><th>Verein</th><th>Wettkampf</th></tr></thead><tbody>
-{% for r in rows %}<tr><td class="num strong">{{ M.R(r, r.total) }}</td><td>{{ M.P(r.pk) }}</td><td class="ell small" title="{{ r.team }}">{{ M.T(r.tk, r.team) }}</td>
-<td class="small muted nowrap">{{ M.R(r, (r|lshort) ~ ' ' ~ r.season[2:4] ~ '/' ~ r.season[5:] ~ ', WK ' ~ r.day) }}</td></tr>{% endfor %}
+{% if compact %}<table class="data one"><thead><tr><th class="num">Ringe</th><th>Name</th><th>Verein</th><th>Saison</th></tr></thead><tbody>
+{% for r in rows %}<tr><td class="num strong">{{ M.R(r, r.total) }}</td><td>{{ M.P(r.pk) }}</td><td class="small">{{ M.T(r.tk, r.team) }}</td>
+<td class="small muted nowrap" title="{{ r.league_name }} {{ M.seasonfmt(r.season) }}, {{ r.day }}. WK">{{ M.R(r, r.season[2:4] ~ '/' ~ r.season[5:]) }}</td></tr>{% endfor %}
 </tbody></table>{% else %}<table class="data"><thead><tr><th class="num">Ringe</th><th>Name</th><th>Verein</th><th>Gegner*in</th><th>Liga</th></tr></thead><tbody>
 {% for r in rows %}<tr><td class="num strong">{{ M.R(r, r.total) }}</td><td>{{ M.P(r.pk) }}</td><td>{{ M.T(r.tk, r.team) }}</td>
 <td class="small">{{ M.P(r.opk, r.opp) if r.opk else '' }} ({{ r.opp_total }})</td>

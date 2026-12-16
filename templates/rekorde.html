@@ -8,32 +8,32 @@
 <div class="grid2">
 <section class="card"><h2>{{ rec.avg_label }}</h2><p class="muted small">{{ rec.avg_note }}</p>
 <table class="data one"><thead><tr><th>#</th><th>Name</th><th class="num">Antritte</th><th class="num">Schnitt</th></tr></thead><tbody>
-{% for p in rec.avg %}<tr><td class="num muted">{{ loop.index }}</td><td class="ell">{{ M.P(p.pk) }}</td><td class="num">{{ p.avg_n }}</td><td class="num strong">{{ p.avg_v|de(2) }}</td></tr>{% endfor %}
+{% for p in rec.avg %}<tr><td class="num muted">{{ loop.index }}</td><td>{{ M.P(p.pk) }}</td><td class="num">{{ p.avg_n }}</td><td class="num strong">{{ p.avg_v|de(2) }}</td></tr>{% endfor %}
 </tbody></table></section>
 <section class="card"><h2>Längste Siegesserien</h2><p class="muted small">Einzelduelle am Stück gewonnen, auch über Saisons hinweg.</p>
 <table class="data one"><thead><tr><th>Name</th><th class="num">Siege</th><th>Zeitraum</th></tr></thead><tbody>
-{% for p in rec.streak %}<tr><td class="ell">{{ M.P(p.pk) }}{{ M.RUN(p.streak_running) }}</td><td class="num strong">{{ p.streak }}</td><td class="small nowrap">{{ M.R(p.streak_from, p.streak_from.season[2:4] ~ '/' ~ p.streak_from.season[5:] ~ ' WK ' ~ p.streak_from.day) }} – {{ M.R(p.streak_to, p.streak_to.season[2:4] ~ '/' ~ p.streak_to.season[5:] ~ ' WK ' ~ p.streak_to.day) }}</td></tr>{% endfor %}
+{% for p in rec.streak %}<tr><td>{{ M.P(p.pk) }}{{ M.RUN(p.streak_running) }}</td><td class="num strong">{{ p.streak }}</td><td class="small nowrap" title="{{ M.seasonfmt(p.streak_from.season) }} WK {{ p.streak_from.day }} bis {{ M.seasonfmt(p.streak_to.season) }} WK {{ p.streak_to.day }}">{{ M.R(p.streak_from, p.streak_from.season[2:4] ~ '/' ~ p.streak_from.season[5:]) }}{% if p.streak_to.season != p.streak_from.season %}–{{ M.R(p.streak_to, p.streak_to.season[2:4] ~ '/' ~ p.streak_to.season[5:]) }}{% endif %}</td></tr>{% endfor %}
 </tbody></table>
 <h3>Teams</h3>
 <table class="data one"><thead><tr><th>Verein</th><th class="num">Siege am Stück</th><th>Zeitraum</th></tr></thead><tbody>
-{% for t in rec.team_streak %}<tr><td class="ell">{{ M.T(t.tk) }}{{ M.RUN(t.running) }}</td><td class="num strong">{{ t.streak }}</td><td class="small nowrap">{{ M.R(t['from'], t['from'].season[2:4] ~ '/' ~ t['from'].season[5:] ~ ' WK ' ~ t['from'].day) }} – {{ M.R(t.to, t.to.season[2:4] ~ '/' ~ t.to.season[5:] ~ ' WK ' ~ t.to.day) }}</td></tr>{% endfor %}
+{% for t in rec.team_streak %}<tr><td>{{ M.T(t.tk) }}{{ M.RUN(t.running) }}</td><td class="num strong">{{ t.streak }}</td><td class="small nowrap" title="{{ M.seasonfmt(t['from'].season) }} WK {{ t['from'].day }} bis {{ M.seasonfmt(t.to.season) }} WK {{ t.to.day }}">{{ M.R(t['from'], t['from'].season[2:4] ~ '/' ~ t['from'].season[5:]) }}{% if t.to.season != t['from'].season %}–{{ M.R(t.to, t.to.season[2:4] ~ '/' ~ t.to.season[5:]) }}{% endif %}</td></tr>{% endfor %}
 </tbody></table></section>
 </div>
 <div class="grid2">
 <section class="card"><h2>Höchste Einzelergebnisse</h2>{% set rows = rec.results %}{% set compact = True %}{% include "results_table.html" %}</section>
 <section class="card"><h2>Höchste Teamergebnisse</h2>
-<table class="data one"><thead><tr><th class="num">Ringe</th><th>Verein</th><th>Wettkampf</th></tr></thead><tbody>
-{% for r in rec.team_results %}<tr><td class="num strong">{{ M.R(r.m, r.total) }}</td><td class="ell">{{ M.T(r.tk, r.team) }}</td><td class="small muted nowrap">{{ M.R(r.m, (r.m|lshort) ~ ' ' ~ r.m.season[2:4] ~ '/' ~ r.m.season[5:] ~ ', WK ' ~ r.m.day) }}</td></tr>{% endfor %}
+<table class="data one"><thead><tr><th class="num">Ringe</th><th>Verein</th><th>Saison</th></tr></thead><tbody>
+{% for r in rec.team_results %}<tr><td class="num strong">{{ M.R(r.m, r.total) }}</td><td>{{ M.T(r.tk, r.team) }}</td><td class="small muted nowrap" title="{{ r.m.league_name }} {{ M.seasonfmt(r.m.season) }}, {{ r.m.day }}. WK">{{ M.R(r.m, r.m.season[2:4] ~ '/' ~ r.m.season[5:]) }}</td></tr>{% endfor %}
 </tbody></table></section>
 </div>
 <div class="grid3">
-<section class="card"><h2>Meiste Antritte</h2><table class="data one"><tbody>{% for p in rec.duels %}<tr><td class="ell">{{ M.P(p.pk) }}</td><td class="num strong">{{ p.n }}</td></tr>{% endfor %}</tbody></table></section>
-<section class="card"><h2>Meiste Siege</h2><table class="data one"><tbody>{% for p in rec.wins %}<tr><td class="ell">{{ M.P(p.pk) }}</td><td class="num strong">{{ p.wins }}</td></tr>{% endfor %}</tbody></table></section>
-<section class="card"><h2>Meiste 390+</h2><table class="data one"><tbody>{% for p in rec.n390 %}<tr><td class="ell">{{ M.P(p.pk) }}</td><td class="num strong">{{ p.n390 }}</td></tr>{% else %}<tr><td class="muted small">In dieser Liga gab es noch kein Ergebnis ab 390 Ringen.</td></tr>{% endfor %}</tbody></table></section>
-{% if rec.tier == 2 %}<section class="card"><h2>Meiste 380+</h2><table class="data one"><tbody>{% for p in rec.n380 %}<tr><td class="ell">{{ M.P(p.pk) }}</td><td class="num strong">{{ p.n380 }}</td></tr>{% endfor %}</tbody></table></section>{% endif %}
-<section class="card"><h2>Beste Siegquote</h2><p class="muted small">Mindestens {{ rec.min_pct }} Antritte</p><table class="data one"><tbody>{% for p in rec.winpct %}<tr><td class="ell">{{ M.P(p.pk) }}</td><td class="num">{{ p.wins }}:{{ p.losses }}</td><td class="num strong">{{ p.winpct|de(1) }}&nbsp;%</td></tr>{% endfor %}</tbody></table></section>
-<section class="card"><h2>Nervenstärke</h2><p class="muted small">Meiste Siege in knappen Duellen (höchstens 2 Ringe Unterschied), bei Gleichstand die bessere Quote</p><table class="data one"><tbody>{% for p in rec.close %}<tr><td class="ell">{{ M.P(p.pk) }}</td><td class="num strong">{{ p.close_w }}:{{ p.close_n - p.close_w }}</td><td class="num">{{ (100 * p.close_w / p.close_n)|de(0) }}&nbsp;%</td></tr>{% endfor %}</tbody></table></section>
-<section class="card"><h2>Stechkönig*innen</h2><p class="muted small">Meiste gewonnene Stechen, bei Gleichstand die bessere Quote</p><table class="data one"><tbody>{% for p in rec.shootoff %}<tr><td class="ell">{{ M.P(p.pk) }}</td><td class="num strong">{{ p.so_w }}:{{ p.so_n - p.so_w }}</td><td class="num">{{ (100 * p.so_w / p.so_n)|de(0) }}&nbsp;%</td></tr>{% endfor %}</tbody></table></section>
+<section class="card"><h2>Meiste Antritte</h2><table class="data one"><tbody>{% for p in rec.duels %}<tr><td>{{ M.P(p.pk) }}</td><td class="num strong">{{ p.n }}</td></tr>{% endfor %}</tbody></table></section>
+<section class="card"><h2>Meiste Siege</h2><table class="data one"><tbody>{% for p in rec.wins %}<tr><td>{{ M.P(p.pk) }}</td><td class="num strong">{{ p.wins }}</td></tr>{% endfor %}</tbody></table></section>
+<section class="card"><h2>Meiste 390+</h2><table class="data one"><tbody>{% for p in rec.n390 %}<tr><td>{{ M.P(p.pk) }}</td><td class="num strong">{{ p.n390 }}</td></tr>{% else %}<tr><td class="muted small">In dieser Liga gab es noch kein Ergebnis ab 390 Ringen.</td></tr>{% endfor %}</tbody></table></section>
+{% if rec.tier == 2 %}<section class="card"><h2>Meiste 380+</h2><table class="data one"><tbody>{% for p in rec.n380 %}<tr><td>{{ M.P(p.pk) }}</td><td class="num strong">{{ p.n380 }}</td></tr>{% endfor %}</tbody></table></section>{% endif %}
+<section class="card"><h2>Beste Siegquote</h2><p class="muted small">Mindestens {{ rec.min_pct }} Antritte</p><table class="data one"><tbody>{% for p in rec.winpct %}<tr><td>{{ M.P(p.pk) }}</td><td class="num">{{ p.wins }}:{{ p.losses }}</td><td class="num strong">{{ p.winpct|de(1) }}&nbsp;%</td></tr>{% endfor %}</tbody></table></section>
+<section class="card"><h2>Nervenstärke</h2><p class="muted small">Meiste Siege in knappen Duellen (höchstens 2 Ringe Unterschied), bei Gleichstand die bessere Quote</p><table class="data one"><tbody>{% for p in rec.close %}<tr><td>{{ M.P(p.pk) }}</td><td class="num strong">{{ p.close_w }}:{{ p.close_n - p.close_w }}</td><td class="num">{{ (100 * p.close_w / p.close_n)|de(0) }}&nbsp;%</td></tr>{% endfor %}</tbody></table></section>
+<section class="card"><h2>Stechkönig*innen</h2><p class="muted small">Meiste gewonnene Stechen, bei Gleichstand die bessere Quote</p><table class="data one"><tbody>{% for p in rec.shootoff %}<tr><td>{{ M.P(p.pk) }}</td><td class="num strong">{{ p.so_w }}:{{ p.so_n - p.so_w }}</td><td class="num">{{ (100 * p.so_w / p.so_n)|de(0) }}&nbsp;%</td></tr>{% endfor %}</tbody></table></section>
 </div>
 {% if rec.eternal %}<div class="grid2">
 {% for g in rec.eternal %}{% set et = eternal[g] %}
