@@ -3,7 +3,7 @@
 <details class="sh">
 <summary><span>{{ x.name }}</span>
 <span class="small muted">Saison Ø {{ x.cur.avg|de(1) }}</span>
-<span class="small">{% if x.vs %}{{ x.vs|length }} Antritt{{ 'e' if x.vs|length != 1 }} · {{ x.vs_w }}:{{ x.vs|length - x.vs_w }} · Ø {{ x.vs_avg|de(1) }}{% else %}<span class="muted">kein Duell</span>{% endif %}</span></summary>
+<span class="small">{% if x.vs %}{{ x.vs|length }} Duell{{ 'e' if x.vs|length != 1 }} · {{ x.vs_w }}:{{ x.vs|length - x.vs_w }} · Ø {{ x.vs_avg|de(1) }}{% else %}<span class="muted">kein Duell</span>{% endif %}</span></summary>
 <div class="shbody">
 <p class="small">{{ M.P(x.pk, 'Zum Profil') }}</p>
 {% if x.vs %}
