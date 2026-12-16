@@ -102,6 +102,7 @@ window.addEventListener('hashchange', openAnchor);
 openAnchor();
 // Sprachumschalter Deutsch/Englisch: übersetzt feste Texte im Browser, Namen bleiben unverändert
 const I18N = [
+  ['nur 1. BL', '1st BL only'], ['nur 2. BL', '2nd BL only'],
   // ganze Sätze und lange Wendungen zuerst
   ['Tabellen, Ergebnisse und Statistiken der DSB-Bundesliga.', 'Tables, results and statistics of the DSB Bundesliga.'],
   ['Ausgetragen bis einschließlich', 'Completed up to and including'],
@@ -298,3 +299,9 @@ if (LANG === 'en') applyLang('en');
 document.addEventListener('change', () => { if (LANG === 'en') setTimeout(() => applyLang('en'), 0); });
 // Gekürzte Spaltennamen: voller Text beim Drüberfahren
 document.querySelectorAll('table.data th').forEach(th => { if (!th.title && th.textContent.trim()) th.title = th.textContent.trim(); });
+// Umschalter Gesamt / nur 1. BL / nur 2. BL (Profile und Vereine)
+document.querySelectorAll('.tsel').forEach(g => g.addEventListener('click', e => {
+  const b = e.target.closest('button[data-v]'); if (!b) return;
+  g.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('.tview').forEach(v => v.hidden = v.dataset.v !== b.dataset.v);
+}));

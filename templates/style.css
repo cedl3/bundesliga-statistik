@@ -128,3 +128,6 @@ details.match>summary{grid-template-columns:minmax(0,1fr) 13em minmax(0,1fr)}
 details.preview>summary{grid-template-columns:52px minmax(0,1fr) auto minmax(0,1fr) 52px}
 details.match>summary .team,details.preview>summary .team{min-width:0;hyphens:auto;-webkit-hyphens:auto}
 @media (max-width:640px){details.match>summary{grid-template-columns:minmax(0,1fr) 9.5em minmax(0,1fr)}details.preview>summary{grid-template-columns:34px minmax(0,1fr) auto minmax(0,1fr) 12px;gap:6px;padding:8px;font-size:14px}details.preview>summary .muted.small{font-size:11px}}
+.tsel{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:0 0 16px;background:var(--surface)}
+.tsel button{font:inherit;font-size:13px;font-weight:600;padding:6px 14px;border:0;border-right:1px solid var(--line);background:transparent;color:var(--text2);cursor:pointer}
+.tsel button:last-child{border-right:0}.tsel button.on{background:var(--text);color:var(--surface)}
