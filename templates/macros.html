@@ -30,13 +30,46 @@
 {% for d in m.duels %}
 <tr>
   <td class="nm h{% if d.home.point == 1 %} win{% endif %}">{{ N(d.home.name) }}</td>
-  <td class="tot">{{ d.home.total }}{% if d.home.shootoff is not none %}<sup title="Stechen">{{ d.home.shootoff }}</sup>{% endif %}</td>
+  <td class="tot{% if d.home.point == 1 %} win{% endif %}">{{ d.home.total }}{% if d.home.shootoff is not none %}<sup title="Stechen">{{ d.home.shootoff }}</sup>{% endif %}</td>
   <td class="pt">{{ d.home.point }}:{{ d.away.point }}</td>
-  <td class="tot">{{ d.away.total }}{% if d.away.shootoff is not none %}<sup title="Stechen">{{ d.away.shootoff }}</sup>{% endif %}</td>
+  <td class="tot{% if d.away.point == 1 %} win{% endif %}">{{ d.away.total }}{% if d.away.shootoff is not none %}<sup title="Stechen">{{ d.away.shootoff }}</sup>{% endif %}</td>
   <td class="nm a{% if d.away.point == 1 %} win{% endif %}">{{ N(d.away.name) }}</td>
 </tr>
 {% endfor %}
 </tbody></table>
 {% elif m.played %}<p class="muted small">Keine Einzelergebnisse im Archiv.</p>{% endif %}
 </details>
+{% endmacro %}
+
+{% macro BADGES(bs) %}{% if bs %}<div class="badges">{% for b in bs %}<span class="mbadge">{{ b.label }}<small>{{ b.when }}</small></span>{% endfor %}</div>{% endif %}{% endmacro %}
+
+{% macro PCT(x) %}{% if x.n %}<span class="nw">{{ x.w }}:{{ x.l }} ({{ x.pct|de(0) }}&nbsp;%)</span>{% else %}<span class="muted">–</span>{% endif %}{% endmacro %}
+
+{% macro HA(ha, what) %}
+<table class="data"><thead><tr><th></th><th class="num">{{ what }}</th><th class="num">Bilanz</th><th class="num">Schnitt</th></tr></thead><tbody>
+<tr><td>Heim <span class="muted small">(eigener Verein richtet aus)</span></td><td class="num">{{ ha.H.n }}</td><td class="num">{{ PCT(ha.H) }}</td><td class="num strong">{{ ha.H.avg|de(1) if ha.H.avg else '–' }}</td></tr>
+<tr><td>Auswärts</td><td class="num">{{ ha.A.n }}</td><td class="num">{{ PCT(ha.A) }}</td><td class="num strong">{{ ha.A.avg|de(1) if ha.A.avg else '–' }}</td></tr>
+</tbody></table>
+{% if ha.missing %}<p class="small warn">Nicht enthalten, weil für diese Saisons keine Angabe zum Ausrichter vorliegt: {% for s, lg in ha.missing %}<b>{{ seasonfmt(s) }}</b> ({{ lg }}){% if not loop.last %}, {% endif %}{% endfor %}.</p>{% endif %}
+{% endmacro %}
+
+{% macro POS(rows) %}
+<table class="data"><thead><tr><th class="num">Position</th><th class="num">Antritte</th><th class="num">Bilanz</th><th class="num">Schnitt</th></tr></thead><tbody>
+{% set best = rows|selectattr('n')|list %}{% set top = (best|sort(attribute='pct', reverse=True)|first) if best else None %}
+{% for r in rows %}<tr{% if top and r.pos == top.pos and best|length > 1 %} class="lead"{% endif %}><td class="num">{{ r.pos }}</td><td class="num">{{ r.n }}</td><td class="num">{{ PCT(r) }}</td><td class="num strong">{{ r.avg|de(1) if r.avg else '–' }}</td></tr>{% endfor %}
+</tbody></table>
+{% endmacro %}
+
+{% macro MOVES(ms, show_name=True) %}
+<table class="data"><thead><tr><th>Saison</th>{% if show_name %}<th>Name</th>{% endif %}<th>Von</th><th>Nach</th><th class="num">Schnitt vorher</th><th class="num">Schnitt danach</th><th class="num">Differenz</th></tr></thead><tbody>
+{% for mv in ms %}<tr><td>{{ seasonfmt(mv.season) }}</td>{% if show_name %}<td>{{ P(mv.pk) }}</td>{% endif %}<td>{{ T(mv.from_tk) }} <span class="muted small">{{ mv.from_league }}</span></td><td>{{ T(mv.to_tk) }} <span class="muted small">{{ mv.to_league }}</span></td>
+<td class="num">{{ mv.before.avg|de(1) if mv.before.avg else '–' }}</td><td class="num">{{ mv.after.avg|de(1) if mv.after.avg else '–' }}</td>
+<td class="num strong {% if mv.diff and mv.diff > 0 %}pos{% elif mv.diff and mv.diff < 0 %}neg{% endif %}">{% if mv.diff is not none %}{{ '+' if mv.diff > 0 }}{{ mv.diff|de(1) }}{% else %}–{% endif %}</td></tr>{% endfor %}
+</tbody></table>
+{% endmacro %}
+
+{% macro HOT(rows) %}
+<table class="data"><thead><tr><th>#</th><th>Name</th><th>Verein</th><th class="num">Letzte 3</th><th class="num">Ø letzte 3</th><th class="num">Ø Saison</th></tr></thead><tbody>
+{% for r in rows %}<tr><td class="num muted">{{ loop.index }}</td><td>{{ P(r.pk) }}</td><td class="small">{{ T(r.tk, r.team) }}</td><td class="num small">{{ r.last|join(' · ') }}</td><td class="num strong">{{ r.avg_last|de(1) }}</td><td class="num">{{ r.avg_season|de(1) }}</td></tr>{% endfor %}
+</tbody></table>
 {% endmacro %}

@@ -2,7 +2,7 @@
 {% block title %}Rekorde{% endblock %}
 {% block content %}
 <h1>Rekorde und ewige Bestenlisten <span class="muted">seit 2010/11</span></h1>
-<select class="recsel" aria-label="Liga wählen">{% for rs in recsets %}<option value="{{ rs.id }}">{{ rs.label }}</option>{% endfor %}</select>
+<label class="recsel-l">Liga: <select class="recsel" aria-label="Liga wählen">{% for rs in recsets %}<option value="{{ rs.id }}">{{ rs.label }}</option>{% endfor %}</select></label>
 {% for rec in recsets %}
 <div class="recset" data-id="{{ rec.id }}"{% if not loop.first %} hidden{% endif %}>
 <div class="grid2">
@@ -30,7 +30,8 @@
 <section class="card"><h2>Meiste Antritte</h2><table class="data"><tbody>{% for p in rec.duels %}<tr><td>{{ M.P(p.pk) }}</td><td class="num strong">{{ p.n }}</td></tr>{% endfor %}</tbody></table></section>
 <section class="card"><h2>Meiste Siege</h2><table class="data"><tbody>{% for p in rec.wins %}<tr><td>{{ M.P(p.pk) }}</td><td class="num strong">{{ p.wins }}</td></tr>{% endfor %}</tbody></table></section>
 <section class="card"><h2>Meiste 390er</h2><table class="data"><tbody>{% for p in rec.n390 %}<tr><td>{{ M.P(p.pk) }}</td><td class="num strong">{{ p.n390 }}</td></tr>{% endfor %}</tbody></table></section>
-<section class="card"><h2>Beste Siegquote</h2><p class="muted small">Mindestens 50 Antritte</p><table class="data"><tbody>{% for p in rec.winpct %}<tr><td>{{ M.P(p.pk) }}</td><td class="num">{{ p.wins }}:{{ p.losses }}</td><td class="num strong">{{ p.winpct|de(1) }} %</td></tr>{% endfor %}</tbody></table></section>
+<section class="card"><h2>Beste Siegquote</h2><p class="muted small">Mindestens 50 Antritte</p><table class="data"><tbody>{% for p in rec.winpct %}<tr><td>{{ M.P(p.pk) }}</td><td class="num">{{ p.wins }}:{{ p.losses }}</td><td class="num strong">{{ p.winpct|de(1) }}&nbsp;%</td></tr>{% endfor %}</tbody></table></section>
+<section class="card"><h2>Nervenstärke</h2><p class="muted small">Beste Bilanz in knappen Duellen (höchstens 2 Ringe Unterschied), mindestens 15 solcher Duelle</p><table class="data"><tbody>{% for p in rec.close %}<tr><td>{{ M.P(p.pk) }}</td><td class="num">{{ p.close_w }}:{{ p.close_n - p.close_w }}</td><td class="num strong">{{ (100 * p.close_w / p.close_n)|de(0) }}&nbsp;%</td></tr>{% endfor %}</tbody></table></section>
 <section class="card"><h2>Stechkönig*innen</h2><p class="muted small">Mindestens 5 Stechen</p><table class="data"><tbody>{% for p in rec.shootoff %}<tr><td>{{ M.P(p.pk) }}</td><td class="num strong">{{ p.so_w }}:{{ p.so_n - p.so_w }}</td></tr>{% endfor %}</tbody></table></section>
 </div>
 </div>

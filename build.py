@@ -3,6 +3,7 @@
 
 Aufruf: python3 build.py
 """
+import difflib
 import json
 import re
 import shutil
@@ -49,6 +50,29 @@ PLACEHOLDER_NAMES = {"-", "–", "angetreten", "nicht angetreten"}
 def person_key(name):
     k = _raw_person_key(name)
     return PERSON_ALIAS.get(k, k)
+
+
+def base_key(k):
+    """Vereinsschlüssel ohne Teamnummer (II, 2 …)."""
+    return re.sub(r"-(i{1,3}|[1-3])$", "", k)
+
+
+def _cp(s):
+    return re.sub(r"(ii|2|i|1)$", "", re.sub(r"[^a-z0-9]", "", slugify(s)))
+
+
+def host_side(m):
+    """Welches Team richtet aus: 'home'/'away', 'neutral' (anderer Verein) oder None (keine Angabe)."""
+    v = m.get("venue")
+    if not v:
+        return None
+    vb, vc = base_key(team_key(v)), _cp(v)
+    hit = []
+    for side in ("home", "away"):
+        tb, tc = base_key(team_key(m[side])), _cp(m[side])
+        if tb == vb or tc == vc or difflib.SequenceMatcher(None, tc, vc).ratio() >= 0.85:
+            hit.append(side)
+    return hit[0] if len(hit) == 1 else "neutral"
 
 
 def is_placeholder(name):
@@ -107,6 +131,24 @@ def load():
     seasons = []
     for f in sorted(DATA.glob("*.json")):
         seasons.append(json.loads(f.read_text(encoding="utf-8")))
+    # Zusammengeführte Vereine überall mit dem aktuellsten Namen anzeigen
+    latest = {}
+    for sd in seasons:
+        for lg in sd["leagues"].values():
+            for d in lg["matchdays"]:
+                for m in d["matches"]:
+                    for side in ("home", "away"):
+                        latest[team_key(m[side])] = m[side]
+            for r in lg.get("table") or []:
+                latest.setdefault(team_key(r["team"]), r["team"])
+    for sd in seasons:
+        for lg in sd["leagues"].values():
+            for d in lg["matchdays"]:
+                for m in d["matches"]:
+                    for side in ("home", "away"):
+                        m[side] = latest[team_key(m[side])]
+            for r in lg.get("table") or []:
+                r["team"] = latest.get(team_key(r["team"]), r["team"])
     return seasons
 
 
@@ -175,11 +217,12 @@ def build_model(seasons):
                     hk, ak = team_key(m["home"]), team_key(m["away"])
                     team_names[hk] = m["home"]
                     team_names[ak] = m["away"]
+                    hs = host_side(m)
                     mrec = {"seq": seq, "season": s, "si": si, "league": slug, "league_name": lg["name"],
                             "tier": lg["tier"], "group": lg["group"], "day": d["day"], "date": d["date"],
                             **{k: m[k] for k in ("home", "away", "home_total", "away_total",
                                                   "home_points", "away_points", "played", "duels")},
-                            "hk": hk, "ak": ak, "time": m.get("time"), "venue": m.get("venue")}
+                            "hk": hk, "ak": ak, "time": m.get("time"), "venue": m.get("venue"), "hs": hs}
                     matches.append(mrec)
                     for du in m["duels"]:
                         for side, other, tk, ok, tn, on in (("home", "away", hk, ak, m["home"], m["away"]),
@@ -199,6 +242,7 @@ def build_model(seasons):
                                 "win": me["point"] == 1, "point": me["point"],
                                 "shootoff": me["shootoff"], "opp_shootoff": op["shootoff"],
                                 "series": me["series"], "home": side == "home",
+                                "ha": None if hs is None else ("H" if hs == side else "A"),
                             })
     return duels, matches, team_names, roster, league_tables, foreign
 
@@ -210,6 +254,8 @@ def shooter_stats(dl):
     wins = sum(r["win"] for r in dl)
     streak, s0, s1, cur = longest_streak([(r["win"], r) for r in dl])
     so = [r for r in dl if r["shootoff"] is not None or r["opp_shootoff"] is not None]
+    close = [r for r in dl if r["total"] and r["opp_total"] and r["total"] >= MIN_VALID and r["opp_total"] >= MIN_VALID
+             and abs(r["total"] - r["opp_total"]) <= 2]
     best = max(dl, key=lambda r: r["total"] or 0)
     valid = [v for v in vals if v and v >= MIN_VALID]
     return {
@@ -221,6 +267,7 @@ def shooter_stats(dl):
         "streak": streak, "streak_from": s0, "streak_to": s1, "cur_streak": cur,
         "streak_running": streak > 0 and cur == streak,
         "so_n": len(so), "so_w": sum(r["win"] for r in so),
+        "close_n": len(close), "close_w": sum(r["win"] for r in close),
         "first": dl[0]["season"], "last": dl[-1]["season"],
         "seasons": sorted({r["season"] for r in dl}),
     }
@@ -265,6 +312,9 @@ def build_stats(duels, matches, team_names, league_tables, seasons_list):
         st["leagues_all"] = sorted({r["league"] for r in dl})
         st["leagues_cur"] = sorted({r["league"] for r in dl if r["si"] == len(seasons_list) - 1})
         st["duels"] = dl
+        st["pos"] = pos_split(dl)
+        st["ha"] = ha_split(dl, lambda r: r["league_name"])
+        st["badges"] = person_badges(dl)
         persons[pk] = st
     return persons
 
@@ -338,6 +388,148 @@ def team_streaks(matches):
         n, s0, s1, cur = longest_streak(res)
         out.append({"tk": tk, "streak": n, "from": s0, "to": s1, "cur": cur, "running": n > 0 and cur == n})
     return sorted(out, key=lambda r: -r["streak"])
+
+
+def mini(dl):
+    """Kurzbilanz einer Teilmenge von Duellen."""
+    w = sum(r["win"] for r in dl)
+    return {"n": len(dl), "w": w, "l": len(dl) - w, "pct": 100 * w / len(dl) if dl else None,
+            "avg": avg([r["total"] for r in dl])}
+
+
+def ha_split(dl, label):
+    """Heim/Auswärts-Bilanz und Saisons ohne Ausrichter-Angabe."""
+    missing = sorted({(r["season"], label(r)) for r in dl if r["ha"] is None})
+    return {"H": mini([r for r in dl if r["ha"] == "H"]), "A": mini([r for r in dl if r["ha"] == "A"]),
+            "missing": missing}
+
+
+def pos_split(dl):
+    return [{"pos": i, **mini([r for r in dl if r["pos"] == i])} for i in range(1, 6)]
+
+
+def person_badges(dl):
+    """Meilensteine einer Schütz*in in zeitlicher Reihenfolge."""
+    out, n, w, first = [], 0, 0, {}
+    stk = cur = 0
+    for r in dl:
+        n += 1
+        w += r["win"]
+        when = f"{r['season'][:4]}/{r['season'][5:]} WK {r['day']}"
+        if n in (50, 100, 150, 200, 250, 300):
+            out.append({"label": f"{n} Antritte", "when": when, "kind": "n"})
+        if r["win"] and w in (50, 100, 150, 200):
+            out.append({"label": f"{w} Siege", "when": when, "kind": "w"})
+        for thr in (390, 395):
+            if (r["total"] or 0) >= thr and thr not in first:
+                first[thr] = 1
+                out.append({"label": f"Erstes {thr}er-Ergebnis", "when": f"{when}: {r['total']}", "kind": "r"})
+        cur = cur + 1 if r["win"] else 0
+        if cur > stk:
+            stk = cur
+            if cur in (10, 15, 20):
+                out.append({"label": f"{cur} Siege in Folge", "when": when, "kind": "s"})
+    by = defaultdict(list)
+    for r in dl:
+        by[r["season"]].append(r)
+    clean = [f"{s_[:4]}/{s_[5:]}" for s_, rl in sorted(by.items())
+             if len(rl) >= MIN_DUELS_SEASON and all(r["win"] for r in rl)]
+    if clean:
+        out.append({"label": ("Saison" if len(clean) == 1 else f"{len(clean)} Saisons") + " ohne Niederlage",
+                    "when": ", ".join(clean), "kind": "u"})
+    # je Art nur den höchsten Meilenstein zeigen, ältere als Tooltip
+    keep = {}
+    for b in out:
+        if b["kind"] in ("n", "w", "s"):
+            keep[b["kind"]] = b
+    res = [b for b in out if b["kind"] not in ("n", "w", "s")] + list(keep.values())
+    order = {"n": 0, "w": 1, "s": 2, "r": 3, "u": 4}
+    return sorted(res, key=lambda b: order[b["kind"]])
+
+
+def team_badges(tk, matches, history, current):
+    out = []
+    played = sorted([m for m in matches if m["played"]], key=lambda m: m["seq"])
+    n = w = 0
+    best = {}
+    for m in played:
+        n += 1
+        sd = team_side_raw(m, tk)
+        won = (sd[1] or 0) > (sd[2] or 0)
+        w += won
+        when = f"{m['season'][:4]}/{m['season'][5:]} WK {m['day']}"
+        if n in (50, 100, 150, 200, 250):
+            best["n"] = {"label": f"{n} Wettkämpfe", "when": when}
+        if won and w in (25, 50, 100, 150, 200):
+            best["w"] = {"label": f"{w} Siege", "when": when}
+        for thr in (1900, 1925, 1950):
+            if (sd[0] or 0) >= thr and f"r{thr}" not in best:
+                best[f"r{thr}"] = {"label": f"Teamergebnis ab {thr}", "when": f"{when}: {sd[0]}"}
+    out += [best[k] for k in ("n", "w") if k in best]
+    rr = [k for k in ("r1950", "r1925", "r1900") if k in best]
+    if rr:
+        out.append(best[rr[0]])
+    titles = [h for h in history if h["tier"] == 1 and h["rank"] == 1 and h["season"] != current]
+    if titles:
+        out.append({"label": f"{len(titles)}× Erster nach der Vorrunde",
+                    "when": ", ".join(f"{h['season'][:4]}/{h['season'][5:]}" for h in sorted(titles, key=lambda h: h["season"]))})
+    t1 = sum(1 for h in history if h["tier"] == 1)
+    for k in (15, 10, 5):
+        if t1 >= k:
+            out.append({"label": f"{k}+ Saisons 1. Bundesliga", "when": f"{t1} insgesamt"})
+            break
+    return out
+
+
+def team_side_raw(m, tk):
+    home = m["hk"] == tk
+    return ((m["home_total"] if home else m["away_total"]), (m["home_points"] if home else m["away_points"]),
+            (m["away_points"] if home else m["home_points"]))
+
+
+def transfers(persons, season_ids):
+    """Vereinswechsel zwischen zwei Saisons, in denen eine Schütz*in angetreten ist."""
+    out = []
+    for pk, p in persons.items():
+        by = defaultdict(list)
+        for r in p["duels"]:
+            by[r["season"]].append(r)
+        prev = None
+        for s_ in sorted(by):
+            rl = by[s_]
+            cnt = defaultdict(int)
+            for r in rl:
+                cnt[r["tk"]] += 1
+            tk = max(cnt, key=lambda k: (cnt[k], k))
+            if prev and base_key(prev[1]) != base_key(tk):
+                before = [r for r in by[prev[0]] if r["tk"] == prev[1]]
+                after = [r for r in rl if r["tk"] == tk]
+                a0, a1 = avg([r["total"] for r in before]), avg([r["total"] for r in after])
+                out.append({"pk": pk, "season": s_, "from_season": prev[0], "from_tk": prev[1], "to_tk": tk,
+                            "from_league": before[-1]["league_name"], "to_league": after[-1]["league_name"],
+                            "before": mini(before), "after": mini(after),
+                            "diff": (a1 - a0) if (a0 and a1) else None})
+            prev = (s_, tk)
+    return sorted(out, key=lambda t: (t["season"], persons[t["pk"]]["name"].lower()), reverse=False)
+
+
+def hot_hand(duels, season, persons, k=3):
+    """Bester Schnitt über die letzten k Antritte der Saison (mind. k Antritte)."""
+    per = defaultdict(list)
+    for r in duels:
+        if r["season"] == season:
+            per[r["pk"]].append(r)
+    rows = []
+    for pk, rl in per.items():
+        rl.sort(key=lambda r: r["seq"])
+        last = [r for r in rl if r["total"] and r["total"] >= MIN_VALID][-k:]
+        if len(last) < k:
+            continue
+        rows.append({"pk": pk, "name": persons[pk]["name"], "tk": rl[-1]["tk"], "team": rl[-1]["team"],
+                     "league_name": rl[-1]["league_name"], "last": [r["total"] for r in last],
+                     "avg_last": sum(r["total"] for r in last) / k,
+                     "avg_season": avg([r["total"] for r in rl])})
+    return sorted(rows, key=lambda r: -r["avg_last"])[:10]
 
 
 # ---------------------------------------------------------------- Charts (SVG)
@@ -596,6 +788,34 @@ def main():
             s["foreign"] = foreign.get((current, s["pk"]))
             s["_recs"] = persons[s["pk"]]["duels"]
         t["shooters_current"].sort(key=lambda s: -(s["cur"]["avg"] or 0))
+        # Setzliste: Ergebnis je Wettkampf der laufenden Saison
+        if t["current"]:
+            lt = league_tables[(current, t["current"]["league"])]
+            t["cur_days"] = [d["day"] for d in lt["matchdays"]]
+            for s in t["shooters_current"]:
+                s["wk"] = {}
+                for r in sh[s["pk"]]:
+                    if r["season"] == current:
+                        s["wk"].setdefault(r["day"], r)
+        tduels = [r for r in duels if r["tk"] == tk]
+        t["pos_all"] = pos_split(tduels)
+        t["pos_cur"] = pos_split([r for r in tduels if r["season"] == current])
+        # Heim/Auswärts auf Teamebene (Begegnungen)
+        hm = {"H": [], "A": []}
+        miss = set()
+        for m in played:
+            side = "home" if m["hk"] == tk else "away"
+            if m["hs"] is None:
+                miss.add((m["season"], m["league_name"]))
+                continue
+            tot, pts, opts = team_side_raw(m, tk)
+            hm["H" if m["hs"] == side else "A"].append({"win": (pts or 0) > (opts or 0), "total": tot})
+        t["ha"] = {k: {**mini([{"win": x["win"], "total": None} for x in v]),
+                       "avg": (lambda tt: sum(tt) / len(tt) if tt else None)(
+                           [x["total"] for x in v if x["total"] and x["total"] >= 5 * MIN_VALID])}
+                   for k, v in hm.items()}
+        t["ha"]["missing"] = sorted(miss)
+        t["badges"] = team_badges(tk, t["matches"], t["history"], current)
         team_list.append(t)
     team_list.sort(key=lambda t: t["name"].lower())
 
@@ -635,6 +855,7 @@ def main():
             "n390": sorted([p for p in pl if p["n390"]], key=lambda p: -p["n390"])[:15],
             "winpct": sorted([p for p in pl if p["n"] >= 50], key=lambda p: -p["winpct"])[:15],
             "shootoff": sorted([p for p in pl if p["so_n"] >= 5], key=lambda p: (-p["so_w"] / p["so_n"], -p["so_n"]))[:10],
+            "close": sorted([p for p in pl if p["close_n"] >= 15], key=lambda p: (-p["close_w"] / p["close_n"], -p["close_n"]))[:10],
             "results": sorted([r for r in dsub if r["total"]], key=lambda r: (-r["total"], r["seq"]))[:20],
             "team_streak": tstr[:10],
             "team_results": sorted(teamres, key=lambda r: -r["total"])[:15],
@@ -668,6 +889,26 @@ def main():
         eternal_tables.append({"group": grp, "since": ETERNAL_FROM,
                                "rows": sorted(({"tk": k, **v} for k, v in eternal.items()),
                                               key=lambda e: (-e["pts"], -e["ind"]))})
+
+    # Vereinswechsel, heißeste Hand
+    moves = transfers(persons, season_ids)
+    for t in team_list:
+        t["moves_in"] = [mv for mv in moves if mv["season"] == current and mv["to_tk"] == t["key"]]
+        t["moves_out"] = [mv for mv in moves if mv["season"] == current and mv["from_tk"] == t["key"]]
+    hot = hot_hand(duels, current, persons)
+    # Saisonprognose: Daten für den Tabellenrechner je Liga der laufenden Saison
+    def prognosis(lt):
+        rows = [{"k": r["key"], "t": r["team"], "p": list(r["pts"]), "i": list(r["ind"]), "r": r.get("rings", 0)}
+                for r in lt["table"]]
+        savg = {}
+        for r in lt["table"]:
+            tt = [team_side_raw(m, r["key"])[0] for m in matches
+                  if m["season"] == current and m["league"] == lt["slug"] and m["played"] and r["key"] in (m["hk"], m["ak"])]
+            tt = [x for x in tt if x and x >= 5 * MIN_VALID]
+            savg[r["key"]] = round(sum(tt) / len(tt), 1) if tt else None
+        open_m = [{"d": m["day"], "h": m["hk"], "a": m["ak"]} for m in matches
+                  if m["season"] == current and m["league"] == lt["slug"] and not m["played"]]
+        return {"rows": rows, "open": open_m, "avg": savg} if open_m else None
 
     # Saisons
     summaries = {s: season_summary(s, duels, matches, persons, current) for s in season_ids}
@@ -718,18 +959,19 @@ def main():
             days[(m["day"], m["date"])].append(preview(m, matches, duels, teams_by_key, current, tab))
         upcoming[lt["slug"]] = [{"day": d, "date": dt, "games": it} for (d, dt), it in sorted(days.items())]
     render("index.html", "index.html", leagues=cur_leagues, summary=summaries[current], last_day=last_day,
-           ns_chart=ns_chart, upcoming=upcoming)
+           ns_chart=ns_chart, upcoming=upcoming, hot=hot)
 
     by_league = defaultdict(list)
     for r in duels:
         by_league[(r["season"], r["league"])].append(r["total"])
     for (s, slug), lt in league_tables.items():
         render("liga.html", f"liga/{s}-{slug}.html", lt=lt, upcoming=upcoming.get(slug) if s == current else None,
+               prog=prognosis(lt) if s == current else None, hot=hot_hand([r for r in duels if r["league"] == slug], current, persons) if s == current else None,
                hist=histogram_block([(lt["name"], by_league[(s, slug)])], "h-liga"))
     for s in season_ids:
         lgs = sorted([lt for (ss, _), lt in league_tables.items() if ss == s],
                      key=lambda l: (l["tier"], l["group"] != "Nord", l["slug"]))
-        render("saison.html", f"saison/{s}.html", s=s, sm=summaries[s], leagues=lgs)
+        render("saison.html", f"saison/{s}.html", s=s, sm=summaries[s], leagues=lgs, hot=hot if s == current else None)
     render("saisons.html", "saisons.html", summaries=summaries, ns_chart=ns_chart, ns_rows=ns_rows,
            champions={s: {lt["group"]: lt["table"][0] for (ss, _), lt in league_tables.items()
                           if ss == s and lt["tier"] == 1 and lt["table"]} for s in season_ids})
@@ -749,11 +991,21 @@ def main():
             ss = [s for s in season_ids if s >= p["first"] and s <= p["last"]]
             chart = line_chart([("Schnitt", "--c-nord", [avg(ps[s]) if s in ps else None for s in ss])],
                                [s[2:] for s in ss], ylabel="Saisondurchschnitt")
+        last = [r for r in p["duels"] if r["total"] and r["total"] >= MIN_VALID][-20:]
+        form = ""
+        if len(last) >= 5:
+            form = line_chart([("Ergebnis", "--c-sued", [r["total"] for r in last]),
+                               ("Ewiger Schnitt", "--c-nord", [round(p["avg"], 1)] * len(last))],
+                              [f"{r['season'][2:4]}/{r['day']}" for r in last],
+                              ylabel="Formkurve: Ergebnisse der letzten Antritte")
         info = roster.get(slugify(" ".join(reversed([x.strip() for x in p["name"].split(",", 1)]))))
-        render("schuetze.html", f"schuetze/{p['pk']}.html", p=p, chart=chart, info=info,
+        render("schuetze.html", f"schuetze/{p['pk']}.html", p=p, chart=chart, info=info, form=form,
+               moves=[mv for mv in moves if mv["pk"] == p["pk"]],
                hist=histogram_block(season_groups(p["duels"], season_ids), "h-p"))
     render("schuetzen.html", "schuetzen.html", plist=sorted(plist, key=lambda p: p["name"].lower()))
     render("rekorde.html", "rekorde.html", recsets=recsets, eternal_tables=eternal_tables)
+    render("wechsel.html", "wechsel.html", moves=sorted(moves, key=lambda mv: mv["season"], reverse=True),
+           move_seasons=sorted({mv["season"] for mv in moves}, reverse=True))
     print(f"Fertig: {len(list(OUT.rglob('*.html')))} Seiten in {OUT}")
 
 

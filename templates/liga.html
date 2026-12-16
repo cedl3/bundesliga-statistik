@@ -5,6 +5,13 @@
 <h1>{{ lt.name }} <span class="muted">{{ M.seasonfmt(lt.season) }}</span></h1>
 <section class="card"><h2>Tabelle</h2>{{ M.table(lt) }}</section>
 {% if upcoming %}<section class="card"><h2>Anstehende Wettkämpfe</h2><p class="small muted">Begegnung anklicken für Vorschau, direkten Vergleich und Bilanz der Schütz*innen.</p>{% set days = upcoming %}{% include "upcoming.html" %}</section>{% endif %}
+{% if hot %}<section class="card"><h2>Heißeste Hand</h2><p class="small muted">Bester Schnitt aus den letzten 3 Antritten dieser Saison.</p>{{ M.HOT(hot) }}</section>{% endif %}
+{% if prog %}<section class="card prog" id="prog"><h2>Saisonprognose</h2>
+<p class="small muted">Was wäre wenn? Ergebnisse der offenen Begegnungen auswählen, die Tabelle rechnet sofort mit. „Prognose eintragen“ setzt für jede Begegnung einen Tipp nach dem Saisonschnitt der Teams (höherer Schnitt gewinnt, je größer der Abstand, desto deutlicher). Bei Gleichstand der Punkte entscheiden die Einzelpunkte.</p>
+<script type="application/json" id="prog-data">{{ prog|tojson }}</script>
+<div class="btns"><button type="button" data-act="tip">Prognose eintragen</button><button type="button" data-act="reset">Zurücksetzen</button></div>
+<div class="grid2"><div class="pmatches"></div><div><table class="data standings"><thead><tr><th class="num">Pl.</th><th>Verein</th><th class="num">Einzel</th><th class="num">Punkte</th><th class="num" title="Veränderung gegenüber aktuellem Platz">±</th></tr></thead><tbody class="ptable"></tbody></table></div></div>
+</section>{% endif %}
 {% if hist %}<section class="card"><h2>Ergebnisverteilung</h2>{{ hist|safe }}</section>{% endif %}
 
 {% for d in lt.matchdays %}

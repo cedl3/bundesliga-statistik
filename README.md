@@ -8,6 +8,7 @@ Statische Statistik-Website zur DSB-Bundesliga Luftpistole (1. und 2. Bundesliga
 pip install -r requirements.txt                   # pdftotext (poppler-utils) wird fürs Archiv gebraucht
 python3 scraper/scrape.py                         # laufende Saison von bundesliga.dsb.de -> data/seasons/<saison>.json
 python3 scraper/import_archive.py archiv --download   # einmalig: Archiv-ZIPs 2010/11–2025/26 laden und einlesen
+python3 scraper/import_hosts.py archiv            # einmalig: Ausrichter je Begegnung aus den Terminplänen (wkpl.pdf)
 python3 build.py                                  # erzeugt site/ (reines HTML/CSS/JS, kein Server nötig)
 ```
 
@@ -18,6 +19,7 @@ python3 build.py                                  # erzeugt site/ (reines HTML/C
 - Die DSB-Seite zeigt nur die laufende Saison; ältere Saisons kommen aus dem Archiv (PDF bzw. Excel).
 - Schützen werden über den Namen zusammengeführt („Nachname, Vorname“). Abweichende Schreibweisen ergeben getrennte Profile.
 - Vereine werden über einen normalisierten Namen zusammengeführt („v.“ = „von“, Bindestriche, „e.V.“).
+- Heim/Auswärts: Heim ist, wenn der eigene Verein den Wettkampftag ausrichtet. Ohne Ausrichter-Angabe (u. a. 2025/26, Teile von 2015/16–2023/24) wird die Begegnung nicht gezählt und auf der Seite als fehlend markiert.
 - Schnitte ignorieren Ergebnisse unter 300 Ringen (Abbruch/Nichtantritt).
 - Tabellen der Archivsaisons werden aus den Begegnungen berechnet (ohne Strafpunkte, ohne Bundesligafinale).
 - Bekannte Lücken im Archiv: 2020/21 (Corona, keine Saison), einige 2. BL-Begegnungen und der 2. Wettkampftag 1. BL Süd 2024/25 ohne Einzelergebnisse.

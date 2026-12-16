@@ -21,6 +21,8 @@
 </section>
 {% endfor %}
 
+{% if hot %}<section class="card"><h2>Heißeste Hand <span class="muted">· Saison {{ M.seasonfmt(current) }}</span></h2><p class="small muted">Bester Schnitt aus den letzten 3 Antritten, alle Ligen.</p>{{ M.HOT(hot) }}</section>{% endif %}
+
 <section class="card">
 <h2>Nord gegen Süd <span class="muted">· Saison {{ M.seasonfmt(current) }}</span></h2>
 {% include "nordsued.html" %}

@@ -5,20 +5,34 @@
 <h1>{{ p.name }}</h1>
 <p class="lede">{% for tk in p.team_keys %}{{ M.T(tk) }}{% if not loop.last %} · {% endif %}{% endfor %}
 <br><span class="muted">{{ p.seasons|length|saisons }} ({{ M.seasonfmt(p.first) }} bis {{ M.seasonfmt(p.last) }}){% if info and info.nation %} · {{ info.nation }}{% endif %}</span></p>
+{{ M.BADGES(p.badges) }}
 <div class="kpis">
   <div><b>{{ p.avg|de(2) }}</b><span>Ewiger Schnitt</span></div>
   <div><b>{{ p.n }}</b><span>Antritte</span></div>
-  <div><b>{{ p.wins }}:{{ p.losses }}</b><span>Bilanz ({{ p.winpct|de(0) }} %)</span></div>
+  <div><b>{{ p.wins }}:{{ p.losses }}</b><span>Bilanz <span class="nw">({{ p.winpct|de(0) }}&nbsp;%)</span></span></div>
   <div><b>{{ p.best }}</b><span>Bestleistung</span></div>
-  <div><b>{{ p.streak }}</b><span>Längste Siegesserie{% if p.streak_from %} ({{ M.seasonfmt(p.streak_from.season) }} WK {{ p.streak_from.day }} bis {{ M.seasonfmt(p.streak_to.season) }} WK {{ p.streak_to.day }}){% endif %}</span>{% if p.streak_running %}<span class="run">läuft noch</span>{% endif %}</div>
+  <div><b>{{ p.streak }}</b><span>Längste Siegesserie</span>{% if p.streak_running %}<span class="run">läuft noch</span>{% endif %}</div>
   <div><b>{{ p.cur_streak }}</b><span>Aktuelle Siegesserie</span></div>
-  <div><b>{{ p.n_thr }}</b><span>Ergebnisse ab {{ p.thr }} ({{ (100 * p.n_thr / p.n)|de(0) }} %)</span></div>
-  <div><b>{{ p.n_thr2 }}</b><span>Ergebnisse ab {{ p.thr + 5 }} ({{ (100 * p.n_thr2 / p.n)|de(0) }} %)</span></div>
+  <div><b>{{ p.n_thr }}</b><span>Ergebnisse ab {{ p.thr }} <span class="nw">({{ (100 * p.n_thr / p.n)|de(0) }}&nbsp;%)</span></span></div>
+  <div><b>{{ p.n_thr2 }}</b><span>Ergebnisse ab {{ p.thr + 5 }} <span class="nw">({{ (100 * p.n_thr2 / p.n)|de(0) }}&nbsp;%)</span></span></div>
   <div><b>{{ p.so_w }}:{{ p.so_n - p.so_w }}</b><span>Stechen</span></div>
+  <div><b>{{ p.close_w }}:{{ p.close_n - p.close_w }}</b><span>Knappe Duelle (≤&nbsp;2&nbsp;Ringe)</span></div>
 </div>
+{% if form %}<section class="card"><h2>Formkurve</h2><p class="small muted">Ergebnisse der letzten {{ [20, p.n]|min }} Antritte (orange) im Vergleich zum ewigen Schnitt (blau). Beschriftung: Saison/WK.</p>{{ form|safe }}</section>{% endif %}
 {% if chart %}<section class="card"><h2>Schnitt pro Saison</h2>{{ chart|safe }}</section>{% endif %}
 {% if hist %}<section class="card"><h2>Ergebnisverteilung</h2>{{ hist|safe }}</section>{% endif %}
 
+<div class="grid2">
+<section class="card"><h2>Nervenstärke</h2>
+<table class="data"><tbody>
+<tr><td>Stechen</td><td class="num">{{ p.so_n }}</td><td class="num strong">{{ M.PCT({'n': p.so_n, 'w': p.so_w, 'l': p.so_n - p.so_w, 'pct': (100 * p.so_w / p.so_n) if p.so_n else None}) }}</td></tr>
+<tr><td>Knappe Duelle (höchstens 2 Ringe Unterschied)</td><td class="num">{{ p.close_n }}</td><td class="num strong">{{ M.PCT({'n': p.close_n, 'w': p.close_w, 'l': p.close_n - p.close_w, 'pct': (100 * p.close_w / p.close_n) if p.close_n else None}) }}</td></tr>
+<tr><td>Alle Duelle</td><td class="num">{{ p.n }}</td><td class="num">{{ M.PCT({'n': p.n, 'w': p.wins, 'l': p.losses, 'pct': p.winpct}) }}</td></tr>
+</tbody></table></section>
+<section class="card"><h2>Setzposition</h2>{{ M.POS(p.pos) }}</section>
+</div>
+<section class="card"><h2>Heim und Auswärts</h2><p class="small muted">Heim heißt: Der eigene Verein richtet den Wettkampftag aus (meist 1–2 pro Saison). Bei allen anderen Wettkampftagen ist das Team auswärts, auch wenn es zuerst genannt wird.</p>{{ M.HA(p.ha, 'Antritte') }}</section>
+{% if moves %}<section class="card"><h2>Vereinswechsel</h2>{{ M.MOVES(moves, False) }}</section>{% endif %}
 <section class="card"><h2>Saisons</h2>
 <table class="data"><thead><tr><th>Saison</th><th>Verein</th><th>Liga</th><th class="num">Antritte</th><th class="num">S:N</th><th class="num">Schnitt</th><th class="num">Best</th></tr></thead><tbody>
 {% for s in p.per_season|reverse %}<tr><td><a href="{{ base }}saison/{{ s.season }}.html">{{ M.seasonfmt(s.season) }}</a></td><td>{{ M.T(s.tk, s.team) }}{{ M.F(s.foreign) }}</td><td class="small">{{ M.L(s.season, s.league, s.league_name) }}</td><td class="num">{{ s.n }}</td><td class="num">{{ s.wins }}:{{ s.losses }}</td><td class="num strong">{{ s.avg|de(2) }}</td><td class="num">{{ s.best }}</td></tr>{% endfor %}
