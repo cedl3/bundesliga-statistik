@@ -5,9 +5,9 @@
 <h1>{{ p.name }}</h1>
 <p class="lede">{% for tk in p.team_keys %}{{ M.T(tk) }}{% if not loop.last %} · {% endif %}{% endfor %}
 <br><span class="muted">{{ p.seasons|length|saisons }} ({{ M.seasonfmt(p.first) }} bis {{ M.seasonfmt(p.last) }}){% if info and info.nation %} · {{ info.nation }}{% endif %}{{ M.F(p.foreign) }}</span></p>
-{{ M.BADGES(p.badges) }}
 {% if views|length > 1 %}<div class="tsel" role="group" aria-label="Liga">{% for vw in views %}<button type="button" data-v="{{ vw.id }}"{% if loop.first %} class="on"{% endif %}>{{ vw.label }}</button>{% endfor %}</div>{% endif %}
 {% for vw in views %}{% set p = vw.v %}<div class="tview" data-v="{{ vw.id }}"{% if not loop.first %} hidden{% endif %}>
+{{ M.BADGES(p.badges) }}
 <div class="kpis">
   <div><b>{{ p.avg|de(2) }}</b><span>Ewiger Schnitt</span></div>
   <div><b>{{ p.n }}</b><span>Antritte</span></div>
@@ -45,7 +45,7 @@
 <td class="num"><span class="res {{ 'w' if r.win else 'l' }}">{{ 'S' if r.win else 'N' }}</span></td>
 <td class="num">{{ r.opp_total }}{% if r.opp_shootoff is not none %}<sup>{{ r.opp_shootoff }}</sup>{% endif %}</td><td class="small">{% if r.opk %}{{ M.P(r.opk) }}{% endif %}</td></tr>{% endfor %}
 </tbody></table></section>
+{% if vw.moves %}<section class="card"><h2>Vereinswechsel</h2>{{ M.MOVES(vw.moves, False) }}<p class="small muted">Saison davor / danach: Schnitt in der letzten Saison beim alten und in der ersten beim neuen Verein. Gesamt: alle Antritte für den jeweiligen Verein.</p></section>{% endif %}
 </div>{% endfor %}
-{% if moves %}<section class="card"><h2>Vereinswechsel</h2>{{ M.MOVES(moves, False) }}<p class="small muted">Saison davor / danach: Schnitt in der letzten Saison beim alten und in der ersten beim neuen Verein. Gesamt: alle Antritte für den jeweiligen Verein.</p></section>{% endif %}
 <p class="muted small">Schütz*innen werden über den Namen zusammengeführt. Abweichende Schreibweisen im Archiv können zu getrennten Profilen führen.</p>
 {% endblock %}

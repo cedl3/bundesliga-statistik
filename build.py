@@ -553,6 +553,7 @@ def transfers(persons, season_ids):
                 g0, g1 = avg([r["total"] for r in old_all]), avg([r["total"] for r in new_all])
                 out.append({"pk": pk, "season": s_, "from_season": prev[0], "from_tk": prev[1], "to_tk": tk,
                             "from_league": before[-1]["league_name"], "to_league": after[-1]["league_name"],
+                            "from_tier": before[-1]["tier"], "to_tier": after[-1]["tier"],
                             "before": mini(before), "after": mini(after),
                             "diff": (a1 - a0) if (a0 and a1) else None,
                             "old_all": mini(old_all), "new_all": mini(new_all),
@@ -860,6 +861,7 @@ def main():
                    for k, vv in hm.items()}
         v["ha"]["missing"] = sorted(miss)
         v["duels"] = tduels
+        v["avg_all"] = team_season_avg(tk, tm)
         return v
     for tk, t in teams.items():
         t["key"] = tk
@@ -920,13 +922,16 @@ def main():
         t["ha"]["missing"] = sorted(miss)
         t["badges"] = team_badges(tk, t["matches"], t["history"], current)
         t["cur_avg"] = team_season_avg(tk, [m for m in t["matches"] if m["season"] == current]) if t["current"] else None
-        t["views"] = [{"id": "all", "label": "Gesamt", "tier": None, "v": t}]
+        t["avg_all"] = team_season_avg(tk, t["matches"])
+        t["views"] = [{"id": "all", "label": "Gesamt", "tier": None, "v": t, "badges": t["badges"]}]
         tiers = sorted({m["tier"] for m in played})
         if len(tiers) > 1:
             for tier in tiers:
                 t["views"].append({"id": f"t{tier}", "label": f"nur {tier}. BL", "tier": tier,
                                    "v": team_view(tk, [m for m in t["matches"] if m["tier"] == tier],
-                                                  [r for r in tduels if r["tier"] == tier])})
+                                                  [r for r in tduels if r["tier"] == tier]),
+                                   "badges": team_badges(tk, [m for m in t["matches"] if m["tier"] == tier],
+                                                         [h for h in t["history"] if h["tier"] == tier], current)})
         team_list.append(t)
     team_list.sort(key=lambda t: t["name"].lower())
 
@@ -1010,6 +1015,9 @@ def main():
     for t in team_list:
         t["moves_in"] = [mv for mv in moves if mv["season"] == current and mv["to_tk"] == t["key"]]
         t["moves_out"] = [mv for mv in moves if mv["season"] == current and mv["from_tk"] == t["key"]]
+        for vw in t["views"]:
+            vw["moves_in"] = [mv for mv in t["moves_in"] if vw["tier"] in (None, mv["to_tier"])]
+            vw["moves_out"] = [mv for mv in t["moves_out"] if vw["tier"] in (None, mv["from_tier"])]
     hot = hot_hand(duels, current, persons)
     # Saisonprognose: Daten für den Tabellenrechner je Liga der laufenden Saison
     def prognosis(lt):
@@ -1122,17 +1130,17 @@ def main():
                 "hist": histogram_block(season_groups(p["duels"], season_ids), hid)}
 
     for p in plist:
-        views = [{"id": "all", "label": "Gesamt", **person_charts(p, "h-p")}]
+        views = [{"id": "all", "label": "Gesamt", "moves": [mv for mv in moves if mv["pk"] == p["pk"]], **person_charts(p, "h-p")}]
         tiers = sorted({r["tier"] for r in p["duels"]})
         if len(tiers) > 1:
             for tier in tiers:
                 sub = make_person(p["pk"], [r for r in p["duels"] if r["tier"] == tier], season_ids)
                 sub["name"] = p["name"]
                 sub["streak_running"] = sub["streak_running"] and sub["last"] == current
-                views.append({"id": f"t{tier}", "label": f"nur {tier}. BL", **person_charts(sub, f"h-p{tier}")})
+                views.append({"id": f"t{tier}", "label": f"nur {tier}. BL", "moves": transfers({p["pk"]: sub}, season_ids),
+                              **person_charts(sub, f"h-p{tier}")})
         info = roster.get(slugify(" ".join(reversed([x.strip() for x in p["name"].split(",", 1)]))))
-        render("schuetze.html", f"schuetze/{p['pk']}.html", p=p, views=views, info=info,
-               moves=[mv for mv in moves if mv["pk"] == p["pk"]])
+        render("schuetze.html", f"schuetze/{p['pk']}.html", p=p, views=views, info=info)
     render("schuetzen.html", "schuetzen.html", plist=sorted(plist, key=lambda p: p["name"].lower()))
     render("rekorde.html", "rekorde.html", recsets=recsets, eternal={e["group"]: e for e in eternal_tables})
     render("wechsel.html", "wechsel.html", moves=sorted(moves, key=lambda mv: mv["season"], reverse=True),

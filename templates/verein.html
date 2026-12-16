@@ -5,32 +5,35 @@
 <h1>{{ t.name }}</h1>
 <p class="lede">{% if t.current %}Aktuell: {{ M.L(t.current.season, t.current.league, t.current.league_name) }}, Platz {{ t.current.rank }}.{% endif %}
 {{ t.history|length|saisons }} im Archiv, davon {{ t.tier1_seasons }} in der 1. Bundesliga.</p>
-{{ M.BADGES(t.badges) }}
 {% if t.views|length > 1 %}<div class="tsel" role="group" aria-label="Liga">{% for vw in t.views %}<button type="button" data-v="{{ vw.id }}"{% if loop.first %} class="on"{% endif %}>{{ vw.label }}</button>{% endfor %}</div>{% endif %}
 {% for vw in t.views %}{% set v = vw.v %}<div class="tview" data-v="{{ vw.id }}"{% if not loop.first %} hidden{% endif %}>
+{{ M.BADGES(vw.badges) }}
 <div class="kpis">
   <div><b>{{ v.n }}</b><span>Wettkämpfe</span></div>
   <div><b>{{ v.w }}:{{ v.n - v.w }}</b><span>Siege:Niederlagen</span></div>
+  {% if v.avg_all and v.avg_all.avg %}<div><b>{{ v.avg_all.avg|de(1) }}</b><span>Ø Teamergebnis{% if vw.tier %} {{ vw.tier }}. BL{% endif %} <span class="nw">({{ v.avg_all.n }} WK)</span></span></div>{% endif %}
   <div><b>{% if v.best_total %}{{ M.R(v.best_total[1], v.best_total[0]) }}{% else %}–{% endif %}</b><span>Bestes Teamergebnis</span></div>
   {% if t.cur_avg and t.cur_avg.avg and (vw.tier is none or vw.tier == t.current.tier) %}<div><b>{{ t.cur_avg.avg|de(1) }}</b><span>Ø Teamergebnis {{ M.seasonfmt(current) }} <span class="nw">({{ t.cur_avg.n }} WK)</span></span>{% if t.cur_avg.skipped %}<span class="kn" title="{% for x in t.cur_avg.skipped %}{{ x.m.day }}. WK gegen {{ x.opp }}: {{ x.total }}{% if x.low %}, {% for l in x.low %}{{ persons[l.name|pk].name if (l.name|pk) in persons else l.name }} {{ l.total }}{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}{% if not loop.last %}; {% endif %}{% endfor %}">ohne {{ t.cur_avg.skipped|length }} WK mit Ergebnis unter {{ MIN_VALID }}</span>{% endif %}</div>{% endif %}
   <div><b>{{ v.streak.streak if v.streak else 0 }}</b><span{% if v.streak and v.streak.streak %} title="{{ M.seasonfmt(v.streak['from'].season) }} WK {{ v.streak['from'].day }} bis {{ M.seasonfmt(v.streak.to.season) }} WK {{ v.streak.to.day }}"{% endif %}>Längste Siegesserie</span>{% if v.streak and v.streak.running %}<span class="run">läuft noch</span>{% endif %}</div>
 </div>
 </div>{% endfor %}
+<div class="tonly" data-vs="all{% if t.current %} t{{ t.current.tier }}{% endif %}">
 {% if t.shooters_current %}
 <section class="card"><h2>Setzliste</h2>
 <div class="tscroll"><table class="data setz"><thead><tr><th>Name</th>{% for d in t.cur_days %}<th class="wk">WK{{ d }}</th>{% endfor %}<th class="num">Antritte</th><th class="num">S:N</th><th class="num">Schnitt</th><th class="num">Best</th><th class="num">Ewiger Schnitt</th></tr></thead><tbody>
 {% for s in t.shooters_current %}<tr><td class="nw">{{ M.P(s.pk) }}{{ M.F(s.foreign) }}</td>{% for d in t.cur_days %}{% set r = s.wk.get(d) %}<td class="wk">{% if r %}{{ M.R(r, r.total) }}{% else %}<span class="muted">-</span>{% endif %}</td>{% endfor %}<td class="num">{{ s.cur.n }}</td><td class="num">{{ s.cur.wins }}:{{ s.cur.losses }}</td><td class="num strong">{{ s.cur.avg|de(2) }}</td><td class="num">{{ s.cur.best }}</td><td class="num muted">{{ persons[s.pk].avg|de(2) }}</td></tr>{% endfor %}
 </tbody></table></div></section>
-{% if t.moves_in or t.moves_out %}<section class="card"><h2>Zu- und Abgänge {{ M.seasonfmt(current) }}</h2>
-{% if t.moves_in %}<h3>Zugänge</h3>{{ M.MOVES(t.moves_in) }}{% endif %}
-{% if t.moves_out %}<h3>Abgänge</h3>{{ M.MOVES(t.moves_out) }}{% endif %}
-</section>{% endif %}
+{% for vw in t.views %}<div class="tview" data-v="{{ vw.id }}"{% if not loop.first %} hidden{% endif %}>{% if vw.moves_in or vw.moves_out %}<section class="card"><h2>Zu- und Abgänge {{ M.seasonfmt(current) }}</h2>
+{% if vw.moves_in %}<h3>Zugänge</h3>{{ M.MOVES(vw.moves_in) }}{% endif %}
+{% if vw.moves_out %}<h3>Abgänge</h3>{{ M.MOVES(vw.moves_out) }}{% endif %}
+</section>{% endif %}</div>{% endfor %}
 {% endif %}
 {% set cur_matches = t.matches|selectattr('season','equalto',current)|list %}
 {% if cur_matches %}
 <section class="card"><h2>Begegnungen {{ M.seasonfmt(current) }}</h2>
 {% for m in cur_matches %}<div class="daylabel muted small">{{ m.day }}. WK{% if m.date %} · {{ m.date|date }}{% endif %}</div>{{ M.match(m, current, series=True) }}{% endfor %}
 </section>{% endif %}
+</div>
 {% for vw in t.views %}{% set v = vw.v %}<div class="tview" data-v="{{ vw.id }}"{% if not loop.first %} hidden{% endif %}>
 {% if vw.hist %}<section class="card"><h2>Ergebnisverteilung</h2>{{ vw.hist|safe }}</section>{% endif %}
 <div class="grid2">

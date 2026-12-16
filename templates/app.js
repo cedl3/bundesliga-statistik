@@ -304,4 +304,5 @@ document.querySelectorAll('.tsel').forEach(g => g.addEventListener('click', e =>
   const b = e.target.closest('button[data-v]'); if (!b) return;
   g.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
   document.querySelectorAll('.tview').forEach(v => v.hidden = v.dataset.v !== b.dataset.v);
+  document.querySelectorAll('.tonly').forEach(v => v.hidden = !v.dataset.vs.split(' ').includes(b.dataset.v));
 }));
