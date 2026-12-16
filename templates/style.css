@@ -117,3 +117,9 @@ td.running{font-style:italic;background:color-mix(in srgb,var(--text) 7%,transpa
 .kpis .kn{display:block;font-size:11px;color:var(--text2);margin-top:2px;cursor:help;text-decoration:underline dotted}
 table.moves tr.grp th{border-bottom:0;padding-bottom:0}table.moves th.gh{text-align:center;border-bottom:1px solid var(--line)}
 .langbtn{margin-left:auto;font:inherit;font-size:13px;font-weight:600;padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--text);cursor:pointer}
+/* Vereins- und Personennamen nicht umbrechen; lange Spaltennamen mit … kürzen (voll im Tooltip) */
+@media (min-width:641px){table.data td > a[href*="verein/"],table.data td > a[href*="schuetze/"]{white-space:nowrap}}
+@media (max-width:640px){table.data{font-size:13px}table.data td,table.data th{padding:5px 4px}}
+table.data th.num{max-width:5.5em;overflow:hidden;text-overflow:ellipsis}
+table.data.standings th{white-space:nowrap}
+@media (max-width:640px){table.standings{font-size:13px}table.standings td,table.standings th{padding:5px 4px}table.standings .wkc{display:none}.card{padding:12px 10px}}

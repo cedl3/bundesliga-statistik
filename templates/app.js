@@ -296,3 +296,5 @@ if (langBtn) langBtn.addEventListener('click', () => { LANG = LANG === 'en' ? 'd
 if (LANG === 'en') applyLang('en');
 // Prognose-Tabelle wird neu gezeichnet: danach erneut übersetzen
 document.addEventListener('change', () => { if (LANG === 'en') setTimeout(() => applyLang('en'), 0); });
+// Gekürzte Spaltennamen: voller Text beim Drüberfahren
+document.querySelectorAll('table.data th').forEach(th => { if (!th.title && th.textContent.trim()) th.title = th.textContent.trim(); });
