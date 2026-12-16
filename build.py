@@ -1132,14 +1132,14 @@ def main():
                 "hist": histogram_block(season_groups(p["duels"], season_ids), hid)}
 
     for p in plist:
-        views = [{"id": "all", "label": "Gesamt", "moves": [mv for mv in moves if mv["pk"] == p["pk"]], **person_charts(p, "h-p")}]
+        views = [{"id": "all", "label": "Gesamt", "tier": None, "moves": [mv for mv in moves if mv["pk"] == p["pk"]], **person_charts(p, "h-p")}]
         tiers = sorted({r["tier"] for r in p["duels"]})
         if len(tiers) > 1:
             for tier in tiers:
                 sub = make_person(p["pk"], [r for r in p["duels"] if r["tier"] == tier], season_ids)
                 sub["name"] = p["name"]
                 sub["streak_running"] = sub["streak_running"] and sub["last"] == current
-                views.append({"id": f"t{tier}", "label": f"nur {tier}. BL", "moves": transfers({p["pk"]: sub}, season_ids),
+                views.append({"id": f"t{tier}", "label": f"nur {tier}. BL", "tier": tier, "moves": transfers({p["pk"]: sub}, season_ids),
                               **person_charts(sub, f"h-p{tier}")})
         info = roster.get(slugify(" ".join(reversed([x.strip() for x in p["name"].split(",", 1)]))))
         render("schuetze.html", f"schuetze/{p['pk']}.html", p=p, views=views, info=info)
