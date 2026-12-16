@@ -44,10 +44,11 @@
   <h4>Direkter Vergleich seit 2010/11</h4>
   {% if it.h2h %}
   <table class="data versus h2h"><tbody>
-    <tr><td class="num strong">{{ it.A.wins }}</td><td class="center muted">Siege ({{ it.h2h|length }} Begegnungen)</td><td class="strong">{{ it.B.wins }}</td></tr>
-    <tr><td class="num">{{ it.A.ind }}</td><td class="center muted">Einzelpunkte</td><td>{{ it.B.ind }}</td></tr>
-    <tr><td class="num">{{ it.A.avg|de(1) }}</td><td class="center muted">Ø Teamergebnis</td><td>{{ it.B.avg|de(1) }}</td></tr>
-    <tr><td class="num">{{ it.A.best or '–' }}</td><td class="center muted">Höchstes Teamergebnis</td><td>{{ it.B.best or '–' }}</td></tr>
+    {% macro row(a, b, label, fa, fb) %}<tr><td class="num{% if a is not none and (b is none or a > b) %} strong{% endif %}">{{ fa }}</td><td class="center muted">{{ label }}</td><td class="{% if b is not none and (a is none or b > a) %}strong{% endif %}">{{ fb }}</td></tr>{% endmacro %}
+    {{ row(it.A.wins, it.B.wins, 'Siege (' ~ it.h2h|length ~ ' Begegnungen)', it.A.wins, it.B.wins) }}
+    {{ row(it.A.ind, it.B.ind, 'Einzelpunkte', it.A.ind, it.B.ind) }}
+    {{ row(it.A.avg, it.B.avg, 'Ø Teamergebnis', it.A.avg|de(1), it.B.avg|de(1)) }}
+    {{ row(it.A.best, it.B.best, 'Höchstes Teamergebnis', it.A.best or '–', it.B.best or '–') }}
   </tbody></table>
   <details class="sub"><summary>Frühere Partien ({{ it.h2h|length }})</summary>
     {% for x in it.h2h %}<div class="daylabel muted small">{{ M.seasonfmt(x.season) }} · {{ x.league_name }} · {{ x.day }}. WK{% if x.date %} · {{ x.date|date }}{% endif %}</div>{{ M.match(x, x.season) }}{% endfor %}
