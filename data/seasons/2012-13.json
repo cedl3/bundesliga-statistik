@@ -2,7 +2,7 @@
  "season": "2012-13",
  "source": "https://bundesliga.dsb.de/informationen/archiv",
  "imported_from": "archiv",
- "scraped_at": "2026-12-14T13:57:53+00:00",
+ "scraped_at": "2026-12-16T13:30:41+00:00",
  "leagues": {
   "2-bl-nord": {
    "name": "2. Bundesliga Nord",
@@ -2994,7 +2994,16 @@
      ]
     }
    ],
-   "clubs": {}
+   "clubs": {},
+   "foreign": {
+    "Kannerup, Ian Talmark": "A",
+    "Dashevskiy, Dimitriy": "A",
+    "Asgeir, Sigurgeirsson": "A",
+    "Soerensen, Frans": "A",
+    "Benne, Peter": "A",
+    "Caselli, Alessandro": "A",
+    "Certoma, Marco": "A"
+   }
   },
   "2-bl-ost": {
    "name": "2. Bundesliga Ost",
@@ -5986,7 +5995,11 @@
      ]
     }
    ],
-   "clubs": {}
+   "clubs": {},
+   "foreign": {
+    "Dockal, Jan": "A",
+    "Svetlik, Pavel": "A"
+   }
   },
   "2-bl-sued": {
    "name": "2. Bundesliga Süd",
@@ -8978,7 +8991,11 @@
      ]
     }
    ],
-   "clubs": {}
+   "clubs": {},
+   "foreign": {
+    "Lorencová, Jana": "A",
+    "Stemp, Gregory": "A"
+   }
   },
   "2-bl-suedwest": {
    "name": "2. Bundesliga Südwest",
@@ -11970,7 +11987,13 @@
      ]
     }
    ],
-   "clubs": {}
+   "clubs": {},
+   "foreign": {
+    "Psenner, Wolfgang": "A",
+    "Bertsch, Thomas": "A",
+    "Stefanie, Paul": "A",
+    "Schnider, Paul": "A"
+   }
   },
   "2-bl-west": {
    "name": "2. Bundesliga West",
@@ -14962,7 +14985,11 @@
      ]
     }
    ],
-   "clubs": {}
+   "clubs": {},
+   "foreign": {
+    "Stankiewicz, Sandra": "A",
+    "Brink, Jan": "A"
+   }
   },
   "1-bl-nord": {
    "name": "1. Bundesliga Nord",
@@ -17954,7 +17981,19 @@
      ]
     }
    ],
-   "clubs": {}
+   "clubs": {},
+   "foreign": {
+    "Knapik, Wojciech": "A",
+    "Szpek, Slawomira": "A",
+    "Bartkow-Kwiatkowska, Beata378,25": "A",
+    "Arunovic, Zorana": "A",
+    "Pettersson, Alexander": "A",
+    "Omelchuk, Oleg": "A",
+    "Bidniak, Ivan": "A",
+    "Scheuber, Patrick": "A",
+    "Giordano, Giuseppe": "A",
+    "Nestruejev, Mikhail": "A"
+   }
   },
   "1-bl-sued": {
    "name": "1. Bundesliga Süd",
@@ -20946,7 +20985,28 @@
      ]
     }
    ],
-   "clubs": {}
+   "clubs": {},
+   "foreign": {
+    "Meyerhoff, Susanne": "A",
+    "Diethelm Gerber, Heidi": "A",
+    "Turner, Jason": "A",
+    "Carrera, Pablo": "A",
+    "Mikec, Damir": "A",
+    "Zlatic, Andrija": "A",
+    "Sekaric, Jasna": "A",
+    "Abt, Markus": "A",
+    "Goberville, Celine": "A",
+    "Beaman, Brian": "A",
+    "Gloor, Paddy": "A",
+    "Isakov, Vladimir": "A",
+    "Costá, Joao": "A",
+    "Grozdeva, Maria": "A",
+    "Gontcharov, Vladimir": "A",
+    "Freer, Andres": "A",
+    "Sunko, Darko": "A",
+    "Dikec, Yusuf": "A",
+    "Badaracchi, Mauro": "A"
+   }
   }
  }
 }

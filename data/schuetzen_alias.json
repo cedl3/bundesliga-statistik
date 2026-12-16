@@ -1,0 +1,444 @@
+{
+ "_info": "Schütz*innen-Zusammenführung (Cedric 2026-12-16). Je Gruppe gleiche Person. Angezeigt wird der zuletzt am häufigsten genutzte Name, außer bei 'anzeigen'.",
+ "gruppen": [
+  [
+   "Dorjsuren, Munkhbayar",
+   "Munkhbayar, Dorjsuren"
+  ],
+  [
+   "Roj, Miroslaw",
+   "Miroslaw, Roj"
+  ],
+  [
+   "Friedrich, Stefanie",
+   "Stefanie, Friedrich"
+  ],
+  [
+   "Sigurgeirsson, Asgeir",
+   "Asgeir, Sigurgeirsson"
+  ],
+  [
+   "Eromin, Sergej",
+   "Sergej, Eromin",
+   "Eromin, Sergei"
+  ],
+  [
+   "Strehlau, Daniel",
+   "Daniel, Strehlau"
+  ],
+  [
+   "Heyne, Jost",
+   "Jost, Heyne"
+  ],
+  [
+   "Rast, Jürgen",
+   "Jürgen, Rast"
+  ],
+  [
+   "Zoran, Sladjan",
+   "Sladjan, Zoran"
+  ],
+  [
+   "Holderried, Michael",
+   "Michael, Holderried",
+   "Michael, Holdenried"
+  ],
+  [
+   "Petrov, Dusko",
+   "Dusko, Petrov"
+  ],
+  [
+   "Forget, Laetitia",
+   "Laetitia, Forget"
+  ],
+  [
+   "Chaudhary, Saurabh",
+   "Saurabh, Chaudhary"
+  ],
+  [
+   "Strautmanis, Lauris",
+   "Lauris, Strautmanis"
+  ],
+  [
+   "Gevorgjan, Artur",
+   "Gevorgian, Artur"
+  ],
+  [
+   "Rexin, Thorsten",
+   "Rexin, Torsten"
+  ],
+  [
+   "Samojlenko, Valerij",
+   "Samojlenko, Valerrij"
+  ],
+  [
+   "Bartkow-Kwiatkowska, Beata",
+   "Bartkow-Kwiatowska, Beata"
+  ],
+  [
+   "Grieskamp, Albert",
+   "Griekamp, Albert"
+  ],
+  [
+   "Glede, Thorsten",
+   "Glede, Torsten"
+  ],
+  [
+   "Müller, Doreen",
+   "Müller, Doren"
+  ],
+  [
+   "Klose, Rüdiger",
+   "Kloose, Rüdiger"
+  ],
+  [
+   "Munkhart, Benjamin",
+   "Munkardt, Benjamin"
+  ],
+  [
+   "Müller, Hermann",
+   "Müller, Herrmann"
+  ],
+  [
+   "Wolf, Alexander",
+   "Wolf, Alexader"
+  ],
+  [
+   "Dworzak, Torsten",
+   "Dworzak, Thorsten"
+  ],
+  [
+   "Knapp, Uwe",
+   "Kanpp, Uwe"
+  ],
+  [
+   "Skeries, Michelle",
+   "Skerries, Michelle"
+  ],
+  [
+   "Wiedemann, Andreas",
+   "Weidemann, Andreas"
+  ],
+  [
+   "Mayerhofer, Hermann",
+   "Mayerhofer, Herrmann"
+  ],
+  [
+   "Pöhler, Andre",
+   "Päler, Andre"
+  ],
+  [
+   "Wetzer, Gerhard",
+   "Wetzler, Gerhard"
+  ],
+  [
+   "Teschner, Elisabeth",
+   "Techner, Elisabeth"
+  ],
+  [
+   "Todorov, Aleksandar",
+   "Todorov, Aleksander"
+  ],
+  [
+   "Peither, Constantin",
+   "Peitner, Constantin"
+  ],
+  [
+   "Miklis, Andre",
+   "Mikilis, Andre",
+   "Miklis, André"
+  ],
+  [
+   "Angermann-Günzel, Marco",
+   "Angemann-Günzel, Marco",
+   "Angermann, Marco"
+  ],
+  [
+   "Sahakian, Gagik",
+   "Sahakian, Gaglik"
+  ],
+  [
+   "Kennerly, Coral",
+   "Kennerley, Coral"
+  ],
+  [
+   "Olschewski, Manja",
+   "Olschewsy, Manja"
+  ],
+  [
+   "Coralluzzo, Carmine",
+   "Coralluzo, Carmine"
+  ],
+  [
+   "Przyklenk, Sven",
+   "Przklenk, Sven"
+  ],
+  [
+   "Krichevskyi, Valerij",
+   "Krichevskyi, Valerji"
+  ],
+  [
+   "Unterholzner, Markus",
+   "Unterkolzner, Markus"
+  ],
+  [
+   "Groß, Teresa",
+   "Groß, Theresa"
+  ],
+  [
+   "Mazzetti, Ricardo",
+   "Mazzetti, Riccardo"
+  ],
+  [
+   "Borchers, Sönke",
+   "Borchers, Söhnke"
+  ],
+  [
+   "Karstedt, Jan Luca",
+   "Karstadt, Jan-Luca",
+   "Karstedt, Jan-Luca"
+  ],
+  [
+   "Pflug, Eric",
+   "Pflug, Erik"
+  ],
+  [
+   "Degenhardt, Stefan",
+   "Degenhart, Stefan"
+  ],
+  [
+   "Kleiser, Monika",
+   "Klaiser, Monika",
+   "Singvogel, Monika"
+  ],
+  [
+   "Sontag, Uwe",
+   "Sonntag, Uwe"
+  ],
+  [
+   "Olbinger, Theresa",
+   "Oblinger, Theresa"
+  ],
+  [
+   "Schröer, Nadine",
+   "Schroer, Nadine"
+  ],
+  [
+   "Reitz, Sandra",
+   "Reiz, Sandra",
+   "Hornung, Sandra"
+  ],
+  [
+   "Krieger, Norman",
+   "Krieger, Normen"
+  ],
+  [
+   "Fröhlich, Andrea",
+   "Heckner, Andrea",
+   "Heckner, Abdrea",
+   "Heckner,Andrea"
+  ],
+  [
+   "Maier, Adrian",
+   "Meier, Adrian"
+  ],
+  [
+   "Lajko, Josef",
+   "Laiko, Josef"
+  ],
+  [
+   "Korn, Sören",
+   "Korn, Søren"
+  ],
+  [
+   "Kunzlmann, Florentin",
+   "Kunzelmann, Florentin"
+  ],
+  [
+   "Zitzke, Frank",
+   "Zizke, Frank"
+  ],
+  [
+   "Miles, Florian",
+   "Milles, Florian"
+  ],
+  [
+   "Polishchuk, Mariia",
+   "Polischuk, Maria"
+  ],
+  [
+   "Piechaczek, Miriam",
+   "Piechaczek, Mriam",
+   "Piechaczek, Mriiam"
+  ],
+  [
+   "Mittwollen, Doris",
+   "Mitwollen, Doris"
+  ],
+  [
+   "Heinrici, Joachim",
+   "Henrici, Joachim"
+  ],
+  [
+   "Schlahsa, Andreas",
+   "Schlahasa, Andreas"
+  ],
+  [
+   "Rohbani, Cedric",
+   "Rohbani, Cedrik",
+   "Cammann, Cedric"
+  ],
+  [
+   "Walther, Teresa",
+   "Walther, Theresa"
+  ],
+  [
+   "Purevdorj, Tergel",
+   "Purevdorj, Tegel"
+  ],
+  [
+   "Borrmann, Nils",
+   "Bormann, Nils"
+  ],
+  [
+   "Kürner, Joshua",
+   "Kürmer, Joshua"
+  ],
+  [
+   "Gorka, Lukasz",
+   "Gorka, Luckasz"
+  ],
+  [
+   "Stolzenfels, Ben",
+   "Stolzenfeld, Ben"
+  ],
+  [
+   "Giancamilli, Chiara",
+   "Giancamili, Chiara"
+  ],
+  [
+   "Bösl, Michaela",
+   "Bößl, Michaela"
+  ],
+  [
+   "Maldini, Federico Nilo",
+   "Maldini, Fedrico Nilo"
+  ],
+  [
+   "Wehage, Michelle",
+   "Wehage, Michelle Leth"
+  ],
+  [
+   "Abram, Franziska",
+   "Abram, Leni Franziska"
+  ],
+  [
+   "Börner, Louisa",
+   "Bömer, Louisa"
+  ],
+  [
+   "Pavel, Holger",
+   "Ravel, Holger"
+  ],
+  [
+   "Thomas, Hartmut",
+   "Thoms, Hartmut"
+  ],
+  [
+   "Krause, Stefan",
+   "Kraus, Stefan"
+  ],
+  [
+   "Schleuter, Michael",
+   "Schleuter, MIchael",
+   "Schleuder, Michael"
+  ],
+  [
+   "Heinrici, Albrecht",
+   "Dr. Heinrici, Albrecht"
+  ],
+  [
+   "Stathel, Stephan",
+   "Dr. Stathel, Stephan"
+  ],
+  [
+   "Schwikardi, Micha",
+   "Dr. Schwikardi, Micha"
+  ],
+  [
+   "Böhm-Lutzenberger, Steffi",
+   "Böhm, Steffi"
+  ],
+  [
+   "Dapprich-Crawford, Matthias",
+   "Dapprich, Matthias"
+  ],
+  [
+   "Wollenhaupt-Eicke, Sebastian",
+   "Wollenhaupt, Sebastian"
+  ],
+  [
+   "Oehns, Sarah",
+   "Kiesewetter, Sarah"
+  ],
+  [
+   "Klanz, Marit",
+   "Albrecht, Marit"
+  ],
+  [
+   "Drawert, Carolin",
+   "Schiller, Carolin"
+  ],
+  [
+   "Grabe, Jördis",
+   "Grabe, Joerdis",
+   "Schmidt, Jördis"
+  ],
+  [
+   "Humbs, Sabine",
+   "Huber, Sabine"
+  ],
+  [
+   "Neisinger, Susanne",
+   "Roß, Susanne"
+  ],
+  [
+   "Niedermaier, Maria",
+   "Schausbreitner, Maria"
+  ],
+  [
+   "Baier, Peggy",
+   "Wölk, Peggy"
+  ],
+  [
+   "Jakisch, Silke",
+   "Westermann, Silke"
+  ],
+  [
+   "Fürst, Eike",
+   "Frerichs, Eike"
+  ],
+  [
+   "Lawrenz, Nico",
+   "Grella, Nico"
+  ],
+  [
+   "Deetjen, Dominik",
+   "Kuck, Dominik"
+  ],
+  [
+   "Kunstmann, Max",
+   "Wagner, Max"
+  ],
+  [
+   "Wehage Strandgaard, Emil Mark",
+   "Andersen, Emil Mark",
+   "Strandgaard, Emil Mark Andersen"
+  ]
+ ],
+ "anzeigen": [
+  "Pavel, Holger",
+  "Eromin, Sergej",
+  "Heyne, Jost"
+ ]
+}

@@ -2,7 +2,7 @@
  "season": "2019-20",
  "source": "https://bundesliga.dsb.de/informationen/archiv",
  "imported_from": "archiv",
- "scraped_at": "2026-12-14T13:57:57+00:00",
+ "scraped_at": "2026-12-16T13:30:48+00:00",
  "leagues": {
   "2-bl-nord": {
    "name": "2. Bundesliga Nord",
@@ -2994,7 +2994,12 @@
      ]
     }
    ],
-   "clubs": {}
+   "clubs": {},
+   "foreign": {
+    "Kannerup, Ian Talmark": "A",
+    "Aas, Ole-Harald": "A",
+    "Sörensson, Vendela": "A"
+   }
   },
   "2-bl-ost": {
    "name": "2. Bundesliga Ost",
@@ -5986,7 +5991,11 @@
      ]
     }
    ],
-   "clubs": {}
+   "clubs": {},
+   "foreign": {
+    "Mohamed, Raef": "A",
+    "Avramenko, Irina": "A"
+   }
   },
   "2-bl-sued": {
    "name": "2. Bundesliga Süd",
@@ -12992,7 +13001,14 @@
      ]
     }
    ],
-   "clubs": {}
+   "clubs": {},
+   "foreign": {
+    "Bentoulis, Stergios": "A",
+    "Polishchuk, Mariia": "A",
+    "Fischer, Helmut": "EU",
+    "Skopovy, Pavel": "A",
+    "Sladjan, Zoran": "A"
+   }
   },
   "2-bl-suedwest": {
    "name": "2. Bundesliga Südwest",
@@ -15984,7 +16000,14 @@
      ]
     }
    ],
-   "clubs": {}
+   "clubs": {},
+   "foreign": {
+    "Meier, Adrian": "A",
+    "Goberville, Sandrine": "A",
+    "Mazzetti, Ricardo": "A",
+    "Dikec, Yusuf": "A",
+    "Vujic, Zoran": "A"
+   }
   },
   "2-bl-west": {
    "name": "2. Bundesliga West",
@@ -18976,7 +18999,21 @@
      ]
     }
    ],
-   "clubs": {}
+   "clubs": {},
+   "foreign": {
+    "Alsleben, Ludimilla": "EU",
+    "Leontarakis, Georgios": "EU",
+    "Sami, Merlin": "EU",
+    "Stiel, Gaetan": "A",
+    "Marconi, Ilenia": "A",
+    "Badaracchi, Mauro": "A",
+    "Certoma, Marco": "A",
+    "Blasczok, Rafal": "A",
+    "Szemraj, Przemyslaw": "A",
+    "Angelini, Lavinia": "A",
+    "Jagar, Dean": "EU",
+    "van Slooten, Nellie": "A"
+   }
   },
   "1-bl-nord": {
    "name": "1. Bundesliga Nord",
@@ -25982,7 +26019,31 @@
      ]
     }
    ],
-   "clubs": {}
+   "clubs": {},
+   "foreign": {
+    "Knapik, Wojciech": "A",
+    "Lamolle, Mathilde": "A",
+    "Forget, Laetitia": "EU",
+    "Nooij, Sander": "A",
+    "Bartkow-Kwiatkowska, Beata377,00": "A",
+    "Szpek, Slawomira": "A",
+    "Hansen, Jonas": "EU",
+    "Løvhaug, Siv Marit": "A",
+    "Sahakian, Gagik": "EU",
+    "Omelchuk, Oleg": "A",
+    "Saurabh, Chaudhary": "A",
+    "Bankin, Viktor": "A",
+    "Aas, Ole-Harald": "A",
+    "Sörensson, Vendela": "A",
+    "Callaghan, Kristian": "A",
+    "Dashevskiy, Dimitriy": "AS",
+    "Soerensen, Frans": "A",
+    "Jensen, Marcus Errebo": "A",
+    "Kallio, Joonas": "A",
+    "Janssen, Lieselotte": "A",
+    "Liebens, Bart": "A",
+    "Linders, Bob": "EU"
+   }
   },
   "1-bl-sued": {
    "name": "1. Bundesliga Süd",
@@ -32988,7 +33049,38 @@
      ]
     }
    ],
-   "clubs": {}
+   "clubs": {},
+   "foreign": {
+    "Diethelm Gerber, Heidi": "A",
+    "Demierre, Steve": "A",
+    "Czapla, Lukasz": "A",
+    "Kostevych, Olena": "A",
+    "Perez, David": "A",
+    "Chernousov, Artem": "A",
+    "Donkov, Samuil": "A",
+    "Johansson, Morgan Gunnar": "A",
+    "Mikec, Damir": "A",
+    "Dubovy, Jindrich": "A",
+    "Matsuda, Tomoyuki": "A",
+    "Korakaki, Anna": "A",
+    "Bres, Klaudia": "A",
+    "Grgic, Dimitrije": "A",
+    "Svetlik, Pavel": "A",
+    "Garconnot, Sylvain": "EU",
+    "Lötscher, Sandro": "A",
+    "Hall, James": "A",
+    "Turner, Jason": "A",
+    "Stritt, Laurent": "A",
+    "Goberville, Celine": "A",
+    "Sigurgeirsson, Asgeir": "A",
+    "Giordano, Giuseppe": "A",
+    "Goberville, Sandrine": "A",
+    "Costa, Joao": "A",
+    "Grozdeva, Maria": "A",
+    "Fouquet, Florian": "A",
+    "Castelao, Joana": "A",
+    "Riedener, Andreas": "A"
+   }
   }
  }
 }

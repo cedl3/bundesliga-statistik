@@ -2,7 +2,7 @@
  "season": "2018-19",
  "source": "https://bundesliga.dsb.de/informationen/archiv",
  "imported_from": "archiv",
- "scraped_at": "2026-12-14T13:57:56+00:00",
+ "scraped_at": "2026-12-16T13:30:47+00:00",
  "leagues": {
   "2-bl-nord": {
    "name": "2. Bundesliga Nord",
@@ -2994,7 +2994,11 @@
      ]
     }
    ],
-   "clubs": {}
+   "clubs": {},
+   "foreign": {
+    "Kannerup, Ian Talmark": "A",
+    "Larsen, Frederik": "A"
+   }
   },
   "2-bl-ost": {
    "name": "2. Bundesliga Ost",
@@ -12992,7 +12996,10 @@
      ]
     }
    ],
-   "clubs": {}
+   "clubs": {},
+   "foreign": {
+    "Skopovy, Pavel": "A"
+   }
   },
   "2-bl-suedwest": {
    "name": "2. Bundesliga Südwest",
@@ -15984,7 +15991,13 @@
      ]
     }
    ],
-   "clubs": {}
+   "clubs": {},
+   "foreign": {
+    "Maier, Adrian": "A",
+    "Goberville, Sandrine": "A",
+    "Mazzetti, Ricardo": "A",
+    "Petrov, Dusko": "A"
+   }
   },
   "2-bl-west": {
    "name": "2. Bundesliga West",
@@ -18976,7 +18989,12 @@
      ]
     }
    ],
-   "clubs": {}
+   "clubs": {},
+   "foreign": {
+    "Schmit, Sylvie": "A",
+    "Czapla, Lukasz": "A",
+    "Janssen, Lieselotte": "A"
+   }
   },
   "1-bl-nord": {
    "name": "1. Bundesliga Nord",
@@ -25982,7 +26000,34 @@
      ]
     }
    ],
-   "clubs": {}
+   "clubs": {},
+   "foreign": {
+    "Lamolle, Mathilde": "A",
+    "Knapik, Wojciech": "A",
+    "Forget, Laetitia": "EU",
+    "Nooij, Sander": "A",
+    "Szpek, Slawomira": "A",
+    "Bartkow-Kwiatkowska, Beata378,75": "A",
+    "Sauvage, Thibaut": "A",
+    "Hansen, Jonas": "EU",
+    "Sahakian, Gagik": "EU",
+    "Omelchuk, Oleg": "A",
+    "Bankin, Viktor": "A",
+    "Callaghan, Kristian": "A",
+    "Dashevskiy, Dimitriy": "AS",
+    "Soerensen, Frans": "A",
+    "Jensen, Marcus Errebo": "A",
+    "Nilsson, Oscar": "A",
+    "Liebens, Bart": "A",
+    "Brink, Jan": "A",
+    "Badaracchi, Mauro": "A",
+    "Certoma, Marco": "A",
+    "Amore, Andrea": "A",
+    "Marconi, Ilenia": "A",
+    "Angelini, Lavinia": "EU",
+    "Wasilewski, Janusz": "EU",
+    "van Slooten, Nellie": "A"
+   }
   },
   "1-bl-sued": {
    "name": "1. Bundesliga Süd",
@@ -27237,6 +27282,24 @@
           "total": 373,
           "point": 0,
           "shootoff": 9,
+          "series": []
+         },
+         "flags": []
+        },
+        {
+         "pos": 5,
+         "home": {
+          "name": "Schelken, Nathalie",
+          "total": 376,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Engel, Torben",
+          "total": 363,
+          "point": 1,
+          "shootoff": null,
           "series": []
          },
          "flags": []
@@ -32970,7 +33033,37 @@
      ]
     }
    ],
-   "clubs": {}
+   "clubs": {},
+   "foreign": {
+    "Diethelm Gerber, Heidi": "A",
+    "Kostevych, Olena": "A",
+    "Donkov, Samuil": "A",
+    "Sladjan, Zoran": "A",
+    "Stojak, Saso": "A",
+    "Mikec, Damir": "A",
+    "Matsuda, Tomoyuki": "A",
+    "Dubovy, Jindrich": "A",
+    "Korakaki, Anna": "A",
+    "Bres, Klaudia": "A",
+    "Grgic, Dimitrije": "A",
+    "Svetlik, Pavel": "A",
+    "Garconnot, Sylvain": "EU",
+    "Lötscher, Sandro": "A",
+    "Turner, Jason": "A",
+    "Stritt, Laurent": "A",
+    "Sigurgeirsson, Asgeir": "A",
+    "Goberville, Celine": "A",
+    "Arunovic, Zorana": "A",
+    "Goberville, Sandrine": "A",
+    "Costa, Joao": "A",
+    "Grozdeva, Maria": "A",
+    "Castelao, Joana": "A",
+    "Riedener, Andreas": "A",
+    "Dikec, Yusuf": "A",
+    "Vujic, Zoran": "A",
+    "Lesti, Rebecca": "A",
+    "Comi, Arianna": "A"
+   }
   }
  }
 }

@@ -2,7 +2,7 @@
  "season": "2010-11",
  "source": "https://bundesliga.dsb.de/informationen/archiv",
  "imported_from": "archiv",
- "scraped_at": "2026-12-14T13:57:52+00:00",
+ "scraped_at": "2026-12-16T13:30:39+00:00",
  "leagues": {
   "1-bl-nord": {
    "name": "1. Bundesliga Nord",
@@ -2994,7 +2994,17 @@
      ]
     }
    ],
-   "clubs": {}
+   "clubs": {},
+   "foreign": {
+    "Knapik, Wojciech": "A",
+    "Bartkow-Kwiatowska, Beata": "A",
+    "Szpek, Slawomira": "A",
+    "Pettersson, Alexander": "A",
+    "Scheuber, Patrick": "A",
+    "Kostevych, Olena": "A",
+    "Nestruejev, Mikhail": "A",
+    "Svetlik, Pavel": "A"
+   }
   },
   "1-bl-sued": {
    "name": "1. Bundesliga Süd",
@@ -5986,7 +5996,18 @@
      ]
     }
    ],
-   "clubs": {}
+   "clubs": {},
+   "foreign": {
+    "Meyerhoff, Susanne": "A",
+    "Fait, Vigilio": "A",
+    "Steiner, Sylvia": "A",
+    "Sekaric, Jasna": "A",
+    "Abt, Markus": "A",
+    "Beaman, Brian": "A",
+    "Gloor, Paddy": "A",
+    "Gontcharov, Vladimir": "A",
+    "Badaracchi, Mauro": "A"
+   }
   }
  }
 }

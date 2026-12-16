@@ -68,7 +68,20 @@ def download(dest: Path):
 
 
 # ------------------------------------------------------------------ Helpers
+RE_NAME_SO = re.compile(r"^(.*?)\s*\((\d+(?:[.,]\d)?)\)\s*$")
+
+
+def split_shootoff(name, so):
+    """Stechwert, der im PDF direkt am Namen klebt („Krause, Claudia (9)“)."""
+    m = RE_NAME_SO.match(name or "")
+    if m:
+        return m.group(1).strip(), so if so is not None else num(m.group(2))
+    return name, so
+
+
 def new_duel(pos, hn, ht, hp, ap, at, an, hso=None, aso=None):
+    hn, hso = split_shootoff(hn, hso)
+    an, aso = split_shootoff(an, aso)
     return {"pos": pos,
             "home": {"name": hn, "total": ht, "point": hp, "shootoff": hso, "series": []},
             "away": {"name": an, "total": at, "point": ap, "shootoff": aso, "series": []},
@@ -101,7 +114,8 @@ RE_TITLE = re.compile(r"Luftpistole\s+(?:(\d)\.\s*)?(Bundesliga|Regionalliga)\s+
 RE_DATE = re.compile(r"Stand:\s*(\d{2})\.(\d{2})\.(\d{4})")
 RE_HEAD = re.compile(r"^(\S.*?)\s+(\d{1,4})\s+(\d)\s+(\d)\s+(\d{1,4})\s{2,}(\S.*?)\s*$")
 RE_HEAD_WRAP = re.compile(r"^\s+(\d{3,4})\s+(\d)\s+(\d)\s+(\d{1,4})\s{2,}(\S.*?)\s*$")
-RE_DUEL = re.compile(r"^(\S.*?)\s{2,}(?:\((\d+(?:[.,]\d)?)\)\s+)?(\d{1,3})\s+([01])\s+([01])\s+(\d{1,3})"
+# Gesamtergebnisse: 1–3 Ziffern; im PDF teils mit angeklebter Fußnote („36110“ = 361), Rest ignorieren
+RE_DUEL = re.compile(r"^(\S.*?)\s{2,}(?:\((\d+(?:[.,]\d)?)\)\s+)?(\d{1,3})\d{0,2}\s+([01])\s+([01])\s+(\d{1,3})\d{0,2}"
                      r"\s+(?:\((\d+(?:[.,]\d)?)\)\s+)?(\S.*?)\s*$")
 
 
@@ -253,6 +267,52 @@ def parse_xlsx_day(path, tier, group):
     return tier, group, day
 
 
+# ------------------------------------------------------------------ Setzlisten (Ausländerstatus)
+FOREIGN = ("AS", "EU", "A")
+RE_SL_TITLE = re.compile(r"Setzliste\s+Luftpistole\s+(?:(\d)\.\s*)?Bundesliga\s+(\S+)")
+RE_SL_ROW = re.compile(r"^(\S.*?,.*?)\s+(?:\d{1,3},\d{2}\s+)?[FSE](?:\s+(AS|EU|A))?(?=\s|$)")
+
+
+def parse_setlist_pdf(path):
+    """2010-11 … 2023-24: <code><wk>sl.pdf -> (tier, group, {Name: Kürzel})."""
+    text = subprocess.run(["pdftotext", "-layout", str(path), "-"], capture_output=True,
+                          text=True, check=True).stdout
+    t = RE_SL_TITLE.search(text)
+    if not t:
+        return None
+    tier = int(t.group(1)) if t.group(1) else 1
+    group = GROUPS.get(t.group(2).lower())
+    if not group:
+        return None
+    out = {}
+    for line in text.splitlines():
+        m = RE_SL_ROW.match(line.rstrip())
+        if m and m.group(2):
+            out[m.group(1).strip().rstrip(",").strip()] = m.group(2)
+    return tier, group, out
+
+
+def parse_setlist_xlsx(path):
+    """2025-26: Setzliste.xlsx je Liga (Spalten Platz, Status, Ausländerstatus, Mannschaft, Name)."""
+    import openpyxl
+    wb = openpyxl.load_workbook(path, read_only=True, data_only=True)
+    ws = wb.worksheets[0]
+    m = re.match(r"\s*(\d)\.\s*Bundesliga\s+(\S+)", ws.title)
+    if not m or m.group(2).lower() not in GROUPS:
+        return None
+    out, cols = {}, None
+    for r in ws.iter_rows(values_only=True):
+        if r and r[0] == "Platz":
+            cols = {str(v).strip(): i for i, v in enumerate(r) if v}
+            continue
+        if not cols or "Ausländerstatus" not in cols or "Name" not in cols:
+            continue
+        code, name = r[cols["Ausländerstatus"]], r[cols["Name"]]
+        if name and code and str(code).strip() in FOREIGN:
+            out[str(name).strip()] = str(code).strip()
+    return int(m.group(1)), GROUPS[m.group(2).lower()], out
+
+
 # ------------------------------------------------------------------ Namen
 PARTICLES = {"van", "von", "de", "der", "den", "da", "di", "del", "la", "le", "zu", "ten", "ter"}
 
@@ -272,6 +332,8 @@ def flip_names(season_data, known):
             i -= 1
         return f"{' '.join(parts[i:])}, {' '.join(parts[:i])}" if len(parts) > 1 else n
     for lg in season_data["leagues"].values():
+        if lg.get("foreign"):
+            lg["foreign"] = {flip(k): v for k, v in lg["foreign"].items()}
         for d in lg["matchdays"]:
             for m in d["matches"]:
                 for du in m["duels"]:
@@ -337,6 +399,14 @@ def main():
             tier, group = int(m.group(1)), GROUPS[m.group(2).lower()]
             for x in sorted(ldir.glob("*WK*Tag*.xlsx")):
                 put(*parse_xlsx_day(x, tier, group))
+        # Setzlisten: Ausländerstatus (A/EU/AS); 2024-25 enthält keinen
+        sls = [parse_setlist_pdf(p) for p in sorted(sdir.rglob("*sl.pdf"))]
+        sls += [parse_setlist_xlsx(p) for p in sorted(sdir.rglob("LP [12]. BL */Setzliste.xlsx"))]
+        for res in filter(None, sls):
+            tier, group, codes = res
+            key = league_key(tier, group)
+            if key in leagues and codes:
+                leagues[key].setdefault("foreign", {}).update(codes)
         for lg in leagues.values():
             lg["matchdays"].sort(key=lambda d: d["day"])
         if leagues:

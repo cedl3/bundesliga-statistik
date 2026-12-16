@@ -11,8 +11,5 @@
 <tr><td>Bestes Einzelergebnis</td><td class="num">{{ n.best.total }} <span class="small">{{ M.P(n.best.pk) }}</span></td><td class="num">{{ s.best.total }} <span class="small">{{ M.P(s.best.pk) }}</span></td></tr>
 <tr><td>Bestes Teamergebnis</td><td class="num">{{ n.best_team_total }} <span class="small">{{ M.T(n.best_team_name|tkey, n.best_team_name) }}</span></td><td class="num">{{ s.best_team_total }} <span class="small">{{ M.T(s.best_team_name|tkey, s.best_team_name) }}</span></td></tr>
 <tr><td>Stechen</td><td class="num">{{ n.shootoffs }}</td><td class="num">{{ s.shootoffs }}</td></tr>
-<tr><td>Heimsiege</td><td class="num">{{ n.home_pct|de(0) }} %</td><td class="num">{{ s.home_pct|de(0) }} %</td></tr>
-<tr><td>5:0-Siege</td><td class="num">{{ n.clean }}</td><td class="num">{{ s.clean }}</td></tr>
-<tr><td>Begegnungen / Duelle</td><td class="num muted">{{ n.matches }} / {{ n.duels }}</td><td class="num muted">{{ s.matches }} / {{ s.duels }}</td></tr>
 </tbody></table>
 {% else %}<p class="muted">Für diese Saison liegen keine Daten beider Gruppen vor.</p>{% endif %}

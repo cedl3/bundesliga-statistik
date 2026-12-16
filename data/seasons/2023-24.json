@@ -2,7 +2,7 @@
  "season": "2023-24",
  "source": "https://bundesliga.dsb.de/informationen/archiv",
  "imported_from": "archiv",
- "scraped_at": "2026-12-14T13:57:58+00:00",
+ "scraped_at": "2026-12-16T13:30:51+00:00",
  "leagues": {
   "2-bl-nord": {
    "name": "2. Bundesliga Nord",
@@ -2994,7 +2994,13 @@
      ]
     }
    ],
-   "clubs": {}
+   "clubs": {},
+   "foreign": {
+    "Larsen, Frederik": "A",
+    "Kannerup, Ian": "A",
+    "Miller, James": "A",
+    "Sayir, Askin Namik": "A"
+   }
   },
   "2-bl-ost": {
    "name": "2. Bundesliga Ost",
@@ -5986,7 +5992,11 @@
      ]
     }
    ],
-   "clubs": {}
+   "clubs": {},
+   "foreign": {
+    "Avramenko, Alexander": "AS",
+    "Avramenko, Irina": "AS"
+   }
   },
   "2-bl-sued": {
    "name": "2. Bundesliga Süd",
@@ -12992,7 +13002,14 @@
      ]
     }
    ],
-   "clubs": {}
+   "clubs": {},
+   "foreign": {
+    "Bavuudorj, Ariunzul": "A",
+    "Lkandushi, Mariam": "AS",
+    "Skopovy, Pavel": "A",
+    "Skopova, Lenka": "A",
+    "Sadzak, Adnan": "A"
+   }
   },
   "2-bl-suedwest": {
    "name": "2. Bundesliga Südwest",
@@ -15984,7 +16001,15 @@
      ]
     }
    ],
-   "clubs": {}
+   "clubs": {},
+   "foreign": {
+    "Iles , Stevan": "EU",
+    "Babagond, Shreyansh": "A",
+    "Lötscher, Sandro": "A",
+    "Batku, Manuela": "A",
+    "Kacavenda, Uros": "A",
+    "Riedener, Andreas": "A"
+   }
   },
   "2-bl-west": {
    "name": "2. Bundesliga West",
@@ -18976,7 +19001,10 @@
      ]
     }
    ],
-   "clubs": {}
+   "clubs": {},
+   "foreign": {
+    "Blasczok, Rafal": "A"
+   }
   },
   "1-bl-nord": {
    "name": "1. Bundesliga Nord",
@@ -25982,7 +26010,27 @@
      ]
     }
    ],
-   "clubs": {}
+   "clubs": {},
+   "foreign": {
+    "Giancamilli, Chiara": "A",
+    "Knapik, Wojciech": "A",
+    "Lamolle, Mathilde": "A",
+    "Mohamed, Raef": "AS",
+    "Nooij, Sander": "A",
+    "Lunev, Ruslan": "A",
+    "Aune, Ann Helen": "A",
+    "Hansen, Jonas Kofoed": "EU",
+    "Wehage, Michelle": "A",
+    "Sahakian, Gagik": "EU",
+    "Callaghan, Kristian": "A",
+    "Eknes, Erik": "A",
+    "Rostamiyan, Haniyeh": "A",
+    "Jako, Miriam": "A",
+    "Czapla, Lukasz": "A",
+    "Costantino, Sara": "A",
+    "Liebens, Bart": "A",
+    "Levkovska, Hanna": "A"
+   }
   },
   "1-bl-sued": {
    "name": "1. Bundesliga Süd",
@@ -32988,7 +33036,46 @@
      ]
     }
    ],
-   "clubs": {}
+   "clubs": {},
+   "foreign": {
+    "Kudrya, Serhiy": "A",
+    "Strautmanis Lauris      386,00": "A",
+    "Arunovic, Zorana": "A",
+    "Vasermanis, Emils": "A",
+    "Kral, Daniel": "A",
+    "Demierre, Steve": "A",
+    "Saurabh, Chaudhary": "A",
+    "Maldini, Fedrico Nilo": "A",
+    "Kostevych, Olena": "A",
+    "Kostadinova, Antoaneta": "A",
+    "Polishchuk, Mariia": "AS",
+    "Petrov, Dusko": "A",
+    "Johansson Cropper, Morgan376,50": "A",
+    "Solari, Jason": "A",
+    "Dubovy, Jindrich": "A",
+    "Mikec, Damir": "A",
+    "Cheema, Arjun Singh": "A",
+    "Mastrovalerio, Matteo": "A",
+    "Bechter, Manfred": "A",
+    "Bres, Klaudia": "A",
+    "Grgic, Dimitrije": "A",
+    "Aas, Ole-Harald": "A",
+    "Omelchuk, Oleg": "A",
+    "Bankin, Viktor": "A",
+    "Svetlik, Pavel": "A",
+    "Garconnot, Sylvain": "EU",
+    "Goberville, Celine": "A",
+    "Zechmeister, Richard": "A",
+    "Henry, Arnaud": "A",
+    "Goberville, Sandrine": "A",
+    "Kallio, Joonas": "A",
+    "Fouquet, Florian": "A",
+    "Freije, Martin": "A",
+    "Jedrzejewski, Camille": "A",
+    "Borek, Julita": "A",
+    "Ceper, Jože": "A",
+    "Strbac, Marijana Matea": "EU"
+   }
   }
  }
 }

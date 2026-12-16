@@ -1,6 +1,6 @@
 {
  "season": "2026-27",
- "scraped_at": "2026-12-14T12:40:55+00:00",
+ "scraped_at": "2026-12-16T13:39:39+00:00",
  "source": "https://bundesliga.dsb.de/luftpistole",
  "leagues": {
   "1-bl-nord": {
@@ -13,6 +13,7 @@
      "rank": 1,
      "team": "Sp.Sch.St.Seb.Pier2000",
      "team_id": "1DD4BA62-F44B-4FFA-88F2-7D8A39B61CDC",
+     "setlist_url": "/luftpistole/1-bl-nord?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=1DD4BA62-F44B-4FFA-88F2-7D8A39B61CDC&type=93783222&cHash=7152457505ad2ab90b08b4a524bbb36f",
      "club_id": "896F57B0-8981-4046-AD05-0FD0249D0828",
      "club_href": "/verein/show/club/896F57B0-8981-4046-AD05-0FD0249D0828/3036",
      "ind_points": [
@@ -28,6 +29,7 @@
      "rank": 2,
      "team": "SV 1935 Kriftel",
      "team_id": "798FFA4A-BB4D-4B9E-A64D-DC554311E4FC",
+     "setlist_url": "/luftpistole/1-bl-nord?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=798FFA4A-BB4D-4B9E-A64D-DC554311E4FC&type=93783222&cHash=02545b0c4ac4a5e56ee827639e651d79",
      "club_id": "022B9C4C-FB2D-407B-A44B-61EA2E79DD3C",
      "club_href": "/verein/show/club/022B9C4C-FB2D-407B-A44B-61EA2E79DD3C/3036",
      "ind_points": [
@@ -43,6 +45,7 @@
      "rank": 3,
      "team": "PSV Olympia Berlin",
      "team_id": "7B7B4399-3E16-4027-B1E1-AC7F07ECB079",
+     "setlist_url": "/luftpistole/1-bl-nord?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=7B7B4399-3E16-4027-B1E1-AC7F07ECB079&type=93783222&cHash=ce5b4f88737a62f21b3978743630531b",
      "club_id": "67BFC240-14CB-4184-8ADC-BA900379AF1A",
      "club_href": "/verein/show/club/67BFC240-14CB-4184-8ADC-BA900379AF1A/3036",
      "ind_points": [
@@ -58,6 +61,7 @@
      "rank": 4,
      "team": "1. BSGi zu Oelsnitz/Vogtland",
      "team_id": "1EEBDE5F-406A-4990-809E-A27B6772E18F",
+     "setlist_url": "/luftpistole/1-bl-nord?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=1EEBDE5F-406A-4990-809E-A27B6772E18F&type=93783222&cHash=261fc77e40d40a07ee4df94616d62854",
      "club_id": "F6486147-103D-4EDA-AC63-F43764D56BF6",
      "club_href": "/verein/show/club/F6486147-103D-4EDA-AC63-F43764D56BF6/3036",
      "ind_points": [
@@ -73,6 +77,7 @@
      "rank": 5,
      "team": "Freischütz Wathlingen",
      "team_id": "E68453E1-F439-4A9C-9042-04C1D76FC58D",
+     "setlist_url": "/luftpistole/1-bl-nord?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=E68453E1-F439-4A9C-9042-04C1D76FC58D&type=93783222&cHash=eb4ceec46bd9170a565da9ca66973e99",
      "club_id": "012C5DB4-63FE-47F3-80A8-39826101A8C4",
      "club_href": "/verein/show/club/012C5DB4-63FE-47F3-80A8-39826101A8C4/3036",
      "ind_points": [
@@ -88,6 +93,7 @@
      "rank": 6,
      "team": "Spsch Raesfeld",
      "team_id": "AC7C1B60-06DA-41CB-8F64-5E74564DDAE0",
+     "setlist_url": "/luftpistole/1-bl-nord?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=AC7C1B60-06DA-41CB-8F64-5E74564DDAE0&type=93783222&cHash=1c03e1c4cb10f206795ab2c551dd24fa",
      "club_id": "EF175F7A-730C-4F25-9193-E9567D3030A9",
      "club_href": "/verein/show/club/EF175F7A-730C-4F25-9193-E9567D3030A9/3036",
      "ind_points": [
@@ -103,6 +109,7 @@
      "rank": 7,
      "team": "SV Falke Dasbach",
      "team_id": "674A3F77-7594-4144-8F60-9A8F6BA3BCFD",
+     "setlist_url": "/luftpistole/1-bl-nord?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=674A3F77-7594-4144-8F60-9A8F6BA3BCFD&type=93783222&cHash=cc3a4dee7e3a5216542aa4aea44fefa5",
      "club_id": "E5C45F92-8CEA-47F2-B0E1-A7F771DDC52F",
      "club_href": "/verein/show/club/E5C45F92-8CEA-47F2-B0E1-A7F771DDC52F/3036",
      "ind_points": [
@@ -118,6 +125,7 @@
      "rank": 8,
      "team": "SV Niedererbach",
      "team_id": "45DC9F3E-81A5-4501-8535-6F57213D94E1",
+     "setlist_url": "/luftpistole/1-bl-nord?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=45DC9F3E-81A5-4501-8535-6F57213D94E1&type=93783222&cHash=1fa6d637a45de1358d034de6a553564f",
      "club_id": "AA99CF3C-D17F-4917-B065-3ED86C7B0803",
      "club_href": "/verein/show/club/AA99CF3C-D17F-4917-B065-3ED86C7B0803/3036",
      "ind_points": [
@@ -133,6 +141,7 @@
      "rank": 9,
      "team": "SV Lindwedel",
      "team_id": "F824036E-5B4B-421E-9BEC-8BF4339DA07A",
+     "setlist_url": "/luftpistole/1-bl-nord?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=F824036E-5B4B-421E-9BEC-8BF4339DA07A&type=93783222&cHash=7219830103929566bc12ed498a792eac",
      "club_id": "2C7BBB83-AB46-4448-A848-788AF6D2EAC1",
      "club_href": "/verein/show/club/2C7BBB83-AB46-4448-A848-788AF6D2EAC1/3036",
      "ind_points": [
@@ -148,6 +157,7 @@
      "rank": 10,
      "team": "SV Schirumer Leegmoor",
      "team_id": "A67D8863-5E55-4B88-8253-9657B19F25D8",
+     "setlist_url": "/luftpistole/1-bl-nord?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=A67D8863-5E55-4B88-8253-9657B19F25D8&type=93783222&cHash=b84b193b5539a4299053ffc53de789c2",
      "club_id": "C183D12F-A024-442C-A267-D9728D544D97",
      "club_href": "/verein/show/club/C183D12F-A024-442C-A267-D9728D544D97/3036",
      "ind_points": [
@@ -163,6 +173,7 @@
      "rank": 11,
      "team": "SSV Fahrdorf",
      "team_id": "2F99E952-B653-4AA4-9944-B3BF348DA2B1",
+     "setlist_url": "/luftpistole/1-bl-nord?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=2F99E952-B653-4AA4-9944-B3BF348DA2B1&type=93783222&cHash=9c61eecad7cd2b2d08bfc831ec67a05e",
      "club_id": "C907B9E7-B644-4C48-B0C2-8035D7526569",
      "club_href": "/verein/show/club/C907B9E7-B644-4C48-B0C2-8035D7526569/3036",
      "ind_points": [
@@ -178,6 +189,7 @@
      "rank": 12,
      "team": "SV Bassum von 1848",
      "team_id": "9F53FF35-67DE-4155-B787-48DD7E52F6AB",
+     "setlist_url": "/luftpistole/1-bl-nord?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=9F53FF35-67DE-4155-B787-48DD7E52F6AB&type=93783222&cHash=9f5d670713c25229cbf3537d027e8745",
      "club_id": "323DA2E7-556D-4D45-AADB-76BAB61463E7",
      "club_href": "/verein/show/club/323DA2E7-556D-4D45-AADB-76BAB61463E7/3036",
      "ind_points": [
@@ -10443,6 +10455,31 @@
       }
      ]
     }
+   },
+   "foreign": {
+    "Miller, James": "A",
+    "Jako, Miriam": "A",
+    "Rostamiyan, Haniyeh": "A",
+    "Verbist, Shane": "EU",
+    "Lunev, Ruslan": "A",
+    "Lamolle, Mathilde": "A",
+    "Giancamilli, Chiara": "A",
+    "Knapik, Wojciech": "EU",
+    "Callaghan, Kristian": "A",
+    "Evans, Lucy": "A",
+    "Alimoglu, Abdullah Ömer": "A",
+    "Nelavalli, Mukesh": "A",
+    "Hembre, Mattis": "A",
+    "Polgár, János": "A",
+    "Kozlowski, Krzysztof": "A",
+    "Costantino, Sara": "A",
+    "Nooij, Sander": "A",
+    "Hansen, Jonas Kofoed": "EU",
+    "Wehage Strandgaard, Emil Mark": "A",
+    "Wehage Strandgaard, Michelle": "A",
+    "Sahakian, Gagik": "EU",
+    "Bonander, Anders Alf Mikael": "A",
+    "Eknes, Erik": "A"
    }
   },
   "1-bl-sued": {
@@ -10455,6 +10492,7 @@
      "rank": 1,
      "team": "SV Kelheim-Gmünd",
      "team_id": "F445AD1B-4FF5-48CE-8665-9EE61B66DF9B",
+     "setlist_url": "/luftpistole/1-bl-sued?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=F445AD1B-4FF5-48CE-8665-9EE61B66DF9B&type=93783222&cHash=64c5928724f748bc17d5153ed0e74aa6",
      "club_id": "483BC8C2-D26C-4D8A-9F36-D633E5DC1052",
      "club_href": "/verein/show/club/483BC8C2-D26C-4D8A-9F36-D633E5DC1052/3038",
      "ind_points": [
@@ -10470,6 +10508,7 @@
      "rank": 2,
      "team": "ESV Weil am Rhein",
      "team_id": "81891AD8-4960-4CBF-9E50-8F190485E312",
+     "setlist_url": "/luftpistole/1-bl-sued?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=81891AD8-4960-4CBF-9E50-8F190485E312&type=93783222&cHash=4227db245a82b16806a5e1b2d498e8bb",
      "club_id": "1C87AC6D-81CE-4E72-90EA-13A2EBB4DC9B",
      "club_href": "/verein/show/club/1C87AC6D-81CE-4E72-90EA-13A2EBB4DC9B/3038",
      "ind_points": [
@@ -10485,6 +10524,7 @@
      "rank": 3,
      "team": "Sgi Waldenburg",
      "team_id": "345476C6-3D46-4441-9950-9B85D2C4C2B5",
+     "setlist_url": "/luftpistole/1-bl-sued?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=345476C6-3D46-4441-9950-9B85D2C4C2B5&type=93783222&cHash=ff71276e1ea393faa064bd46aeaf9394",
      "club_id": "6CCF2AF7-8CA4-4F7C-AD9E-647B5DFF0109",
      "club_href": "/verein/show/club/6CCF2AF7-8CA4-4F7C-AD9E-647B5DFF0109/3038",
      "ind_points": [
@@ -10500,6 +10540,7 @@
      "rank": 4,
      "team": "FSG Kempten 1",
      "team_id": "DD874377-2AE3-4319-B083-6DC0531E1A98",
+     "setlist_url": "/luftpistole/1-bl-sued?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=DD874377-2AE3-4319-B083-6DC0531E1A98&type=93783222&cHash=ead0ecafeeb38509a57d9e06735c78f9",
      "club_id": "CA033B7E-7385-449A-8544-C05A5FDB63B5",
      "club_href": "/verein/show/club/CA033B7E-7385-449A-8544-C05A5FDB63B5/3038",
      "ind_points": [
@@ -10515,6 +10556,7 @@
      "rank": 5,
      "team": "SGi Ludwigsburg",
      "team_id": "B2C1C923-3B78-40D9-9DA9-14DBA24E0561",
+     "setlist_url": "/luftpistole/1-bl-sued?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=B2C1C923-3B78-40D9-9DA9-14DBA24E0561&type=93783222&cHash=19c7d54dd6f685c91f300cacb7db7fd4",
      "club_id": "8AC99A6C-1544-436B-BA8D-54AB8EF27BBE",
      "club_href": "/verein/show/club/8AC99A6C-1544-436B-BA8D-54AB8EF27BBE/3038",
      "ind_points": [
@@ -10530,6 +10572,7 @@
      "rank": 6,
      "team": "KKS Hambrücken",
      "team_id": "D392A2D8-F136-40FF-9803-ED865CC66B80",
+     "setlist_url": "/luftpistole/1-bl-sued?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=D392A2D8-F136-40FF-9803-ED865CC66B80&type=93783222&cHash=b197d8ad8f48f8c86b8549cef97681e0",
      "club_id": "FE2729CA-84D0-43A8-8A5E-68D4CCD40145",
      "club_href": "/verein/show/club/FE2729CA-84D0-43A8-8A5E-68D4CCD40145/3038",
      "ind_points": [
@@ -10545,6 +10588,7 @@
      "rank": 7,
      "team": "Edelweiß Scheuring",
      "team_id": "EC169D63-7E93-4555-9D2B-46B216B94E26",
+     "setlist_url": "/luftpistole/1-bl-sued?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=EC169D63-7E93-4555-9D2B-46B216B94E26&type=93783222&cHash=fcde19db8cb7fe9f3770c8766ec61f04",
      "club_id": "44120221-655F-4674-9AF8-108FC3944BBE",
      "club_href": "/verein/show/club/44120221-655F-4674-9AF8-108FC3944BBE/3038",
      "ind_points": [
@@ -10560,6 +10604,7 @@
      "rank": 8,
      "team": "SSG RWS Fürth",
      "team_id": "83CA6B68-1E8E-489C-8947-2DDD63A41E36",
+     "setlist_url": "/luftpistole/1-bl-sued?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=83CA6B68-1E8E-489C-8947-2DDD63A41E36&type=93783222&cHash=3807c89be3857402f511b7279179f68c",
      "club_id": "65168CD6-1090-45E2-AE6B-EF3CC63031C4",
      "club_href": "/verein/show/club/65168CD6-1090-45E2-AE6B-EF3CC63031C4/3038",
      "ind_points": [
@@ -10575,6 +10620,7 @@
      "rank": 9,
      "team": "SV Hubertus Hitzhofen-Oberzell",
      "team_id": "7F07D7F4-83CA-4B01-9E70-DF70E617EEE3",
+     "setlist_url": "/luftpistole/1-bl-sued?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=7F07D7F4-83CA-4B01-9E70-DF70E617EEE3&type=93783222&cHash=55e5cb93f892fa30ba595bc97871a939",
      "club_id": "8A0D4865-E2D0-4908-A29C-C2DDF86F1E82",
      "club_href": "/verein/show/club/8A0D4865-E2D0-4908-A29C-C2DDF86F1E82/3038",
      "ind_points": [
@@ -10590,6 +10636,7 @@
      "rank": 10,
      "team": "HSG München",
      "team_id": "391BFE54-E4ED-4BF5-84FB-55D5E1B9B23A",
+     "setlist_url": "/luftpistole/1-bl-sued?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=391BFE54-E4ED-4BF5-84FB-55D5E1B9B23A&type=93783222&cHash=0d303ac7490989aa94b4bc82e7d8dce3",
      "club_id": "3A8DF49E-ECB4-4A11-B016-247198B91C4A",
      "club_href": "/verein/show/club/3A8DF49E-ECB4-4A11-B016-247198B91C4A/3038",
      "ind_points": [
@@ -10605,6 +10652,7 @@
      "rank": 11,
      "team": "SG 1928 Glattbach",
      "team_id": "5D4E4F59-D63A-4190-A23F-A683BBC64910",
+     "setlist_url": "/luftpistole/1-bl-sued?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=5D4E4F59-D63A-4190-A23F-A683BBC64910&type=93783222&cHash=723106b825c4e435c12c977a713d6a0b",
      "club_id": "1DC41C11-279C-4248-ADDC-61F9FDC4F9FC",
      "club_href": "/verein/show/club/1DC41C11-279C-4248-ADDC-61F9FDC4F9FC/3038",
      "ind_points": [
@@ -10620,6 +10668,7 @@
      "rank": 12,
      "team": "SV Willmandingen",
      "team_id": "0920E746-CE92-4289-90C3-776AA6D4A792",
+     "setlist_url": "/luftpistole/1-bl-sued?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=0920E746-CE92-4289-90C3-776AA6D4A792&type=93783222&cHash=c609d0ac810c1d333be366c0f17ec266",
      "club_id": "42AD6A48-ABD9-4F3E-9891-E54C47C5781B",
      "club_href": "/verein/show/club/42AD6A48-ABD9-4F3E-9891-E54C47C5781B/3038",
      "ind_points": [
@@ -21125,6 +21174,47 @@
       }
      ]
     }
+   },
+   "foreign": {
+    "Solari, Jason": "A",
+    "Dubovy, Jindrich": "A",
+    "Carrera, Pablo": "A",
+    "Pioch, Annabelle": "A",
+    "Bankin, Viktor": "A",
+    "Omelchuk, Oleg": "A",
+    "Grisoni, Cédric": "A",
+    "Svetlik, Pavel": "A",
+    "Garconnot, Sylvain": "EU",
+    "Freije, Martin": "A",
+    "Fábián, Sára Rahel": "A",
+    "Jedrzejewski, Camille": "A",
+    "Fouquet, Florian": "A",
+    "Tarhan, Sevval Ilayda": "A",
+    "Borek, Julita": "A",
+    "Gampierakis, Georgios": "A",
+    "Fait, Alessandra": "A",
+    "Bechter, Manfred": "A",
+    "Faulkner, Emilia": "A",
+    "Voutilainen, Sampo": "A",
+    "Goberville, Celine": "A",
+    "Zechmeister, Richard": "A",
+    "Spinella, Massimo": "A",
+    "Goberville, Sandrine": "A",
+    "Kudrya, Serhiy": "A",
+    "Petrov, Dusko": "A",
+    "Johansson, Morgan": "A",
+    "Aas, Ole-Harald": "A",
+    "Torgersen, Ane Biorkas": "A",
+    "Demierre, Steve": "A",
+    "Bres, Klaudia": "A",
+    "Mastrovalerio, Matteo": "A",
+    "Kral, Daniel": "A",
+    "Keles, Ismail": "A",
+    "Maldini, Federico Nilo": "A",
+    "Kostadinova, Antoaneta": "A",
+    "Kostevych, Olena": "A",
+    "Duneva, Adiel": "A",
+    "Kacavenda, Uros": "A"
    }
   },
   "2-bl-nord": {
@@ -21137,6 +21227,7 @@
      "rank": 1,
      "team": "SV Haendorf",
      "team_id": "8203FC2C-FDE2-4D3A-A13E-18067F3FB6AC",
+     "setlist_url": "/luftpistole/2-bl-nord?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=8203FC2C-FDE2-4D3A-A13E-18067F3FB6AC&type=93783222&cHash=bc28cc84e00996ec58200841c97f9763",
      "club_id": "BDA00569-550C-4093-8C79-3937531C3F7A",
      "club_href": "/verein/show/club/BDA00569-550C-4093-8C79-3937531C3F7A/3039",
      "ind_points": [
@@ -21152,6 +21243,7 @@
      "rank": 2,
      "team": "SV Anderlingen",
      "team_id": "67153A17-F8CF-476D-B45C-F872922F46EA",
+     "setlist_url": "/luftpistole/2-bl-nord?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=67153A17-F8CF-476D-B45C-F872922F46EA&type=93783222&cHash=3e1a428f438a98b7ef91381833cfb041",
      "club_id": "DF5D5E21-7B7B-4719-9609-DD84FAB1F96C",
      "club_href": "/verein/show/club/DF5D5E21-7B7B-4719-9609-DD84FAB1F96C/3039",
      "ind_points": [
@@ -21167,6 +21259,7 @@
      "rank": 3,
      "team": "BSG Stadtwerke Norderstedt",
      "team_id": "B96FF8C7-D312-493E-A600-5E945BE4F657",
+     "setlist_url": "/luftpistole/2-bl-nord?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=B96FF8C7-D312-493E-A600-5E945BE4F657&type=93783222&cHash=a23d0bbb7fca6c489a403d8ee6380a8b",
      "club_id": "2F065C37-CC32-41C1-AB15-C83AF57A1A7D",
      "club_href": "/verein/show/club/2F065C37-CC32-41C1-AB15-C83AF57A1A7D/3039",
      "ind_points": [
@@ -21182,6 +21275,7 @@
      "rank": 4,
      "team": "Wandsbeker SGi",
      "team_id": "FED96AF2-9EC7-472B-841B-CDF10F9A71AE",
+     "setlist_url": "/luftpistole/2-bl-nord?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=FED96AF2-9EC7-472B-841B-CDF10F9A71AE&type=93783222&cHash=935d9e35aa87b66d7629a429149a2d96",
      "club_id": "B3DC851A-FA80-4348-9423-DA1135F6AE80",
      "club_href": "/verein/show/club/B3DC851A-FA80-4348-9423-DA1135F6AE80/3039",
      "ind_points": [
@@ -21197,6 +21291,7 @@
      "rank": 5,
      "team": "Schützengilde Grohnde",
      "team_id": "C81DF331-E5F8-4940-832F-5DDC0E1477AC",
+     "setlist_url": "/luftpistole/2-bl-nord?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=C81DF331-E5F8-4940-832F-5DDC0E1477AC&type=93783222&cHash=77d7e124590c40507826c2e9540139f1",
      "club_id": "E9A72A23-C4A6-4B3B-B6A3-C83047ECA64B",
      "club_href": "/verein/show/club/E9A72A23-C4A6-4B3B-B6A3-C83047ECA64B/3039",
      "ind_points": [
@@ -21212,6 +21307,7 @@
      "rank": 6,
      "team": "SV Assel",
      "team_id": "C32F2DDC-5E35-4968-88D9-2357124A1323",
+     "setlist_url": "/luftpistole/2-bl-nord?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=C32F2DDC-5E35-4968-88D9-2357124A1323&type=93783222&cHash=8d06f668ec114f125f456039c1501ce7",
      "club_id": "E9B142C3-B7A9-420A-A8B1-F022ADCEA743",
      "club_href": "/verein/show/club/E9B142C3-B7A9-420A-A8B1-F022ADCEA743/3039",
      "ind_points": [
@@ -21227,6 +21323,7 @@
      "rank": 7,
      "team": "SB Süpplingen",
      "team_id": "BF68729B-2CAA-4256-960E-58A7A0F2D341",
+     "setlist_url": "/luftpistole/2-bl-nord?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=BF68729B-2CAA-4256-960E-58A7A0F2D341&type=93783222&cHash=01e53f51ba597a4ab3a869a9a6c41880",
      "club_id": "DCEA5620-9ACD-4383-BCEE-D0A190A03EE8",
      "club_href": "/verein/show/club/DCEA5620-9ACD-4383-BCEE-D0A190A03EE8/3039",
      "ind_points": [
@@ -21242,6 +21339,7 @@
      "rank": 8,
      "team": "PC Rendsburg",
      "team_id": "9DFDB862-E838-4767-9335-1C5559B2D95E",
+     "setlist_url": "/luftpistole/2-bl-nord?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=9DFDB862-E838-4767-9335-1C5559B2D95E&type=93783222&cHash=37b96168ce1f1b03a705f395feb1b11c",
      "club_id": "A53F1DEF-2144-433C-B51A-02A36616850F",
      "club_href": "/verein/show/club/A53F1DEF-2144-433C-B51A-02A36616850F/3039",
      "ind_points": [
@@ -25788,6 +25886,14 @@
       }
      ]
     }
+   },
+   "foreign": {
+    "Ortiz, Diego": "AS",
+    "Bergholt Madsen, Heidi": "A",
+    "Scharff Rasmussen, Louise": "A",
+    "Marron, Lucie": "EU",
+    "Shvets, Veronika": "A",
+    "Kannerup, Ian": "A"
    }
   },
   "2-bl-ost": {
@@ -25800,6 +25906,7 @@
      "rank": 1,
      "team": "SG Frankfurt/Oder",
      "team_id": "B0935DF7-5944-498A-AAC3-E796C891B9C1",
+     "setlist_url": "/luftpistole/2-bl-ost?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=B0935DF7-5944-498A-AAC3-E796C891B9C1&type=93783222&cHash=ddd360e07932f12f4f70d8069aba6cfa",
      "club_id": "3AD2EB3B-968F-4D93-9D97-3C3A1F5DE300",
      "club_href": "/verein/show/club/3AD2EB3B-968F-4D93-9D97-3C3A1F5DE300/3040",
      "ind_points": [
@@ -25815,6 +25922,7 @@
      "rank": 2,
      "team": "Schützengilde zu Potsdam 1465",
      "team_id": "7A246ABA-B52B-4578-AABE-2AA57ED6F041",
+     "setlist_url": "/luftpistole/2-bl-ost?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=7A246ABA-B52B-4578-AABE-2AA57ED6F041&type=93783222&cHash=e8c39fba5247db5f56531310f374a12c",
      "club_id": "CDED5AE6-A3B7-447A-8ABD-2588536D583A",
      "club_href": "/verein/show/club/CDED5AE6-A3B7-447A-8ABD-2588536D583A/3040",
      "ind_points": [
@@ -25830,6 +25938,7 @@
      "rank": 3,
      "team": "Schützenverein \"Greif\" Blumenthal",
      "team_id": "AEA47061-8B62-48E8-BC73-E18B045DC77C",
+     "setlist_url": "/luftpistole/2-bl-ost?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=AEA47061-8B62-48E8-BC73-E18B045DC77C&type=93783222&cHash=dae69814def223a62c1a1e18e1c279dc",
      "club_id": "EA9763B3-9679-4403-BF14-8C2D6FAAAA0F",
      "club_href": "/verein/show/club/EA9763B3-9679-4403-BF14-8C2D6FAAAA0F/3040",
      "ind_points": [
@@ -25845,6 +25954,7 @@
      "rank": 4,
      "team": "SV Schönholzer Heide",
      "team_id": "6A85274B-3C55-4469-8286-5F4078B3B16B",
+     "setlist_url": "/luftpistole/2-bl-ost?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=6A85274B-3C55-4469-8286-5F4078B3B16B&type=93783222&cHash=f925b9897c46e71ca3daccba928f519c",
      "club_id": "335DB0CF-D2EE-4F2F-AACF-8C275AA015CF",
      "club_href": "/verein/show/club/335DB0CF-D2EE-4F2F-AACF-8C275AA015CF/3040",
      "ind_points": [
@@ -25860,6 +25970,7 @@
      "rank": 5,
      "team": "PSV Olympia Berlin II",
      "team_id": "403E7E41-A5D5-4C4D-9E89-9CA4A09F50E5",
+     "setlist_url": "/luftpistole/2-bl-ost?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=403E7E41-A5D5-4C4D-9E89-9CA4A09F50E5&type=93783222&cHash=6a43fde9615e51e7dc37ee7b1d6920d8",
      "club_id": "67BFC240-14CB-4184-8ADC-BA900379AF1A",
      "club_href": "/verein/show/club/67BFC240-14CB-4184-8ADC-BA900379AF1A/3040",
      "ind_points": [
@@ -25875,6 +25986,7 @@
      "rank": 6,
      "team": "Priv. SG zu Löbau",
      "team_id": "DEA19F98-B2F5-4FCD-A2CD-4528B3BFB7D1",
+     "setlist_url": "/luftpistole/2-bl-ost?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=DEA19F98-B2F5-4FCD-A2CD-4528B3BFB7D1&type=93783222&cHash=4c9459096767fd063f7704dd419c2ac8",
      "club_id": "735F1CF3-6C5B-46D7-AE6D-94B341F2775D",
      "club_href": "/verein/show/club/735F1CF3-6C5B-46D7-AE6D-94B341F2775D/3040",
      "ind_points": [
@@ -25890,6 +26002,7 @@
      "rank": 7,
      "team": "Zehlendorfer SGI",
      "team_id": "B34F9CC1-DAF1-4D9A-B5D6-F0D46995D738",
+     "setlist_url": "/luftpistole/2-bl-ost?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=B34F9CC1-DAF1-4D9A-B5D6-F0D46995D738&type=93783222&cHash=d5ca166f6e63c4fcd20a6b923fbe7fa8",
      "club_id": "A759BCEE-8214-49AA-8A3B-EF032845A495",
      "club_href": "/verein/show/club/A759BCEE-8214-49AA-8A3B-EF032845A495/3040",
      "ind_points": [
@@ -25905,6 +26018,7 @@
      "rank": 8,
      "team": "Gröninger Schützenverein",
      "team_id": "946D8CA0-5147-493E-9480-154EC8C4C160",
+     "setlist_url": "/luftpistole/2-bl-ost?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=946D8CA0-5147-493E-9480-154EC8C4C160&type=93783222&cHash=b5d4ea45df92b97ae98885ddc9cef398",
      "club_id": "461D5609-7DF5-48DF-9904-E317BC30725A",
      "club_href": "/verein/show/club/461D5609-7DF5-48DF-9904-E317BC30725A/3040",
      "ind_points": [
@@ -30913,6 +31027,11 @@
       }
      ]
     }
+   },
+   "foreign": {
+    "Avramenko, Irina": "AS",
+    "Avramenko, Alexander": "AS",
+    "Mohamed, Raef": "AS"
    }
   },
   "2-bl-west": {
@@ -30925,6 +31044,7 @@
      "rank": 1,
      "team": "SSG Teutoburger Wald",
      "team_id": "CF78E43E-3CDD-48AA-B5DB-03F015D1D064",
+     "setlist_url": "/luftpistole/2-bl-west?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=CF78E43E-3CDD-48AA-B5DB-03F015D1D064&type=93783222&cHash=e9b4f1a9409db202efac90a1d1b073f0",
      "club_id": "EB45A993-1402-499B-AF6F-D4C2FD1AD848",
      "club_href": "/verein/show/club/EB45A993-1402-499B-AF6F-D4C2FD1AD848/3041",
      "ind_points": [
@@ -30940,6 +31060,7 @@
      "rank": 2,
      "team": "SSV Bad Westernkotten",
      "team_id": "7872DFB5-D32A-461A-ACA7-07C2B2DCF540",
+     "setlist_url": "/luftpistole/2-bl-west?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=7872DFB5-D32A-461A-ACA7-07C2B2DCF540&type=93783222&cHash=063da35dd4b9248947238d28ef78cebe",
      "club_id": "78EB5B4D-65FE-4E1E-9E4C-BB8CDEC96BB9",
      "club_href": "/verein/show/club/78EB5B4D-65FE-4E1E-9E4C-BB8CDEC96BB9/3041",
      "ind_points": [
@@ -30955,6 +31076,7 @@
      "rank": 3,
      "team": "SV Blankenheim",
      "team_id": "73F8A9E7-0CE4-4A68-A07D-31C873432959",
+     "setlist_url": "/luftpistole/2-bl-west?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=73F8A9E7-0CE4-4A68-A07D-31C873432959&type=93783222&cHash=ab133bf73d8870a81d5127674d57e008",
      "club_id": "BD8810D1-875A-474F-A0CF-F2DF3DB40021",
      "club_href": "/verein/show/club/BD8810D1-875A-474F-A0CF-F2DF3DB40021/3041",
      "ind_points": [
@@ -30970,6 +31092,7 @@
      "rank": 4,
      "team": "SV Tell Rückingen",
      "team_id": "C79D92C5-ECC8-47BF-92E6-11CDBB26A166",
+     "setlist_url": "/luftpistole/2-bl-west?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=C79D92C5-ECC8-47BF-92E6-11CDBB26A166&type=93783222&cHash=6c8ec247d1fc6321ce1c97a37dedf073",
      "club_id": "E284CD1D-C18B-423D-99DB-FAB7DE058F48",
      "club_href": "/verein/show/club/E284CD1D-C18B-423D-99DB-FAB7DE058F48/3041",
      "ind_points": [
@@ -30985,6 +31108,7 @@
      "rank": 5,
      "team": "SV Hettenhausen",
      "team_id": "C4BD2E85-283F-4BDC-AB4D-AF711DD0BBE3",
+     "setlist_url": "/luftpistole/2-bl-west?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=C4BD2E85-283F-4BDC-AB4D-AF711DD0BBE3&type=93783222&cHash=26a992e89309bfb57a7a3cd6def905b0",
      "club_id": "DDA72481-43FA-46F4-A180-D24030F3EC9D",
      "club_href": "/verein/show/club/DDA72481-43FA-46F4-A180-D24030F3EC9D/3041",
      "ind_points": [
@@ -31000,6 +31124,7 @@
      "rank": 6,
      "team": "Polizei SC Dinslaken",
      "team_id": "F3BB9E10-BCF3-4EB8-9A12-6541A8DB6D9A",
+     "setlist_url": "/luftpistole/2-bl-west?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=F3BB9E10-BCF3-4EB8-9A12-6541A8DB6D9A&type=93783222&cHash=60faeaf55721bc39c3fea08e313458b9",
      "club_id": "201EF92E-666E-4DA5-B928-8E21E8D04AFE",
      "club_href": "/verein/show/club/201EF92E-666E-4DA5-B928-8E21E8D04AFE/3041",
      "ind_points": [
@@ -31015,6 +31140,7 @@
      "rank": 7,
      "team": "SV Nieder-Florstadt",
      "team_id": "11F9A567-D603-440A-B1F2-6BBAF13030AA",
+     "setlist_url": "/luftpistole/2-bl-west?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=11F9A567-D603-440A-B1F2-6BBAF13030AA&type=93783222&cHash=8af75d4310e670f103062512370c9b07",
      "club_id": "98071824-C1DA-4A9E-B668-B6E2489BE52D",
      "club_href": "/verein/show/club/98071824-C1DA-4A9E-B668-B6E2489BE52D/3041",
      "ind_points": [
@@ -31030,6 +31156,7 @@
      "rank": 8,
      "team": "KKV Hunstig",
      "team_id": "66472B7C-B8CC-4479-9ED9-8F7356DA30A5",
+     "setlist_url": "/luftpistole/2-bl-west?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=66472B7C-B8CC-4479-9ED9-8F7356DA30A5&type=93783222&cHash=0ac13a11ef24008d32711a5d85748d1e",
      "club_id": "A4174CC4-89EB-494D-9635-191DCDD805D5",
      "club_href": "/verein/show/club/A4174CC4-89EB-494D-9635-191DCDD805D5/3041",
      "ind_points": [
@@ -35039,6 +35166,10 @@
       }
      ]
     }
+   },
+   "foreign": {
+    "Arrighi, Luca": "A",
+    "Levkovska, Hanna": "A"
    }
   },
   "2-bl-suedwest": {
@@ -35051,6 +35182,7 @@
      "rank": 1,
      "team": "SGi Ebershardt",
      "team_id": "4D132D12-CBCC-4533-8F91-29597C158569",
+     "setlist_url": "/luftpistole/2-bl-suedwest?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=4D132D12-CBCC-4533-8F91-29597C158569&type=93783222&cHash=7354582971906ba3de46cc10b03f1a95",
      "club_id": "A166BFF6-ADCE-498A-81D4-A50FCA4E1F18",
      "club_href": "/verein/show/club/A166BFF6-ADCE-498A-81D4-A50FCA4E1F18/3042",
      "ind_points": [
@@ -35066,6 +35198,7 @@
      "rank": 2,
      "team": "SSabt TSV Ötlingen",
      "team_id": "C5A0D870-6829-4E29-8520-97B1C0D54426",
+     "setlist_url": "/luftpistole/2-bl-suedwest?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=C5A0D870-6829-4E29-8520-97B1C0D54426&type=93783222&cHash=fe9fd779d1e3691234a0fb878aa129dc",
      "club_id": "1A061130-A24A-4073-86A7-EDF8FABD879C",
      "club_href": "/verein/show/club/1A061130-A24A-4073-86A7-EDF8FABD879C/3042",
      "ind_points": [
@@ -35081,6 +35214,7 @@
      "rank": 3,
      "team": "SV Altheim-Waldhausen",
      "team_id": "58ADFBB3-4B23-4A49-BD0E-6E42BD763155",
+     "setlist_url": "/luftpistole/2-bl-suedwest?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=58ADFBB3-4B23-4A49-BD0E-6E42BD763155&type=93783222&cHash=a27fffb14d4759131e938ca1a7fcf9c7",
      "club_id": "3C9F1906-4C48-4694-91C2-F33E08D160A8",
      "club_href": "/verein/show/club/3C9F1906-4C48-4694-91C2-F33E08D160A8/3042",
      "ind_points": [
@@ -35096,6 +35230,7 @@
      "rank": 4,
      "team": "SSV St. Peter",
      "team_id": "124C1E7E-CC53-41A4-91CB-EAC6F0321E96",
+     "setlist_url": "/luftpistole/2-bl-suedwest?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=124C1E7E-CC53-41A4-91CB-EAC6F0321E96&type=93783222&cHash=bcf68a08c5ab58bb32bddd792446bd1c",
      "club_id": "2BA08FAE-FB99-485C-875A-C47699A6E070",
      "club_href": "/verein/show/club/2BA08FAE-FB99-485C-875A-C47699A6E070/3042",
      "ind_points": [
@@ -35111,6 +35246,7 @@
      "rank": 5,
      "team": "ESV Weil am Rhein II",
      "team_id": "692B3F90-CFFE-44D7-89B6-4AF8946BECB3",
+     "setlist_url": "/luftpistole/2-bl-suedwest?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=692B3F90-CFFE-44D7-89B6-4AF8946BECB3&type=93783222&cHash=0bff2c40039b3ba3e9b9d1cd4231a447",
      "club_id": "1C87AC6D-81CE-4E72-90EA-13A2EBB4DC9B",
      "club_href": "/verein/show/club/1C87AC6D-81CE-4E72-90EA-13A2EBB4DC9B/3042",
      "ind_points": [
@@ -35126,6 +35262,7 @@
      "rank": 6,
      "team": "SV Walldorf",
      "team_id": "A2116EF5-5D4D-4D76-9469-3182C9A0EF99",
+     "setlist_url": "/luftpistole/2-bl-suedwest?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=A2116EF5-5D4D-4D76-9469-3182C9A0EF99&type=93783222&cHash=a7ef736fe89c2282fb0f3289310a8b1f",
      "club_id": "79034F62-0512-4350-98FD-CC53A0036494",
      "club_href": "/verein/show/club/79034F62-0512-4350-98FD-CC53A0036494/3042",
      "ind_points": [
@@ -35141,6 +35278,7 @@
      "rank": 7,
      "team": "Sportschützen Püttlingen",
      "team_id": "6C9D5CE9-0981-43C4-8301-2A0045335CF7",
+     "setlist_url": "/luftpistole/2-bl-suedwest?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=6C9D5CE9-0981-43C4-8301-2A0045335CF7&type=93783222&cHash=6d94711dc07d5b71881c96ee26f962f6",
      "club_id": "8698EFE7-4E07-4760-BB93-99B532A9981B",
      "club_href": "/verein/show/club/8698EFE7-4E07-4760-BB93-99B532A9981B/3042",
      "ind_points": [
@@ -35156,6 +35294,7 @@
      "rank": 8,
      "team": "SG Pforzheim",
      "team_id": "83347EBE-E2A2-4530-BB19-20E3886E3406",
+     "setlist_url": "/luftpistole/2-bl-suedwest?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=83347EBE-E2A2-4530-BB19-20E3886E3406&type=93783222&cHash=fbcb9396523e4cf64a72e66784128b43",
      "club_id": "D76955E2-3F4E-46BE-85A4-5F72238BDFEB",
      "club_href": "/verein/show/club/D76955E2-3F4E-46BE-85A4-5F72238BDFEB/3042",
      "ind_points": [
@@ -39291,6 +39430,25 @@
       }
      ]
     }
+   },
+   "foreign": {
+    "Dikec, Yusuf": "A",
+    "Veccaro, Margherita Brigida": "A",
+    "Štrbac, Marijana Matea": "AS",
+    "Riedener, Andreas": "A",
+    "Sunko, Darko": "EU",
+    "Reimann, Theodor": "A",
+    "Denysiuk, Oleksii": "A",
+    "Garconnot, Sylvain": "EU",
+    "Röthlisberger, Daniela": "A",
+    "Marini, Chiara": "EU",
+    "Batku, Manuela": "A",
+    "Angelov, Dimitar": "EU",
+    "Wey, Anthoni": "A",
+    "Roth, Sébastien": "EU",
+    "Romang, Claire": "EU",
+    "Schaff, Frédéric": "EU",
+    "Iles, Stevan": "EU"
    }
   },
   "2-bl-sued": {
@@ -39303,6 +39461,7 @@
      "rank": 1,
      "team": "Hubertus Rettenbach",
      "team_id": "F9964251-BA8F-44E8-9E22-AB5345BE8F99",
+     "setlist_url": "/luftpistole/2-bl-sued?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=F9964251-BA8F-44E8-9E22-AB5345BE8F99&type=93783222&cHash=1aa8f778caa684006a9283cc52bba54a",
      "club_id": "823425A7-B560-4204-9D95-4361DDDE3ABA",
      "club_href": "/verein/show/club/823425A7-B560-4204-9D95-4361DDDE3ABA/3037",
      "ind_points": [
@@ -39318,6 +39477,7 @@
      "rank": 2,
      "team": "Bund München",
      "team_id": "26CBE16E-048E-4B71-A2C6-BD7CA16BA5B3",
+     "setlist_url": "/luftpistole/2-bl-sued?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=26CBE16E-048E-4B71-A2C6-BD7CA16BA5B3&type=93783222&cHash=0e0ed1b88632c8ca1fd8f2e0abfb2227",
      "club_id": "7BBC39A8-035F-4AA3-AFDB-F9521C2AFD79",
      "club_href": "/verein/show/club/7BBC39A8-035F-4AA3-AFDB-F9521C2AFD79/3037",
      "ind_points": [
@@ -39333,6 +39493,7 @@
      "rank": 3,
      "team": "SG 1883 Ebersdorf",
      "team_id": "25428983-8093-42CC-8E26-36B5FEEB5127",
+     "setlist_url": "/luftpistole/2-bl-sued?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=25428983-8093-42CC-8E26-36B5FEEB5127&type=93783222&cHash=4df415f36860457814045aec3f6474f6",
      "club_id": "AF839538-F409-43A4-9806-0A7A6520F9BA",
      "club_href": "/verein/show/club/AF839538-F409-43A4-9806-0A7A6520F9BA/3037",
      "ind_points": [
@@ -39348,6 +39509,7 @@
      "rank": 4,
      "team": "SG Auerhahn Steinberg",
      "team_id": "6F1613EC-CE67-4C20-8EBB-6808A76B5BA3",
+     "setlist_url": "/luftpistole/2-bl-sued?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=6F1613EC-CE67-4C20-8EBB-6808A76B5BA3&type=93783222&cHash=972a6e41a69196364a5fd2605966b80b",
      "club_id": "083B7E5A-3CB2-4688-B863-F846FDB0E9AB",
      "club_href": "/verein/show/club/083B7E5A-3CB2-4688-B863-F846FDB0E9AB/3037",
      "ind_points": [
@@ -39363,6 +39525,7 @@
      "rank": 5,
      "team": "Wildbachschützen Landshut",
      "team_id": "28795B70-A417-4489-955F-57B87D3867F5",
+     "setlist_url": "/luftpistole/2-bl-sued?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=28795B70-A417-4489-955F-57B87D3867F5&type=93783222&cHash=7a988683c9ff8165afd85f1f3bc29a20",
      "club_id": "F6FCBF39-0F22-49C7-AF02-D64F6567EAB3",
      "club_href": "/verein/show/club/F6FCBF39-0F22-49C7-AF02-D64F6567EAB3/3037",
      "ind_points": [
@@ -39378,6 +39541,7 @@
      "rank": 6,
      "team": "SG Edelweiß Scheuring 2",
      "team_id": "79206594-4CAB-4569-9A3E-B055322478F3",
+     "setlist_url": "/luftpistole/2-bl-sued?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=79206594-4CAB-4569-9A3E-B055322478F3&type=93783222&cHash=e8c6efa0a4895749a42504742bff2c20",
      "club_id": "44120221-655F-4674-9AF8-108FC3944BBE",
      "club_href": "/verein/show/club/44120221-655F-4674-9AF8-108FC3944BBE/3037",
      "ind_points": [
@@ -39393,6 +39557,7 @@
      "rank": 7,
      "team": "Adlerschützen Unteriglbach",
      "team_id": "0003BC2C-06D1-48EB-A360-6181A86675B1",
+     "setlist_url": "/luftpistole/2-bl-sued?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=0003BC2C-06D1-48EB-A360-6181A86675B1&type=93783222&cHash=adedd071d7ccf4b01bf6153ad6d9cec4",
      "club_id": "6913DCAD-AE84-420E-A34D-711EAA4097FD",
      "club_href": "/verein/show/club/6913DCAD-AE84-420E-A34D-711EAA4097FD/3037",
      "ind_points": [
@@ -39408,6 +39573,7 @@
      "rank": 8,
      "team": "SV Pfeifferhütte",
      "team_id": "03BCB6BC-B98C-4FF9-9723-C6620CA6C7A6",
+     "setlist_url": "/luftpistole/2-bl-sued?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=03BCB6BC-B98C-4FF9-9723-C6620CA6C7A6&type=93783222&cHash=f05f6ab864aaac01f75bedd10c9984ee",
      "club_id": "996DFE0C-17C5-4A58-9564-80037D54410B",
      "club_href": "/verein/show/club/996DFE0C-17C5-4A58-9564-80037D54410B/3037",
      "ind_points": [
@@ -39423,6 +39589,7 @@
      "rank": 9,
      "team": "HSG München 2",
      "team_id": "AC438876-5405-4881-8898-101F983F98B0",
+     "setlist_url": "/luftpistole/2-bl-sued?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=AC438876-5405-4881-8898-101F983F98B0&type=93783222&cHash=3db46853d8eb4e317286d78974470245",
      "club_id": "3A8DF49E-ECB4-4A11-B016-247198B91C4A",
      "club_href": "/verein/show/club/3A8DF49E-ECB4-4A11-B016-247198B91C4A/3037",
      "ind_points": [
@@ -39438,6 +39605,7 @@
      "rank": 10,
      "team": "Bogenschützen Grund",
      "team_id": "FC630464-8D33-47CE-A318-4F24D85017AB",
+     "setlist_url": "/luftpistole/2-bl-sued?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=FC630464-8D33-47CE-A318-4F24D85017AB&type=93783222&cHash=abab117f64874456b0c490f84e79c1b7",
      "club_id": "446B8D0F-3528-4786-962D-552120C55221",
      "club_href": "/verein/show/club/446B8D0F-3528-4786-962D-552120C55221/3037",
      "ind_points": [
@@ -39453,6 +39621,7 @@
      "rank": 11,
      "team": "Kgl. priv. FSG Bad Tölz",
      "team_id": "044EAF9A-67E7-4CB3-9F3D-EDBB13F536E6",
+     "setlist_url": "/luftpistole/2-bl-sued?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=044EAF9A-67E7-4CB3-9F3D-EDBB13F536E6&type=93783222&cHash=5a8b396d27149041b53fe591d06b51c8",
      "club_id": "52EEB105-CAB6-400C-98FF-A94EAB7CAD69",
      "club_href": "/verein/show/club/52EEB105-CAB6-400C-98FF-A94EAB7CAD69/3037",
      "ind_points": [
@@ -39468,6 +39637,7 @@
      "rank": 12,
      "team": "SV Waldkirch",
      "team_id": "904E0B0F-9FCE-4D4D-984F-50524A6EDC44",
+     "setlist_url": "/luftpistole/2-bl-sued?tx_piidatash_setlist%5Baction%5D=show&tx_piidatash_setlist%5Bcontroller%5D=Setlist&tx_piidatash_setlist%5Bteam%5D=904E0B0F-9FCE-4D4D-984F-50524A6EDC44&type=93783222&cHash=ba4db4a1f38ca750960e97e03fa6a1a4",
      "club_id": "4A32C8BB-FDCA-42E2-A744-0B7F5A1A6D62",
      "club_href": "/verein/show/club/4A32C8BB-FDCA-42E2-A744-0B7F5A1A6D62/3037",
      "ind_points": [
@@ -49613,6 +49783,15 @@
       }
      ]
     }
+   },
+   "foreign": {
+    "Skopovy, Pavel": "A",
+    "Zavala Vasquez, Alejandra": "A",
+    "Purevdorj, Tergel": "A",
+    "Bavuudorj, Ariunzul": "AS",
+    "Kucher, Liliia": "A",
+    "Grgic, Dimitrije": "A",
+    "Joldea, Luca": "A"
    }
   }
  }

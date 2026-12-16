@@ -2,7 +2,7 @@
  "season": "2013-14",
  "source": "https://bundesliga.dsb.de/informationen/archiv",
  "imported_from": "archiv",
- "scraped_at": "2026-12-14T13:57:54+00:00",
+ "scraped_at": "2026-12-16T13:30:42+00:00",
  "leagues": {
   "2-bl-nord": {
    "name": "2. Bundesliga Nord",
@@ -2994,7 +2994,14 @@
      ]
     }
    ],
-   "clubs": {}
+   "clubs": {},
+   "foreign": {
+    "Kannerup, Ian Talmark": "A",
+    "Dashevskiy, Dimitriy": "A",
+    "Larsen, Frederik": "A",
+    "Soerensen, Frans": "A",
+    "Benne, Peter": "A"
+   }
   },
   "2-bl-ost": {
    "name": "2. Bundesliga Ost",
@@ -8978,7 +8985,14 @@
      ]
     }
    ],
-   "clubs": {}
+   "clubs": {},
+   "foreign": {
+    "Turner, Jason": "A",
+    "Jeanningros, Vincent": "A",
+    "Todorov, Aleksandar": "EU",
+    "Lorencová, Jana": "A",
+    "Stemp, Gregory": "A"
+   }
   },
   "2-bl-suedwest": {
    "name": "2. Bundesliga Südwest",
@@ -11970,7 +11984,13 @@
      ]
     }
    ],
-   "clubs": {}
+   "clubs": {},
+   "foreign": {
+    "Psenner, Wolfgang": "A",
+    "Bertsch, Thomas": "A",
+    "Giacobbe, Nazario": "AS",
+    "Sunko, Darko": "A"
+   }
   },
   "2-bl-west": {
    "name": "2. Bundesliga West",
@@ -14962,7 +14982,12 @@
      ]
     }
    ],
-   "clubs": {}
+   "clubs": {},
+   "foreign": {
+    "Stankiewicz, Sandra": "A",
+    "Leontarakis, Georgios": "AS",
+    "Brink, Jan": "A"
+   }
   },
   "1-bl-nord": {
    "name": "1. Bundesliga Nord",
@@ -17954,7 +17979,20 @@
      ]
     }
    ],
-   "clubs": {}
+   "clubs": {},
+   "foreign": {
+    "Knapik, Wojciech": "A",
+    "Szpek, Slawomira": "A",
+    "Bartkow-Kwiatkowska, Beata375,60": "A",
+    "Arunovic, Zorana": "A",
+    "Sahakian, Gagik": "EU",
+    "Omelchuk, Oleg": "A",
+    "Kushniron, Denys": "A",
+    "Scheuber, Patrick": "A",
+    "Giordano, Giuseppe": "A",
+    "Kostevych, Olena": "A",
+    "Nestruejev, Mikhail": "A"
+   }
   },
   "1-bl-sued": {
    "name": "1. Bundesliga Süd",
@@ -20946,7 +20984,22 @@
      ]
     }
    ],
-   "clubs": {}
+   "clubs": {},
+   "foreign": {
+    "Diethelm Gerber, Heidi": "A",
+    "Meyerhoff, Susanne": "A",
+    "Zlatic, Andrija": "A",
+    "Mikec, Damir": "A",
+    "Carrera, Pablo": "A",
+    "Venta, Kevin": "A",
+    "Svetlik, Pavel": "A",
+    "Abt, Markus": "A",
+    "Goberville, Celine": "A",
+    "Costa, Joao": "A",
+    "Isakov, Vladimir": "A",
+    "Sigurgeirsson, Asgeir": "A",
+    "Badaracchi, Mauro": "A"
+   }
   }
  }
 }

@@ -2,7 +2,7 @@
  "season": "2016-17",
  "source": "https://bundesliga.dsb.de/informationen/archiv",
  "imported_from": "archiv",
- "scraped_at": "2026-12-14T13:57:55+00:00",
+ "scraped_at": "2026-12-16T13:30:45+00:00",
  "leagues": {
   "2-bl-nord": {
    "name": "2. Bundesliga Nord",
@@ -2994,7 +2994,12 @@
      ]
     }
    ],
-   "clubs": {}
+   "clubs": {},
+   "foreign": {
+    "Kannerup, Ian Talmark": "A",
+    "Larsen, Frederik": "A",
+    "Soerensen, Frans": "A"
+   }
   },
   "2-bl-ost": {
    "name": "2. Bundesliga Ost",
@@ -12974,7 +12979,15 @@
      ]
     }
    ],
-   "clubs": {}
+   "clubs": {},
+   "foreign": {
+    "Fernandez, Pablo": "A",
+    "Lesti, Rebecca": "A",
+    "Skopovy, Pavel": "A",
+    "Goel, Malaika": "A",
+    "Zoran, Sladjan": "A",
+    "Godlinski, Christian": "A"
+   }
   },
   "2-bl-suedwest": {
    "name": "2. Bundesliga Südwest",
@@ -15966,7 +15979,11 @@
      ]
     }
    ],
-   "clubs": {}
+   "clubs": {},
+   "foreign": {
+    "Goberville, Sandrine": "A",
+    "Mazzetti, Ricardo": "A"
+   }
   },
   "2-bl-west": {
    "name": "2. Bundesliga West",
@@ -18958,7 +18975,16 @@
      ]
     }
    ],
-   "clubs": {}
+   "clubs": {},
+   "foreign": {
+    "Schmit, Sylvie": "A",
+    "Dessoy, Catheline": "A",
+    "Leontarakis, Georgios": "EU",
+    "Liebens, Bart": "A",
+    "Wets, Jan": "EU",
+    "Brink, Jan": "A",
+    "Brink, Evert": "A"
+   }
   },
   "1-bl-nord": {
    "name": "1. Bundesliga Nord",
@@ -25964,7 +25990,38 @@
      ]
     }
    ],
-   "clubs": {}
+   "clubs": {},
+   "foreign": {
+    "Tan, Zongliang": "A",
+    "Lamolle, Mathilde": "A",
+    "Knapik, Wojciech": "A",
+    "Sauvage, Tribaut": "A",
+    "Artaud, Boris": "A",
+    "Bartkow-Kwiatkowska, Beata375,17": "A",
+    "Szpek, Slawomira": "A",
+    "Stankiewicz, Sandra": "A",
+    "Hansen, Jonas": "EU",
+    "Sahakian, Gagik": "EU",
+    "Omelchuk, Oleg": "A",
+    "Bankin, Viktor": "A",
+    "Scheuber, Patrick": "A",
+    "Callaghan, Kristian": "A",
+    "Kennerly, Coral": "A",
+    "Dashevskiy, Dimitriy": "AS",
+    "Giordano, Giuseppe": "A",
+    "Di Martino, Dario": "A",
+    "Popruzhnyy, Yuri": "A",
+    "Palladino, Franco Salvatore": "EU",
+    "Melli, Gabriela": "EU",
+    "Coralluzo, Carmine": "EU",
+    "Jensen, Marcus Errebo": "A",
+    "Benne, Peter": "EU",
+    "Badaracchi, Mauro": "A",
+    "Amore, Andrea": "A",
+    "Certoma, Marco": "EU",
+    "Caselli, Alessandro": "EU",
+    "Majewska, Anna": "A"
+   }
   },
   "1-bl-sued": {
    "name": "1. Bundesliga Süd",
@@ -32970,7 +33027,38 @@
      ]
     }
    ],
-   "clubs": {}
+   "clubs": {},
+   "foreign": {
+    "Diethelm Gerber, Heidi": "A",
+    "Torracchi, Alessio": "A",
+    "Demierre, Steve": "A",
+    "Kostevych, Olena": "A",
+    "Boneva, Antoaneta": "A",
+    "Velickovic, Bobana": "A",
+    "Mikec, Damir": "A",
+    "Carrera, Pablo": "A",
+    "Dubovy, Jindrich": "A",
+    "Matsuda, Tomoyuki": "A",
+    "Korakaki, Anna": "A",
+    "Grgic, Dimitrije": "A",
+    "Svetlik, Pavel": "A",
+    "Abt, Markus": "A",
+    "Turner, Jason": "A",
+    "Stritt, Laurent": "A",
+    "Goberville, Celine": "A",
+    "Arunovic, Zorana": "A",
+    "Goberville, Sandrine": "A",
+    "Costa, Joao": "A",
+    "Grozdeva, Maria": "A",
+    "Psenner, Wolfgang": "A",
+    "Petrov, Dusko": "A",
+    "Kacavenda, Uros": "A",
+    "Bertsch, Thomas": "EU",
+    "Riedener, Andreas": "A",
+    "Sunko, Darko": "A",
+    "Sigurgeirsson, Asgeir": "A",
+    "Dikec, Yusuf": "A"
+   }
   }
  }
 }

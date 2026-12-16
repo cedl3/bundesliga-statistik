@@ -3,14 +3,14 @@
 <details class="sh">
 <summary><span>{{ x.name }}</span>
 <span class="small muted">Saison Ø {{ x.cur.avg|de(1) }}</span>
-<span class="small">{% if x.vs %}{{ x.vs|length }} Duell{{ 'e' if x.vs|length != 1 }} · {{ x.vs_w }}:{{ x.vs|length - x.vs_w }} · Ø {{ x.vs_avg|de(1) }}{% else %}<span class="muted">kein Duell</span>{% endif %}</span></summary>
+<span class="small">{% if x.vs %}{{ x.vs|length }} Antritt{{ 'e' if x.vs|length != 1 }} · {{ x.vs_w }}:{{ x.vs|length - x.vs_w }} · Ø {{ x.vs_avg|de(1) }}{% else %}<span class="muted">kein Duell</span>{% endif %}</span></summary>
 <div class="shbody">
 <p class="small">{{ M.P(x.pk, 'Zum Profil') }}</p>
 {% if x.vs %}
-<table class="data small"><thead><tr><th>Saison</th><th>WK</th><th class="num">Ringe</th><th></th><th class="num">Gegner*in</th><th>Gegner*in</th></tr></thead><tbody>
+<table class="data small"><thead><tr><th>Saison</th><th>WK</th><th class="num"></th><th></th><th class="num"></th><th>Gegner*in</th></tr></thead><tbody>
 {% for r in x.vs %}<tr><td>{{ M.L(r.season, r.league, r.season) }}</td><td>{{ r.day }}.</td><td class="num strong">{{ r.total }}{% if r.shootoff is not none %}<sup>{{ r.shootoff }}</sup>{% endif %}</td>
 <td class="num"><span class="res {{ 'w' if r.win else 'l' }}">{{ 'S' if r.win else 'N' }}</span></td><td class="num">{{ r.opp_total }}{% if r.opp_shootoff is not none %}<sup>{{ r.opp_shootoff }}</sup>{% endif %}</td>
-<td>{% if r.opk %}{{ M.P(r.opk, r.opp) }}{% endif %}{% if r.tk != x.tk %}<span class="muted small"> · damals für {{ r.team }}</span>{% endif %}</td></tr>{% endfor %}
+<td>{% if r.opk %}{{ M.P(r.opk) }}{% endif %}{% if r.tk != x.tk %}<span class="muted small"> · damals für {{ r.team }}</span>{% endif %}</td></tr>{% endfor %}
 </tbody></table>
 {% else %}<p class="small muted">Noch kein Einzelduell gegen {{ opp_name }}.</p>{% endif %}
 </div>

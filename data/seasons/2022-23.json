@@ -2,7 +2,7 @@
  "season": "2022-23",
  "source": "https://bundesliga.dsb.de/informationen/archiv",
  "imported_from": "archiv",
- "scraped_at": "2026-12-14T13:57:58+00:00",
+ "scraped_at": "2026-12-16T13:30:50+00:00",
  "leagues": {
   "2-bl-nord": {
    "name": "2. Bundesliga Nord",
@@ -2994,7 +2994,11 @@
      ]
     }
    ],
-   "clubs": {}
+   "clubs": {},
+   "foreign": {
+    "Kannerup, Ian": "A",
+    "Miller, James": "A"
+   }
   },
   "2-bl-ost": {
    "name": "2. Bundesliga Ost",
@@ -5986,7 +5990,12 @@
      ]
     }
    ],
-   "clubs": {}
+   "clubs": {},
+   "foreign": {
+    "Pajoohandeh, Paymann": "A",
+    "Avramenko, Irina": "AS",
+    "Avramenko, Alexander": "AS"
+   }
   },
   "2-bl-sued": {
    "name": "2. Bundesliga Süd",
@@ -12992,7 +13001,16 @@
      ]
     }
    ],
-   "clubs": {}
+   "clubs": {},
+   "foreign": {
+    "Purevdorj, Tergel": "A",
+    "Polishchuk, Mariia": "AS",
+    "Bozzano, Carlotta": "A",
+    "Bavuudorj, Ariunzul": "A",
+    "Baumgartner, Andy": "A",
+    "Skopovy, Pavel": "A",
+    "Skopova, Lenka": "A"
+   }
   },
   "2-bl-suedwest": {
    "name": "2. Bundesliga Südwest",
@@ -15984,7 +16002,11 @@
      ]
     }
    ],
-   "clubs": {}
+   "clubs": {},
+   "foreign": {
+    "Kacavenda, Uros": "A",
+    "Riedener, Andreas": "A"
+   }
   },
   "2-bl-west": {
    "name": "2. Bundesliga West",
@@ -18956,10 +18978,10 @@
         {
          "pos": 5,
          "home": {
-          "name": "Schottenhammer, Angelika (8)",
+          "name": "Schottenhammer, Angelika",
           "total": 347,
           "point": 0,
-          "shootoff": null,
+          "shootoff": 8,
           "series": []
          },
          "away": {
@@ -18976,7 +18998,16 @@
      ]
     }
    ],
-   "clubs": {}
+   "clubs": {},
+   "foreign": {
+    "Janssen, Lieselotte": "A",
+    "Rahmtallah, Ahmed": "A",
+    "Certoma, Marco": "A",
+    "Giancamili, Chiara": "A",
+    "Sigurdsson, Jon Thor": "A",
+    "Jagar, Dean": "EU",
+    "Jolly, Claude": "EU"
+   }
   },
   "1-bl-nord": {
    "name": "1. Bundesliga Nord",
@@ -25853,6 +25884,24 @@
           "series": []
          },
          "flags": []
+        },
+        {
+         "pos": 5,
+         "home": {
+          "name": "Schenk, Maximilian",
+          "total": 373,
+          "point": 0,
+          "shootoff": null,
+          "series": []
+         },
+         "away": {
+          "name": "Vollertsen, Stefan",
+          "total": 361,
+          "point": 1,
+          "shootoff": null,
+          "series": []
+         },
+         "flags": []
         }
        ]
       },
@@ -25964,7 +26013,32 @@
      ]
     }
    ],
-   "clubs": {}
+   "clubs": {},
+   "foreign": {
+    "Bhaker, Manu": "A",
+    "Knapik, Wojciech": "A",
+    "Lamolle, Mathilde": "A",
+    "Pajoohandeh, Payman": "A",
+    "Mohamed, Raef": "AS",
+    "Forget, Laetitia": "EU",
+    "Nooij, Sander": "A",
+    "Zoran, Sladjan": "A",
+    "Lunev, Ruslan": "A",
+    "Hansen, Jonas": "EU",
+    "Aune, Ann Helen": "A",
+    "Wehage, Michelle": "A",
+    "Sahakian, Gagik": "EU",
+    "Miller, James": "A",
+    "Callaghan, Kristian": "A",
+    "Dashevskiy, Dimitriy": "AS",
+    "Chaudhary, Saurabh": "A",
+    "Larsen, Frederik": "A",
+    "Hembre, Mattis Czternasty": "A",
+    "Eknes, Erik": "A",
+    "Czapla, Lukasz": "A",
+    "Liebens, Bart": "A",
+    "Levkovska, Hanna": "A"
+   }
   },
   "1-bl-sued": {
    "name": "1. Bundesliga Süd",
@@ -32970,7 +33044,42 @@
      ]
     }
    ],
-   "clubs": {}
+   "clubs": {},
+   "foreign": {
+    "Kral, Daniel": "A",
+    "Demierre, Steve": "A",
+    "Koivu, Jari": "EU",
+    "Kostevych, Olena": "A",
+    "Maldini, Fedrico Nilo": "A",
+    "Kostadinova, Antoaneta": "A",
+    "Perez, David": "A",
+    "Polishchuk, Mariia": "AS",
+    "Fischer, Helmut": "EU",
+    "Chernousov, Artem": "A",
+    "Petrov, Dusko": "A",
+    "Johansson Cropper, Morgan379,50": "A",
+    "Donkov, Samuil": "A",
+    "Solari, Jason": "A",
+    "Mikec, Damir": "A",
+    "Dubovy, Jindrich": "A",
+    "Grgic, Dimitrije": "A",
+    "Bres, Klaudia": "A",
+    "Korakaki, Anna": "A",
+    "Aas, Ole-Harald": "A",
+    "Omelchuk, Oleg": "A",
+    "Svetlik, Pavel": "A",
+    "Bankin, Viktor": "A",
+    "Garconnot, Sylvain": "EU",
+    "Goberville, Celine": "A",
+    "Sigureirsson, Asgeir": "A",
+    "Zechmeister, Richard": "A",
+    "Goberville, Sandrine": "A",
+    "Kallio, Joonas": "A",
+    "Jedrzejewski, Camille": "A",
+    "Freije, Martin": "A",
+    "Borek, Julita": "A",
+    "Fouquet, Florian": "A"
+   }
   }
  }
 }

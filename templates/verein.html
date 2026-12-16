@@ -4,17 +4,17 @@
 <p class="crumbs"><a href="{{ base }}vereine.html">Vereine</a></p>
 <h1>{{ t.name }}</h1>
 <p class="lede">{% if t.current %}Aktuell: {{ M.L(t.current.season, t.current.league, t.current.league_name) }}, Platz {{ t.current.rank }}.{% endif %}
-{{ t.history|length }} Saisons im Archiv, davon {{ t.tier1_seasons }} in der 1. Bundesliga.</p>
+{{ t.history|length|saisons }} im Archiv, davon {{ t.tier1_seasons }} in der 1. Bundesliga.</p>
 <div class="kpis">
-  <div><b>{{ t.n }}</b><span>Begegnungen</span></div>
+  <div><b>{{ t.n }}</b><span>Wettkämpfe</span></div>
   <div><b>{{ t.w }}:{{ t.n - t.w }}</b><span>Siege:Niederlagen</span></div>
   <div><b>{{ t.best_total[0] if t.best_total else '–' }}</b><span>Bestes Teamergebnis</span></div>
-  <div><b>{{ t.streak.streak if t.streak else 0 }}</b><span>Längste Siegesserie</span></div>
+  <div><b>{{ t.streak.streak if t.streak else 0 }}</b><span>Längste Siegesserie{% if t.streak and t.streak.streak %} ({{ M.seasonfmt(t.streak['from'].season) }} WK {{ t.streak['from'].day }} bis {{ M.seasonfmt(t.streak.to.season) }} WK {{ t.streak.to.day }}){% endif %}</span>{% if t.streak and t.streak.running %}<span class="run">läuft noch</span>{% endif %}</div>
 </div>
 {% if t.shooters_current %}
-<section class="card"><h2>Schütz*innen {{ M.seasonfmt(current) }}</h2>
-<table class="data"><thead><tr><th>Schütz*in</th><th class="num">Duelle</th><th class="num">S:N</th><th class="num">Schnitt</th><th class="num">Best</th><th class="num">Schnitt lifetime</th></tr></thead><tbody>
-{% for s in t.shooters_current %}<tr><td>{{ M.P(s.pk) }}</td><td class="num">{{ s.cur.n }}</td><td class="num">{{ s.cur.wins }}:{{ s.cur.losses }}</td><td class="num strong">{{ s.cur.avg|de(2) }}</td><td class="num">{{ s.cur.best }}</td><td class="num muted">{{ persons[s.pk].avg|de(2) }}</td></tr>{% endfor %}
+<section class="card"><h2>Setzliste</h2>
+<table class="data"><thead><tr><th>Schütz*in</th><th class="num">Antritte</th><th class="num">S:N</th><th class="num">Schnitt</th><th class="num">Best</th><th class="num">Ewiger Schnitt</th></tr></thead><tbody>
+{% for s in t.shooters_current %}<tr><td>{{ M.P(s.pk) }}{{ M.F(s.foreign) }}</td><td class="num">{{ s.cur.n }}</td><td class="num">{{ s.cur.wins }}:{{ s.cur.losses }}</td><td class="num strong">{{ s.cur.avg|de(2) }}</td><td class="num">{{ s.cur.best }}</td><td class="num muted">{{ persons[s.pk].avg|de(2) }}</td></tr>{% endfor %}
 </tbody></table></section>
 {% endif %}
 {% set cur_matches = t.matches|selectattr('season','equalto',current)|list %}
@@ -25,10 +25,10 @@
 {% if hist %}<section class="card"><h2>Ergebnisverteilung</h2>{{ hist|safe }}</section>{% endif %}
 <section class="card"><h2>Platzierungen</h2>
 <table class="data"><thead><tr><th>Saison</th><th>Liga</th><th class="num">Platz</th><th class="num">Teampkt.</th><th class="num">Einzelpkt.</th></tr></thead><tbody>
-{% for h in t.history %}<tr><td><a href="{{ base }}saison/{{ h.season }}.html">{{ M.seasonfmt(h.season) }}</a></td><td>{{ M.L(h.season, h.league, h.league_name) }}</td><td class="num strong">{{ h.rank }}<span class="muted">/{{ h.n_teams }}</span></td><td class="num">{{ h.pts[0] }}:{{ h.pts[1] }}</td><td class="num">{{ h.ind[0] }}:{{ h.ind[1] }}</td></tr>{% endfor %}
+{% for h in t.history %}<tr><td><a href="{{ base }}saison/{{ h.season }}.html">{{ M.seasonfmt(h.season) }}</a></td><td>{{ M.L(h.season, h.league, h.league_name) }}</td><td class="num strong">{% if h.season == current %}<span class="badge">noch laufend</span> {% endif %}{{ h.rank }}<span class="muted">/{{ h.n_teams }}</span></td><td class="num">{{ h.pts[0] }}:{{ h.pts[1] }}</td><td class="num">{{ h.ind[0] }}:{{ h.ind[1] }}</td></tr>{% endfor %}
 </tbody></table></section>
 <section class="card"><h2>Alle Schütz*innen des Vereins</h2>
-<table class="data sortable"><thead><tr><th>Schütz*in</th><th class="num">Duelle</th><th class="num">S:N</th><th class="num">Schnitt</th><th class="num">Best</th><th>Saisons</th></tr></thead><tbody>
+<table class="data sortable"><thead><tr><th>Schütz*in</th><th class="num">Antritte</th><th class="num">S:N</th><th class="num">Schnitt</th><th class="num">Best</th><th>Saisons</th></tr></thead><tbody>
 {% for s in t.shooters %}<tr><td>{{ M.P(s.pk) }}</td><td class="num">{{ s.n }}</td><td class="num">{{ s.wins }}:{{ s.losses }}</td><td class="num">{{ s.avg|de(2) }}</td><td class="num">{{ s.best }}</td><td class="small muted">{{ s.first[:4] }}–{{ s.last[5:] }}</td></tr>{% endfor %}
 </tbody></table></section>
 <section class="card"><h2>Frühere Begegnungen</h2>

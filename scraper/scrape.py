@@ -94,6 +94,7 @@ def parse_table(soup):
             "rank": rank,
             "team": txt(name_div),
             "team_id": team_id,
+            "setlist_url": btn["data-url"] if btn else None,
             "club_id": club_id,
             "club_href": club_href,
             "ind_points": pair(tds[1]),
@@ -232,6 +233,22 @@ def parse_club(html):
     return info
 
 
+def parse_setlist(html):
+    """Setzliste eines Teams (per AJAX nachgeladen): {Name: Ausländerstatus} für A/EU/AS."""
+    soup = BeautifulSoup(html, "lxml")
+    out = {}
+    for tr in soup.find_all("tr"):
+        cells = tr.find_all(["th", "td"])  # Platz, Name, Ausländerstatus, Status, Schnitt, WK …
+        badge = tr.find(attrs={"title": "Ausländerstatus"})
+        if len(cells) < 3 or not badge or badge.name == "th":
+            continue
+        code = badge.get_text(strip=True)
+        name = cells[1].get_text(" ", strip=True)
+        if code in ("A", "EU", "AS") and name:
+            out[name] = code
+    return out
+
+
 def normalize(out):
     """Ungespielte Begegnungen leeren und offensichtliche Datums-Tippfehler korrigieren."""
     y0 = int(out["season"][:4])
@@ -276,7 +293,15 @@ def main():
                         clubs[row["team"]] = parse_club(fetch(row["club_href"]))
                     except RuntimeError as e:
                         print(f"  {e}", file=sys.stderr)
-        leagues_out[slug] = {**meta, "slug": slug, "table": table, "matchdays": days, "clubs": clubs}
+        foreign = {}
+        for row in table:
+            if row.get("setlist_url"):
+                try:
+                    foreign.update(parse_setlist(fetch(row["setlist_url"])))
+                except RuntimeError as e:
+                    print(f"  {e}", file=sys.stderr)
+        leagues_out[slug] = {**meta, "slug": slug, "table": table, "matchdays": days, "clubs": clubs,
+                             "foreign": foreign}
 
     season = args.season
     if not season:

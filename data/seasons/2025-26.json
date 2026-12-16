@@ -2,7 +2,7 @@
  "season": "2025-26",
  "source": "https://bundesliga.dsb.de/informationen/archiv",
  "imported_from": "archiv",
- "scraped_at": "2026-12-14T13:57:59+00:00",
+ "scraped_at": "2026-12-16T13:30:53+00:00",
  "leagues": {
   "1-bl-nord": {
    "name": "1. Bundesliga Nord",
@@ -7008,7 +7008,34 @@
      ]
     }
    ],
-   "clubs": {}
+   "clubs": {},
+   "foreign": {
+    "Callaghan, Kristian": "A",
+    "Evans, Lucy": "A",
+    "Lamolle, Mathilde": "A",
+    "Giancamilli, Chiara": "A",
+    "Knapik, Wojciech": "EU",
+    "Mohamed, Raef": "AS",
+    "Rostamiyan, Haniyeh": "A",
+    "Jako, Miriam": "A",
+    "Verbist, Shane": "EU",
+    "Czapla, Lukasz": "A",
+    "Liebens, Bart": "A",
+    "Arrighi, Luca": "A",
+    "Hansen, Jonas Kofoed": "EU",
+    "Wehage, Michelle Leth": "A",
+    "Sahakian, Gagik": "EU",
+    "Strandgaard, Emil Mark Andersen": "A",
+    "Lunev, Ruslan": "A",
+    "Larsen, Frederik": "A",
+    "Nelavalli, Mukesh": "A",
+    "Hembre, Mattis": "A",
+    "Sarnobat, Rahi": "A",
+    "Polgár, János": "A",
+    "Savorani, Liang Xi": "A",
+    "Costantino, Sara": "A",
+    "Nooij, Sander": "A"
+   }
   },
   "1-bl-sued": {
    "name": "1. Bundesliga Süd",
@@ -14014,7 +14041,54 @@
      ]
     }
    ],
-   "clubs": {}
+   "clubs": {},
+   "foreign": {
+    "Bankin, Viktor": "A",
+    "Omelchuk, Oleg": "A",
+    "Grisoni, Cédric": "A",
+    "Svetlik, Pavel": "A",
+    "Garconnot, Sylvain": "EU",
+    "Moschi, Christina": "A",
+    "Fait, Alessandra": "A",
+    "Prodiashvili, Salome": "A",
+    "Prodiashvili, Mariami": "A",
+    "Bechter, Manfred": "A",
+    "Faulkner, Emilia": "A",
+    "Maldini, Federico Nilo": "A",
+    "Enkhtaivan, Davaakhuu": "A",
+    "Kostadinova, Antoaneta": "A",
+    "Kostevych, Olena": "A",
+    "Polishchuk, Mariia": "AS",
+    "Bavuudorj, Ariunzul": "AS",
+    "Kudrya, Serhiy": "A",
+    "Johansson, Morgan": "A",
+    "Petrov, Dusko": "A",
+    "Voutilainen, Sampo": "A",
+    "Zechmeister, Richard": "A",
+    "Goberville, Celine": "A",
+    "Goberville, Sandrine": "A",
+    "Freije, Martin": "A",
+    "Fábián, Sára Rahel": "A",
+    "Jedrzejewski, Camille": "A",
+    "Tarhan, Sevval Ilayda": "A",
+    "Fouquet, Florian": "A",
+    "Borek, Julita": "A",
+    "Demierre, Steve": "A",
+    "Arunovic, Zorana": "A",
+    "Mastrovalerio, Matteo": "A",
+    "Kral, Daniel": "A",
+    "Bres, Klaudia": "A",
+    "Dubovy, Jindrich": "A",
+    "Solari, Jason": "A",
+    "Carrera, Pablo": "A",
+    "Pioch, Annabelle": "A",
+    "Aas, Ole-Harald": "A",
+    "Grgic, Dimitrije": "A",
+    "Joldea, Luca": "A",
+    "Dikec, Yusuf": "A",
+    "Veccaro, Margherita Brigida": "A",
+    "Štrbac, Marijana Matea": "AS"
+   }
   },
   "2-bl-nord": {
    "name": "2. Bundesliga Nord",
@@ -17006,7 +17080,12 @@
      ]
     }
    ],
-   "clubs": {}
+   "clubs": {},
+   "foreign": {
+    "Kannerup, Ian": "A",
+    "Sayir, Namik Askin": "AS",
+    "Miller, James": "A"
+   }
   },
   "2-bl-ost": {
    "name": "2. Bundesliga Ost",
@@ -19998,7 +20077,13 @@
      ]
     }
    ],
-   "clubs": {}
+   "clubs": {},
+   "foreign": {
+    "Mohamed, Raef": "AS",
+    "Avramenko, Irina": "AS",
+    "Avramenko, Alexander": "AS",
+    "Celino-Roloff, Vanessa": "EU"
+   }
   },
   "2-bl-suedwest": {
    "name": "2. Bundesliga Südwest",
@@ -22990,7 +23075,26 @@
      ]
     }
    ],
-   "clubs": {}
+   "clubs": {},
+   "foreign": {
+    "Svetlik, Pavel": "A",
+    "Lötscher, Sandro": "A",
+    "Marini, Chiara": "EU",
+    "Batku, Manuela": "A",
+    "Kudrya, Serhiy": "A",
+    "Cekic, Aleksandar": "A",
+    "Reimann, Theodor": "A",
+    "Riedener, Andreas": "A",
+    "Sunko, Darko": "EU",
+    "Gazoz, Cetin": "AS",
+    "Meier, Adrian": "A",
+    "Schmid, Markus": "A",
+    "Wey, Anthoni": "A",
+    "Romang, Claire": "EU",
+    "Roth, Sébastien": "EU",
+    "Schaff, Frédéric": "EU",
+    "Kacavenda, Uros": "A"
+   }
   },
   "2-bl-sued": {
    "name": "2. Bundesliga Süd",
@@ -29996,7 +30100,13 @@
      ]
     }
    ],
-   "clubs": {}
+   "clubs": {},
+   "foreign": {
+    "Skopovy, Pavel": "A",
+    "Bavuudorj, Ariunzul": "AS",
+    "Purevdorj, Tergel": "A",
+    "Sadzak, Adnan": "A"
+   }
   },
   "2-bl-west": {
    "name": "2. Bundesliga West",
@@ -32988,7 +33098,10 @@
      ]
     }
    ],
-   "clubs": {}
+   "clubs": {},
+   "foreign": {
+    "Levkovska, Hanna": "A"
+   }
   }
  }
 }

@@ -2,7 +2,7 @@
 {% block title %}Aktuelle Saison {{ M.seasonfmt(current) }}{% endblock %}
 {% block content %}
 <h1>Luftpistole Bundesliga <span class="muted">{{ M.seasonfmt(current) }}</span></h1>
-<p class="lede">Tabellen, Ergebnisse und Statistiken aus {{ seasons|length }} Saisons DSB-Bundesliga.{% if last_day %} Gespielt bis einschließlich {{ last_day }}. Wettkampftag.{% endif %}</p>
+<p class="lede">Tabellen, Ergebnisse und Statistiken aus {{ seasons|length|saisons }} DSB-Bundesliga.{% if last_day %} Ausgetragen bis einschließlich {{ last_day }}. Wettkampftag.{% endif %}</p>
 
 <div class="grid2">
 {% for lt in leagues if lt.tier == 1 %}
@@ -33,8 +33,8 @@
 </section>
 <section class="card">
 <h2>Bester Schnitt (1. BL)</h2>
-<p class="muted small">Mindestens {{ MIN_DUELS_SEASON }} Duelle.</p>
-<table class="data"><thead><tr><th>#</th><th>Schütz*in</th><th>Verein</th><th class="num">Duelle</th><th class="num">S:N</th><th class="num">Schnitt</th></tr></thead><tbody>
+<p class="muted small">Mindestens {{ MIN_DUELS_SEASON }} Antritte.</p>
+<table class="data"><thead><tr><th>#</th><th>Schütz*in</th><th>Verein</th><th class="num">Antritte</th><th class="num">S:N</th><th class="num">Schnitt</th></tr></thead><tbody>
 {% for r in summary.top_avg[:10] %}<tr><td class="num muted">{{ loop.index }}</td><td>{{ M.P(r.pk) }}</td><td>{{ M.T(r.tk, r.team) }}</td><td class="num">{{ r.n }}</td><td class="num">{{ r.wins }}:{{ r.losses }}</td><td class="num strong">{{ r.avg|de(2) }}</td></tr>{% endfor %}
 </tbody></table>
 </section>

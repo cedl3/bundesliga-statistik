@@ -70,3 +70,24 @@ details.sh>summary::-webkit-details-marker,details.sub>summary::-webkit-details-
 details.sh>summary:hover{background:color-mix(in srgb,var(--text) 4%,transparent)}
 .shbody{padding:2px 4px 10px}
 @media (max-width:640px){.pvgrid{grid-template-columns:1fr}.pvcol.right{text-align:left}.pvcol.right .form{direction:ltr}details.preview>summary{grid-template-columns:40px 1fr auto 1fr 12px;gap:6px}details.sh>summary{grid-template-columns:1fr auto 12px}details.sh>summary>span:nth-child(2){display:none}}
+/* Begegnungen symmetrisch: Ergebnis genau in der Mitte */
+details.match>summary{grid-template-columns:1fr 13em 1fr}
+details.match .team.home{text-align:right}details.match .team.away{text-align:left}
+.score{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;gap:8px}.score small:first-child{text-align:right}.score small:last-child{text-align:left}.score b{margin:0}
+.score>.muted{grid-column:1/-1}
+table.duels{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums;margin:4px 0 12px;font-size:14px}
+table.duels td{padding:5px 6px;border-bottom:1px solid var(--line)}table.duels tr:last-child td{border-bottom:0}
+table.duels td.nm{width:auto}table.duels td.nm.h{text-align:right}table.duels td.nm.a{text-align:left}
+table.duels td.tot{width:4.5em;font-weight:700;white-space:nowrap}table.duels td.tot:nth-child(2){text-align:right}table.duels td.tot:nth-child(4){text-align:left}
+table.duels td.pt{width:4em;text-align:center;white-space:nowrap}
+table.duels td.win a{font-weight:700}
+.fz{display:inline-block;font-size:10px;font-weight:700;line-height:1;padding:3px 4px;border-radius:4px;background:color-mix(in srgb,var(--text) 10%,transparent);color:var(--text2);margin-left:6px;vertical-align:1px}
+.badge.run{background:var(--win)}
+.kpis .run{display:block;font-size:12px;color:var(--win);font-weight:600;margin-top:2px}
+.lfilter{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:0 0 12px}.lfilter .search{margin:0}
+.lfilter select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text)}
+.recsel{font:inherit;font-size:16px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);margin:0 0 16px}
+details.preview>summary{grid-template-columns:52px 1fr auto 1fr 52px}
+details.preview>summary .team.home{text-align:right}details.preview>summary .team.away{text-align:left}
+details.preview>summary:after{text-align:right}
+@media (max-width:640px){details.match>summary{grid-template-columns:1fr 9.5em 1fr;gap:6px}table.duels td.tot{width:3.6em}table.duels td.pt{width:3em}details.preview>summary{grid-template-columns:40px 1fr auto 1fr 40px}}

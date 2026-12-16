@@ -2,7 +2,7 @@
  "season": "2014-15",
  "source": "https://bundesliga.dsb.de/informationen/archiv",
  "imported_from": "archiv",
- "scraped_at": "2026-12-14T13:57:54+00:00",
+ "scraped_at": "2026-12-16T13:30:43+00:00",
  "leagues": {
   "2-bl-nord": {
    "name": "2. Bundesliga Nord",
@@ -2958,7 +2958,16 @@
      ]
     }
    ],
-   "clubs": {}
+   "clubs": {},
+   "foreign": {
+    "Hansen, Jonas": "A",
+    "Kannerup, Ian Talmark": "A",
+    "Callaghan, Kristian": "A",
+    "Kennerley, Coral": "A",
+    "Larsen, Frederik": "A",
+    "Soerensen, Frans": "A",
+    "Benne, Peter": "A"
+   }
   },
   "2-bl-ost": {
    "name": "2. Bundesliga Ost",
@@ -8924,7 +8933,14 @@
      ]
     }
    ],
-   "clubs": {}
+   "clubs": {},
+   "foreign": {
+    "Boneva, Antoanetta": "A",
+    "Todorov, Aleksandar": "A",
+    "Lorencová, Jana": "A",
+    "Grgic, Dimitrije": "A",
+    "Venta, Kevin": "A"
+   }
   },
   "2-bl-suedwest": {
    "name": "2. Bundesliga Südwest",
@@ -11898,7 +11914,12 @@
      ]
     }
    ],
-   "clubs": {}
+   "clubs": {},
+   "foreign": {
+    "Freer, Andres": "A",
+    "Riedener, Andreas": "A",
+    "Riedener, Alexander": "A"
+   }
   },
   "2-bl-west": {
    "name": "2. Bundesliga West",
@@ -14890,7 +14911,10 @@
      ]
     }
    ],
-   "clubs": {}
+   "clubs": {},
+   "foreign": {
+    "Brink, Jan": "A"
+   }
   },
   "1-bl-nord": {
    "name": "1. Bundesliga Nord",
@@ -17882,7 +17906,19 @@
      ]
     }
    ],
-   "clubs": {}
+   "clubs": {},
+   "foreign": {
+    "Knapik, Wojciech": "A",
+    "Bartkow-Kwiatkowska, Beata372,00": "A",
+    "Szpek, Slawomira": "A",
+    "Sahakian, Gagik": "A",
+    "Omelchuk, Oleg": "A",
+    "Scheuber, Patrick": "A",
+    "Giordano, Giuseppe": "A",
+    "Di Martino, Dario": "A",
+    "Coralluzzo, Carmine": "EU",
+    "Kostevych, Olena": "A"
+   }
   },
   "1-bl-sued": {
    "name": "1. Bundesliga Süd",
@@ -20874,7 +20910,20 @@
      ]
     }
    ],
-   "clubs": {}
+   "clubs": {},
+   "foreign": {
+    "Diethelm Gerber, Heidi": "A",
+    "Zlatic, Andrija": "A",
+    "Carrera, Pablo": "A",
+    "Mikec, Damir": "A",
+    "Abt, Markus": "A",
+    "Svetlik, Pavel": "A",
+    "Goberville, Celine": "A",
+    "Costa, Joao": "A",
+    "Psenner, Wolfgang": "A",
+    "Sigurgeirsson, Asgeir": "A",
+    "Badaracchi, Mauro": "A"
+   }
   }
  }
 }

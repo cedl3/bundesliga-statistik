@@ -16,19 +16,19 @@
 </tbody></table></section>
 </div>
 <div class="grid2">
-<section class="card"><h2>Bester Schnitt 1. Bundesliga</h2><p class="muted small">Mindestens {{ MIN_DUELS_SEASON }} Duelle.</p>
-<table class="data"><thead><tr><th>#</th><th>Schütz*in</th><th>Verein</th><th class="num">Duelle</th><th class="num">S:N</th><th class="num">Schnitt</th></tr></thead><tbody>
+<section class="card"><h2>Bester Schnitt 1. Bundesliga</h2><p class="muted small">Mindestens {{ MIN_DUELS_SEASON }} Antritte.</p>
+<table class="data"><thead><tr><th>#</th><th>Schütz*in</th><th>Verein</th><th class="num">Antritte</th><th class="num">S:N</th><th class="num">Schnitt</th></tr></thead><tbody>
 {% for r in sm.top_avg %}<tr><td class="num muted">{{ loop.index }}</td><td>{{ M.P(r.pk) }}</td><td>{{ M.T(r.tk, r.team) }} <span class="muted small">{{ r.league_name.split()[-1] }}</span></td><td class="num">{{ r.n }}</td><td class="num">{{ r.wins }}:{{ r.losses }}</td><td class="num strong">{{ r.avg|de(2) }}</td></tr>{% endfor %}
 </tbody></table></section>
 <section class="card"><h2>Längste Siegesserien</h2>
 <table class="data"><thead><tr><th>Schütz*in</th><th>Verein</th><th class="num">Siege am Stück</th><th class="num">Bilanz</th></tr></thead><tbody>
-{% for r in sm.top_streak %}<tr><td>{{ M.P(r.pk) }}</td><td>{{ M.T(r.tk, r.team) }}</td><td class="num strong">{{ r.streak }}</td><td class="num">{{ r.wins }}:{{ r.losses }}</td></tr>{% endfor %}
+{% for r in sm.top_streak %}<tr><td>{{ M.P(r.pk) }}{{ M.RUN(r.streak_running) }}</td><td>{{ M.T(r.tk, r.team) }}</td><td class="num strong">{{ r.streak }}</td><td class="num">{{ r.wins }}:{{ r.losses }}</td></tr>{% endfor %}
 </tbody></table>
-{% if sm.unbeaten %}<h3>Ungeschlagen (min. {{ MIN_DUELS_SEASON }} Duelle)</h3><p>{% for r in sm.unbeaten %}{{ M.P(r.pk) }} ({{ r.wins }}:0){% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+{% if sm.unbeaten %}<h3>Ungeschlagen (mindestens {{ MIN_DUELS_SEASON }} Antritte)</h3><p>{% for r in sm.unbeaten %}{{ M.P(r.pk) }} ({{ r.wins }}:0){% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
 </section>
 </div>
 <section class="card"><h2>Bester Schnitt 2. Bundesliga</h2>
-<table class="data"><thead><tr><th>#</th><th>Schütz*in</th><th>Verein</th><th>Liga</th><th class="num">Duelle</th><th class="num">Schnitt</th></tr></thead><tbody>
+<table class="data"><thead><tr><th>#</th><th>Schütz*in</th><th>Verein</th><th>Liga</th><th class="num">Antritte</th><th class="num">Schnitt</th></tr></thead><tbody>
 {% for r in sm.top_avg_2 %}<tr><td class="num muted">{{ loop.index }}</td><td>{{ M.P(r.pk) }}</td><td>{{ M.T(r.tk, r.team) }}</td><td class="small muted">{{ r.league_name }}</td><td class="num">{{ r.n }}</td><td class="num strong">{{ r.avg|de(2) }}</td></tr>{% endfor %}
 </tbody></table></section>
 {% endblock %}

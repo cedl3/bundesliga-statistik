@@ -12,14 +12,14 @@
 {% for s, n, so in ns_rows %}<tr><td>{{ M.seasonfmt(s) }}</td><td class="num">{{ n|de(2) }}</td><td class="num">{{ so|de(2) }}</td></tr>{% endfor %}</tbody></table></details>
 </section>
 <section class="card">
-<table class="data"><thead><tr><th>Saison</th><th>Meister Nord</th><th>Meister Süd</th><th class="num">Schnitt Nord</th><th class="num">Schnitt Süd</th><th>Bestes Einzelergebnis</th></tr></thead><tbody>
+<table class="data"><thead><tr><th>Saison</th><th>Meister Nord</th><th>Meister Süd</th><th class="num">Schnitt Nord</th><th class="num">Schnitt Süd</th></tr></thead><tbody>
 {% for s in seasons|reverse %}{% set sm = summaries[s] %}{% set ch = champions[s] %}
 <tr><td><a href="saison/{{ s }}.html"><b>{{ M.seasonfmt(s) }}</b></a>{% if s == current %} <span class="badge">läuft</span>{% endif %}</td>
 <td>{% if ch.Nord %}{{ M.T(ch.Nord.key, ch.Nord.team) }}{% endif %}</td>
 <td>{% if ch['Süd'] %}{{ M.T(ch['Süd'].key, ch['Süd'].team) }}{% endif %}</td>
 {% for g in ['Nord','Süd'] %}<td class="num">{% for x in sm.groups if x.group == g %}{{ x.avg|de(2) }}{% endfor %}</td>{% endfor %}
-<td>{% if sm.top_results %}{% set r = sm.top_results[0] %}<b>{{ r.total }}</b> {{ M.P(r.pk) }}{% endif %}</td></tr>
+</tr>
 {% endfor %}</tbody></table>
-<p class="muted small">„Meister“ = Tabellenerster nach der Runde (das Bundesligafinale ist nicht enthalten).</p>
+<p class="muted small">„Meister“ = Tabellenerster nach der Vorrunde (das Bundesligafinale ist nicht enthalten).</p>
 </section>
 {% endblock %}
