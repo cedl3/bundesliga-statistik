@@ -14,7 +14,7 @@
   <div><b>{{ p.wins }}:{{ p.losses }}</b><span>Bilanz <span class="nw">({{ p.winpct|de(0) }}&nbsp;%)</span></span></div>
   <div><b>{{ M.R(p.best_rec, p.best) }}</b><span>Bestleistung</span></div>
   <div><b>{{ p.streak }}</b><span>Längste Siegesserie</span>{% if p.streak_running %}<span class="run">läuft noch</span>{% endif %}</div>
-  {% if vw.tier is none or vw.tier == views[0].v.duels[-1].tier %}<div><b>{{ p.cur_streak }}</b><span>Aktuelle Siegesserie</span></div>{% endif %}
+  {% if vw.tier is none or vw.tier == cur_tier %}<div><b>{{ p.cur_streak }}</b><span>Aktuelle Siegesserie</span></div>{% endif %}
   {% if p.n_thr %}<div><b>{{ p.n_thr }}</b><span>{{ p.thr }}+ <span class="nw">({{ (100 * p.n_thr / p.n)|de(0) }}&nbsp;%)</span></span></div>{% endif %}
 
   {% if p.n_thr2 %}<div><b>{{ p.n_thr2 }}</b><span>{{ p.thr + 5 }}+ <span class="nw">({{ (100 * p.n_thr2 / p.n)|de(0) }}&nbsp;%)</span></span></div>{% endif %}

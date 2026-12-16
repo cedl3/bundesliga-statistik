@@ -934,6 +934,9 @@ def main():
                                                   [r for r in tduels if r["tier"] == tier]),
                                    "badges": team_badges(tk, [m for m in t["matches"] if m["tier"] == tier],
                                                          [h for h in t["history"] if h["tier"] == tier], current)})
+        if len(t["views"]) > 1:
+            ct = t["current"]["tier"] if t["current"] else max(played, key=lambda m: m["seq"])["tier"]
+            t["views"] = sorted(t["views"][1:], key=lambda v: v["tier"] != ct) + t["views"][:1]
         team_list.append(t)
     team_list.sort(key=lambda t: t["name"].lower())
 
@@ -1141,8 +1144,11 @@ def main():
                 sub["streak_running"] = sub["streak_running"] and sub["last"] == current
                 views.append({"id": f"t{tier}", "label": f"nur {tier}. BL", "tier": tier, "moves": transfers({p["pk"]: sub}, season_ids),
                               **person_charts(sub, f"h-p{tier}")})
+        cur_tier = p["duels"][-1]["tier"]
+        if len(views) > 1:  # Reihenfolge: aktuelle Liga, andere Liga, Gesamt; aktuelle Liga vorausgewählt
+            views = sorted(views[1:], key=lambda v: v["tier"] != cur_tier) + views[:1]
         info = roster.get(slugify(" ".join(reversed([x.strip() for x in p["name"].split(",", 1)]))))
-        render("schuetze.html", f"schuetze/{p['pk']}.html", p=p, views=views, info=info)
+        render("schuetze.html", f"schuetze/{p['pk']}.html", p=p, views=views, info=info, cur_tier=cur_tier)
     render("schuetzen.html", "schuetzen.html", plist=sorted(plist, key=lambda p: p["name"].lower()))
     render("rekorde.html", "rekorde.html", recsets=recsets, eternal={e["group"]: e for e in eternal_tables})
     render("wechsel.html", "wechsel.html", moves=sorted(moves, key=lambda mv: mv["season"], reverse=True),
