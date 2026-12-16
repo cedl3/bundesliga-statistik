@@ -862,6 +862,7 @@ def main():
         v["ha"]["missing"] = sorted(miss)
         v["duels"] = tduels
         v["avg_all"] = team_season_avg(tk, tm)
+        v["only_cur"] = all(m["season"] == current for m in played)
         return v
     for tk, t in teams.items():
         t["key"] = tk
@@ -923,6 +924,7 @@ def main():
         t["badges"] = team_badges(tk, t["matches"], t["history"], current)
         t["cur_avg"] = team_season_avg(tk, [m for m in t["matches"] if m["season"] == current]) if t["current"] else None
         t["avg_all"] = team_season_avg(tk, t["matches"])
+        t["only_cur"] = all(m["season"] == current for m in played)
         t["views"] = [{"id": "all", "label": "Gesamt", "tier": None, "v": t, "badges": t["badges"]}]
         tiers = sorted({m["tier"] for m in played})
         if len(tiers) > 1:
