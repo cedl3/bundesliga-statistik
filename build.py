@@ -485,7 +485,8 @@ def team_badges(tk, matches, history, current):
             best["w"] = {"label": f"{w} Siege", "tip": _when(m), "rec": m}
         for thr in (1900, 1925, 1950):
             if (sd[0] or 0) >= thr and f"r{thr}" not in best:
-                best[f"r{thr}"] = {"label": f"Erstes {thr}+", "tip": f"{_when(m)}: {sd[0]} Ringe", "rec": m}
+                best[f"r{thr}"] = {"label": f"Club {thr}+", "tip": f"Erstes {thr}+: {_when(m)}, {sd[0]} Ringe",
+                                   "href": f"club-{thr}.html#{tk}"}
     out += [best[k] for k in ("n", "w") if k in best]
     rr = [k for k in ("r1950", "r1925", "r1900") if k in best]
     if rr:
@@ -1157,7 +1158,18 @@ def main():
             if hits:
                 rows.append({"pk": p["pk"], "n": len(hits), "first": hits[0], "best": max(r["total"] for r in hits)})
         rows.sort(key=lambda r: (-r["n"], r["first"]["seq"]))
-        render("club.html", f"club-{thr}.html", thr=thr, rows=rows)
+        render("club.html", f"club-{thr}.html", thr=thr, rows=rows, teams=False)
+    for thr in (1900, 1925, 1950):
+        rows = []
+        for t in team_list:
+            hits = [(team_side_raw(m, t["key"])[0], m) for m in sorted(t["matches"], key=lambda m: m["seq"])
+                    if m["played"] and (team_side_raw(m, t["key"])[0] or 0) >= thr]
+            if hits:
+                rows.append({"tk": t["key"], "n": len(hits), "first": hits[0][1], "first_total": hits[0][0],
+                             "best": max(h[0] for h in hits)})
+        rows.sort(key=lambda r: (-r["n"], r["first"]["seq"]))
+        if rows:
+            render("club.html", f"club-{thr}.html", thr=thr, rows=rows, teams=True)
     render("schuetzen.html", "schuetzen.html", plist=sorted(plist, key=lambda p: p["name"].lower()))
     render("rekorde.html", "rekorde.html", recsets=recsets, eternal={e["group"]: e for e in eternal_tables})
     render("wechsel.html", "wechsel.html", moves=sorted(moves, key=lambda mv: mv["season"], reverse=True),
