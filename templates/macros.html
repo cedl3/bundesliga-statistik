@@ -42,7 +42,7 @@
 </details>
 {% endmacro %}
 
-{% macro BADGES(bs) %}{% if bs %}<div class="badges">{% for b in bs %}{% if b.rec %}<a class="mbadge" href="{{ base }}liga/{{ b.rec.season }}-{{ b.rec.league }}.html#{{ b.rec.anchor }}" title="{{ b.tip }}">{{ b.label }}</a>{% else %}<span class="mbadge" title="{{ b.tip }}">{{ b.label }}</span>{% endif %}{% endfor %}</div>{% endif %}{% endmacro %}
+{% macro BADGES(bs) %}{% if bs %}<div class="badges">{% for b in bs %}{% if b.href %}<a class="mbadge" href="{{ base }}{{ b.href }}" title="{{ b.tip }}">{{ b.label }}</a>{% elif b.rec %}<a class="mbadge" href="{{ base }}liga/{{ b.rec.season }}-{{ b.rec.league }}.html#{{ b.rec.anchor }}" title="{{ b.tip }}">{{ b.label }}</a>{% else %}<span class="mbadge" title="{{ b.tip }}">{{ b.label }}</span>{% endif %}{% endfor %}</div>{% endif %}{% endmacro %}
 
 {% macro PCT(x) %}{% if x.n %}<span class="nw">{{ x.w }}:{{ x.l }} ({{ x.pct|de(0) }}&nbsp;%)</span>{% else %}<span class="muted">–</span>{% endif %}{% endmacro %}
 

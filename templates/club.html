@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% import "macros.html" as M with context %}
+{% block title %}Club {{ thr }}+{% endblock %}
+{% block content %}
+<h1>Club {{ thr }}+ <span class="muted">seit 2010/11</span></h1>
+<p class="lede">Alle {{ rows|length }} Schütz*innen mit mindestens einem Ergebnis ab {{ thr }} Ringen in der 1. oder 2. Bundesliga, sortiert nach Anzahl. {% if thr == 390 %}<a href="club-395.html">Zum Club 395+</a>{% else %}<a href="club-390.html">Zum Club 390+</a>{% endif %}</p>
+<section class="card"><table class="data club"><thead><tr><th class="num">#</th><th>Name</th><th class="num" title="Anzahl Ergebnisse ab {{ thr }}">Anzahl</th><th class="num">Bestes</th><th>Erstes {{ thr }}+</th></tr></thead><tbody>
+{% for r in rows %}<tr id="{{ r.pk }}"><td class="num muted">{{ loop.index }}</td><td>{{ M.P(r.pk) }}</td><td class="num strong">{{ r.n }}</td><td class="num">{{ r.best }}</td><td class="small">{{ M.R(r.first, M.seasonfmt(r.first.season) ~ ', ' ~ r.first.day ~ '. WK: ' ~ r.first.total) }}</td></tr>{% endfor %}
+</tbody></table></section>
+{% endblock %}

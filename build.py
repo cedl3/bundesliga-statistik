@@ -439,7 +439,8 @@ def person_badges(dl):
         for thr in (390, 395):
             if (r["total"] or 0) >= thr and thr not in first:
                 first[thr] = 1
-                out.append({"label": f"Erstes {thr}+", "tip": f"{_when(r)}: {r['total']} Ringe", "rec": r, "kind": "r"})
+                out.append({"label": f"Club {thr}+", "tip": f"Erstes {thr}+: {_when(r)}, {r['total']} Ringe",
+                            "href": f"club-{thr}.html#{r['pk']}", "kind": "r"})
         if r["win"]:
             cur += 1
             if cur == 1:
@@ -1149,6 +1150,14 @@ def main():
             views = sorted(views[1:], key=lambda v: v["tier"] != cur_tier) + views[:1]
         info = roster.get(slugify(" ".join(reversed([x.strip() for x in p["name"].split(",", 1)]))))
         render("schuetze.html", f"schuetze/{p['pk']}.html", p=p, views=views, info=info, cur_tier=cur_tier)
+    for thr in (390, 395):
+        rows = []
+        for p in plist:
+            hits = [r for r in p["duels"] if (r["total"] or 0) >= thr]
+            if hits:
+                rows.append({"pk": p["pk"], "n": len(hits), "first": hits[0], "best": max(r["total"] for r in hits)})
+        rows.sort(key=lambda r: (-r["n"], r["first"]["seq"]))
+        render("club.html", f"club-{thr}.html", thr=thr, rows=rows)
     render("schuetzen.html", "schuetzen.html", plist=sorted(plist, key=lambda p: p["name"].lower()))
     render("rekorde.html", "rekorde.html", recsets=recsets, eternal={e["group"]: e for e in eternal_tables})
     render("wechsel.html", "wechsel.html", moves=sorted(moves, key=lambda mv: mv["season"], reverse=True),

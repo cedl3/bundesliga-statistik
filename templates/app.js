@@ -209,6 +209,7 @@ const I18N = [
   ['Erster nach der Vorrunde', 'first after the regular season'],
   ['Saisons 1. BL', 'seasons 1st BL'],
   ['Erstes', 'First'],
+  ['Zum Club', 'To Club'], ['Bestes', 'Best'], ['Anzahl', 'Count'], ['sortiert nach', 'sorted by'],
   ['Bester Schnitt', 'Best average'],
   ['Alle Duelle', 'All duels'],
   ['Alle Ergebnisse', 'All results'],
