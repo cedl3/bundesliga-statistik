@@ -6,16 +6,16 @@
 {% for rec in recsets %}
 <div class="recset" data-id="{{ rec.id }}"{% if not loop.first %} hidden{% endif %}>
 <div class="grid2">
-<section class="card"><h2>{{ rec.avg_label }}</h2><p class="muted small">{{ rec.avg_note }}</p>
-<table class="data one"><thead><tr><th>#</th><th>Name</th><th class="num">Antritte</th><th class="num">Schnitt</th></tr></thead><tbody>
+<section class="card"><h2>{{ rec.avg_label }}</h2><p class="muted small">{{ rec.avg_note }} Antr. = Antritte, Ø = Schnitt.</p>
+<table class="data one"><thead><tr><th>#</th><th>Name</th><th class="num">Antr.</th><th class="num">Ø</th></tr></thead><tbody>
 {% for p in rec.avg %}<tr><td class="num muted">{{ loop.index }}</td><td>{{ M.P(p.pk) }}</td><td class="num">{{ p.avg_n }}</td><td class="num strong">{{ p.avg_v|de(2) }}</td></tr>{% endfor %}
 </tbody></table></section>
-<section class="card"><h2>Längste Siegesserien</h2><p class="muted small">Einzelduelle am Stück gewonnen, auch über Saisons hinweg.</p>
-<table class="data one"><thead><tr><th>Name</th><th class="num">Siege</th><th>Zeitraum</th></tr></thead><tbody>
+<section class="card"><h2>Längste Siegesserien</h2><p class="muted small">Einzelduelle bzw. Wettkämpfe am Stück gewonnen, auch über Saisons hinweg. Serie = Siege am Stück, Saisons = von bis (genaue Wettkämpfe im Tooltip).</p>
+<table class="data one"><thead><tr><th>Name</th><th class="num">Serie</th><th>Saisons</th></tr></thead><tbody>
 {% for p in rec.streak %}<tr><td>{{ M.P(p.pk) }}{{ M.RUN(p.streak_running) }}</td><td class="num strong">{{ p.streak }}</td><td class="small nowrap" title="{{ M.seasonfmt(p.streak_from.season) }} WK {{ p.streak_from.day }} bis {{ M.seasonfmt(p.streak_to.season) }} WK {{ p.streak_to.day }}">{{ M.R(p.streak_from, p.streak_from.season[2:4] ~ '/' ~ p.streak_from.season[5:]) }}{% if p.streak_to.season != p.streak_from.season %}–{{ M.R(p.streak_to, p.streak_to.season[2:4] ~ '/' ~ p.streak_to.season[5:]) }}{% endif %}</td></tr>{% endfor %}
 </tbody></table>
 <h3>Teams</h3>
-<table class="data one"><thead><tr><th>Verein</th><th class="num">Siege am Stück</th><th>Zeitraum</th></tr></thead><tbody>
+<table class="data one"><thead><tr><th>Verein</th><th class="num">Serie</th><th>Saisons</th></tr></thead><tbody>
 {% for t in rec.team_streak %}<tr><td>{{ M.T(t.tk) }}{{ M.RUN(t.running) }}</td><td class="num strong">{{ t.streak }}</td><td class="small nowrap" title="{{ M.seasonfmt(t['from'].season) }} WK {{ t['from'].day }} bis {{ M.seasonfmt(t.to.season) }} WK {{ t.to.day }}">{{ M.R(t['from'], t['from'].season[2:4] ~ '/' ~ t['from'].season[5:]) }}{% if t.to.season != t['from'].season %}–{{ M.R(t.to, t.to.season[2:4] ~ '/' ~ t.to.season[5:]) }}{% endif %}</td></tr>{% endfor %}
 </tbody></table></section>
 </div>
@@ -37,8 +37,8 @@
 </div>
 {% if rec.eternal %}<div class="grid2">
 {% for g in rec.eternal %}{% set et = eternal[g] %}
-<section class="card"><h2>Ewige Tabelle 1. Bundesliga {{ et.group }}</h2><p class="muted small">Summe der Team- und Einzelpunkte seit {{ M.seasonfmt(et.since) }}, seitdem es 12 Teams gibt. „Erster“ = Platz 1 nach der Vorrunde (abgeschlossene Saisons).</p>
-<table class="data"><thead><tr><th>#</th><th>Verein</th><th class="num">Saisons</th><th class="num">Teampkt.</th><th class="num">Einzelpkt.</th><th class="num">Erster</th></tr></thead><tbody>
+<section class="card"><h2>Ewige Tabelle 1. Bundesliga {{ et.group }}</h2><p class="muted small">Summe der Punkte seit {{ M.seasonfmt(et.since) }}, seitdem es 12 Teams gibt. S = Saisons, TP = Teampunkte, EP = Einzelpunkte, ★ = Platz 1 nach der Vorrunde (abgeschlossene Saisons).</p>
+<table class="data"><thead><tr><th>#</th><th>Verein</th><th class="num" title="Saisons">S</th><th class="num" title="Teampunkte">TP</th><th class="num" title="Einzelpunkte">EP</th><th class="num" title="Platz 1 nach der Vorrunde">★</th></tr></thead><tbody>
 {% for e in et.rows %}<tr><td class="num muted">{{ loop.index }}</td><td>{{ M.T(e.tk) }}</td><td class="num">{{ e.seasons }}</td><td class="num strong">{{ e.pts }}</td><td class="num">{{ e.ind }}</td><td class="num">{{ e.titles or '' }}</td></tr>{% endfor %}
 </tbody></table></section>
 {% endfor %}
