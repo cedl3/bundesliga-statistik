@@ -1,7 +1,7 @@
 {% extends "base.html" %}{% import "macros.html" as M with context %}
-{% block title %}Schützen{% endblock %}
+{% block title %}Schütz*innen{% endblock %}
 {% block content %}
-<h1>Schützen <span class="muted">({{ plist|length }})</span></h1>
+<h1>Schütz*innen <span class="muted">({{ plist|length }})</span></h1>
 <input class="search" type="search" placeholder="Name oder Verein suchen …" data-filter="#ts">
 <table class="data sortable" id="ts"><thead><tr><th>Name</th><th>Letzter Verein</th><th class="num">Duelle</th><th class="num">S:N</th><th class="num">Schnitt</th><th class="num">Best</th><th>Zeitraum</th></tr></thead><tbody>
 {% for p in plist %}<tr><td>{{ M.P(p.pk, p.name) }}</td><td class="small">{{ M.T(p.last_tk, p.last_team) }}</td><td class="num">{{ p.n }}</td><td class="num">{{ p.wins }}:{{ p.losses }}</td><td class="num">{{ p.avg|de(2) }}</td><td class="num">{{ p.best }}</td><td class="small muted">{{ p.first[:4] }}–{{ p.last[5:] }}</td></tr>{% endfor %}

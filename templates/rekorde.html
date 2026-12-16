@@ -4,21 +4,21 @@
 <h1>Rekorde und ewige Bestenlisten <span class="muted">seit 2010/11</span></h1>
 <div class="grid2">
 <section class="card"><h2>Bester Schnitt lifetime (1. BL)</h2><p class="muted small">Mindestens {{ MIN_DUELS_LIFE }} Duelle in der 1. Bundesliga.</p>
-<table class="data"><thead><tr><th>#</th><th>Schütze</th><th class="num">Duelle</th><th class="num">Schnitt</th></tr></thead><tbody>
+<table class="data"><thead><tr><th>#</th><th>Schütz*in</th><th class="num">Duelle</th><th class="num">Schnitt</th></tr></thead><tbody>
 {% for p in rec.avg %}<tr><td class="num muted">{{ loop.index }}</td><td>{{ M.P(p.pk) }} <span class="small">{{ M.T(p.last_tk, p.last_team) }}</span></td><td class="num">{{ p.tier1_n }}</td><td class="num strong">{{ p.tier1_avg|de(2) }}</td></tr>{% endfor %}
 </tbody></table></section>
 <section class="card"><h2>Längste Siegesserien</h2><p class="muted small">Einzelduelle am Stück gewonnen, auch über Saisons hinweg.</p>
-<table class="data"><thead><tr><th>Schütze</th><th class="num">Siege</th><th>Zeitraum</th></tr></thead><tbody>
+<table class="data"><thead><tr><th>Schütz*in</th><th class="num">Siege</th><th>Zeitraum</th></tr></thead><tbody>
 {% for p in rec.streak %}<tr><td>{{ M.P(p.pk) }}</td><td class="num strong">{{ p.streak }}</td><td class="small">{{ M.L(p.streak_from.season, p.streak_from.league, p.streak_from.season) }} WK {{ p.streak_from.day }} – {{ M.L(p.streak_to.season, p.streak_to.league, p.streak_to.season) }} WK {{ p.streak_to.day }}</td></tr>{% endfor %}
 </tbody></table>
-<h3>Mannschaften</h3>
+<h3>Teams</h3>
 <table class="data"><thead><tr><th>Verein</th><th class="num">Siege am Stück</th><th>Zeitraum</th></tr></thead><tbody>
 {% for t in rec.team_streak %}<tr><td>{{ M.T(t.tk) }}</td><td class="num strong">{{ t.streak }}</td><td class="small">{{ M.L(t['from'].season, t['from'].league, t['from'].season) }} WK {{ t['from'].day }} – {{ M.L(t.to.season, t.to.league, t.to.season) }} WK {{ t.to.day }}</td></tr>{% endfor %}
 </tbody></table></section>
 </div>
 <div class="grid2">
 <section class="card"><h2>Höchste Einzelergebnisse</h2>{% set rows = rec.results %}{% include "results_table.html" %}</section>
-<section class="card"><h2>Höchste Mannschaftsergebnisse</h2>
+<section class="card"><h2>Höchste Teamergebnisse</h2>
 <table class="data"><thead><tr><th class="num">Ringe</th><th>Verein</th><th>Saison</th></tr></thead><tbody>
 {% for r in rec.team_results %}<tr><td class="num strong">{{ r.total }}</td><td>{{ M.T(r.tk, r.team) }}</td><td class="small">{{ M.L(r.m.season, r.m.league, r.m.league_name ~ " " ~ M.seasonfmt(r.m.season)) }}, WK {{ r.m.day }}</td></tr>{% endfor %}
 </tbody></table></section>
@@ -28,10 +28,10 @@
 <section class="card"><h2>Meiste Siege</h2><table class="data"><tbody>{% for p in rec.wins %}<tr><td>{{ M.P(p.pk) }}</td><td class="num strong">{{ p.wins }}</td></tr>{% endfor %}</tbody></table></section>
 <section class="card"><h2>Meiste 390er</h2><table class="data"><tbody>{% for p in rec.n390 %}<tr><td>{{ M.P(p.pk) }}</td><td class="num strong">{{ p.n390 }}</td></tr>{% endfor %}</tbody></table></section>
 <section class="card"><h2>Beste Siegquote</h2><p class="muted small">Min. 50 Duelle</p><table class="data"><tbody>{% for p in rec.winpct %}<tr><td>{{ M.P(p.pk) }}</td><td class="num">{{ p.wins }}:{{ p.losses }}</td><td class="num strong">{{ p.winpct|de(1) }} %</td></tr>{% endfor %}</tbody></table></section>
-<section class="card"><h2>Stechkönige</h2><p class="muted small">Min. 5 Stechen</p><table class="data"><tbody>{% for p in rec.shootoff %}<tr><td>{{ M.P(p.pk) }}</td><td class="num strong">{{ p.so_w }}:{{ p.so_n - p.so_w }}</td></tr>{% endfor %}</tbody></table></section>
+<section class="card"><h2>Stechkönig*innen</h2><p class="muted small">Min. 5 Stechen</p><table class="data"><tbody>{% for p in rec.shootoff %}<tr><td>{{ M.P(p.pk) }}</td><td class="num strong">{{ p.so_w }}:{{ p.so_n - p.so_w }}</td></tr>{% endfor %}</tbody></table></section>
 </div>
-<section class="card"><h2>Ewige Tabelle 1. Bundesliga</h2><p class="muted small">Summe der Mannschafts- und Einzelpunkte aller Saisons seit 2010/11. „Erster“ = Platz 1 nach der Runde (abgeschlossene Saisons).</p>
-<table class="data"><thead><tr><th>#</th><th>Verein</th><th class="num">Saisons</th><th class="num">Mannschaftspkt.</th><th class="num">Einzelpkt.</th><th class="num">Erster</th></tr></thead><tbody>
+<section class="card"><h2>Ewige Tabelle 1. Bundesliga</h2><p class="muted small">Summe der Team- und Einzelpunkte aller Saisons seit 2010/11. „Erster“ = Platz 1 nach der Runde (abgeschlossene Saisons).</p>
+<table class="data"><thead><tr><th>#</th><th>Verein</th><th class="num">Saisons</th><th class="num">Teampkt.</th><th class="num">Einzelpkt.</th><th class="num">Erster</th></tr></thead><tbody>
 {% for e in rec.eternal %}<tr><td class="num muted">{{ loop.index }}</td><td>{{ M.T(e.tk) }}</td><td class="num">{{ e.seasons }}</td><td class="num strong">{{ e.pts }}</td><td class="num">{{ e.ind }}</td><td class="num">{{ e.titles or '' }}</td></tr>{% endfor %}
 </tbody></table></section>
 {% endblock %}

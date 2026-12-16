@@ -7,7 +7,7 @@
 <div class="shbody">
 <p class="small">{{ M.P(x.pk, 'Zum Profil') }}</p>
 {% if x.vs %}
-<table class="data small"><thead><tr><th>Saison</th><th>WK</th><th class="num">Ringe</th><th></th><th class="num">Gegner</th><th>Gegner</th></tr></thead><tbody>
+<table class="data small"><thead><tr><th>Saison</th><th>WK</th><th class="num">Ringe</th><th></th><th class="num">Gegner*in</th><th>Gegner*in</th></tr></thead><tbody>
 {% for r in x.vs %}<tr><td>{{ M.L(r.season, r.league, r.season) }}</td><td>{{ r.day }}.</td><td class="num strong">{{ r.total }}{% if r.shootoff is not none %}<sup>{{ r.shootoff }}</sup>{% endif %}</td>
 <td class="num"><span class="res {{ 'w' if r.win else 'l' }}">{{ 'S' if r.win else 'N' }}</span></td><td class="num">{{ r.opp_total }}{% if r.opp_shootoff is not none %}<sup>{{ r.opp_shootoff }}</sup>{% endif %}</td>
 <td>{% if r.opk %}{{ M.P(r.opk, r.opp) }}{% endif %}{% if r.tk != x.tk %}<span class="muted small"> · damals für {{ r.team }}</span>{% endif %}</td></tr>{% endfor %}
@@ -46,24 +46,24 @@
   <table class="data versus h2h"><tbody>
     <tr><td class="num strong">{{ it.A.wins }}</td><td class="center muted">Siege ({{ it.h2h|length }} Begegnungen)</td><td class="strong">{{ it.B.wins }}</td></tr>
     <tr><td class="num">{{ it.A.ind }}</td><td class="center muted">Einzelpunkte</td><td>{{ it.B.ind }}</td></tr>
-    <tr><td class="num">{{ it.A.avg|de(1) }}</td><td class="center muted">Ø Mannschaftsergebnis</td><td>{{ it.B.avg|de(1) }}</td></tr>
-    <tr><td class="num">{{ it.A.best or '–' }}</td><td class="center muted">Höchstes Mannschaftsergebnis</td><td>{{ it.B.best or '–' }}</td></tr>
+    <tr><td class="num">{{ it.A.avg|de(1) }}</td><td class="center muted">Ø Teamergebnis</td><td>{{ it.B.avg|de(1) }}</td></tr>
+    <tr><td class="num">{{ it.A.best or '–' }}</td><td class="center muted">Höchstes Teamergebnis</td><td>{{ it.B.best or '–' }}</td></tr>
   </tbody></table>
   <details class="sub"><summary>Frühere Partien ({{ it.h2h|length }})</summary>
     {% for x in it.h2h %}<div class="daylabel muted small">{{ M.seasonfmt(x.season) }} · {{ x.league_name }} · {{ x.day }}. WK{% if x.date %} · {{ x.date|date }}{% endif %}</div>{{ M.match(x, x.season) }}{% endfor %}
   </details>
-  {% else %}<p class="small muted">Die beiden Mannschaften sind seit 2010/11 noch nicht aufeinandergetroffen.</p>{% endif %}
+  {% else %}<p class="small muted">Die beiden Teams sind seit 2010/11 noch nicht aufeinandergetroffen.</p>{% endif %}
 
-  <h4>Schützen gegen den heutigen Gegner</h4>
-  <p class="small muted">Die Aufstellungen wechseln, darum steht hier pro Schütze jedes Einzelduell gegen diesen Verein, egal gegen wen und für welchen Verein er damals geschossen hat.</p>
+  <h4>Schütz*innen gegen den heutigen Gegner</h4>
+  <p class="small muted">Die Aufstellungen wechseln, darum steht hier pro Schütz*in jedes Einzelduell gegen diesen Verein, egal gegen wen und für welchen Verein damals geschossen wurde.</p>
   <div class="pvgrid">
-    <div>{% for x in it.shA %}{{ shooter_vs(x, m.away) }}{% else %}<p class="small muted">Keine Schützen in dieser Saison.</p>{% endfor %}</div>
-    <div>{% for x in it.shB %}{{ shooter_vs(x, m.home) }}{% else %}<p class="small muted">Keine Schützen in dieser Saison.</p>{% endfor %}</div>
+    <div>{% for x in it.shA %}{{ shooter_vs(x, m.away) }}{% else %}<p class="small muted">Keine Schütz*innen in dieser Saison.</p>{% endfor %}</div>
+    <div>{% for x in it.shB %}{{ shooter_vs(x, m.home) }}{% else %}<p class="small muted">Keine Schütz*innen in dieser Saison.</p>{% endfor %}</div>
   </div>
 
   {% if it.pairs %}
-  <details class="sub"><summary>Direkte Duelle zwischen den aktuellen Schützen ({{ it.pairs|length }} Paarungen)</summary>
-  <p class="small muted">Alle Einzelduelle zwischen Schützen beider Kader seit 2010/11, auch für frühere Vereine.</p>
+  <details class="sub"><summary>Direkte Duelle zwischen den aktuellen Schütz*innen ({{ it.pairs|length }} Paarungen)</summary>
+  <p class="small muted">Alle Einzelduelle zwischen Schütz*innen beider Kader seit 2010/11, auch für frühere Vereine.</p>
   {% for p in it.pairs %}
   <details class="sh"><summary><span>{{ persons[p.a].name }} <span class="muted">gegen</span> {{ persons[p.b].name }}</span><span class="small muted">{{ p.n }} Duell{{ "e" if p.n != 1 }}</span><span class="small strong">{{ p.w }}:{{ p.n - p.w }}</span></summary>
   <div class="shbody"><table class="data small"><tbody>

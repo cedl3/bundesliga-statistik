@@ -33,12 +33,17 @@ def person_key(name):
     return slugify(n)
 
 
+_ALIAS_FILE = Path(__file__).resolve().parent / "data" / "vereine_alias.json"
+TEAM_ALIAS = json.loads(_ALIAS_FILE.read_text(encoding="utf-8"))["alias"] if _ALIAS_FILE.exists() else {}
+
+
 def team_key(name):
     n = name.lower()
-    n = re.sub(r"\bv\.\s*", "von ", n)
     n = re.sub(r"\be\.\s*v\.?", "", n)
+    n = re.sub(r"\bv\.\s*", "von ", n)
     n = n.replace("-", " ")
-    return slugify(n)
+    k = slugify(n)
+    return TEAM_ALIAS.get(k, k)
 
 
 def de(x, nd=1):

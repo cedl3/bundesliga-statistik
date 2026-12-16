@@ -16,7 +16,7 @@
 {% for lt in leagues if lt.tier == 1 and upcoming[lt.slug] %}
 <section class="card">
 <h2>Anstehende Wettkämpfe · {{ M.L(lt.season, lt.slug, lt.name) }}</h2>
-<p class="small muted">Begegnung anklicken für Vorschau, direkten Vergleich und Bilanz der Schützen.</p>
+<p class="small muted">Begegnung anklicken für Vorschau, direkten Vergleich und Bilanz der Schütz*innen.</p>
 {% set days = upcoming[lt.slug] %}{% include "upcoming.html" %}
 </section>
 {% endfor %}
@@ -34,7 +34,7 @@
 <section class="card">
 <h2>Bester Schnitt (1. BL)</h2>
 <p class="muted small">Mindestens {{ MIN_DUELS_SEASON }} Duelle.</p>
-<table class="data"><thead><tr><th>#</th><th>Schütze</th><th>Verein</th><th class="num">Duelle</th><th class="num">S:N</th><th class="num">Schnitt</th></tr></thead><tbody>
+<table class="data"><thead><tr><th>#</th><th>Schütz*in</th><th>Verein</th><th class="num">Duelle</th><th class="num">S:N</th><th class="num">Schnitt</th></tr></thead><tbody>
 {% for r in summary.top_avg[:10] %}<tr><td class="num muted">{{ loop.index }}</td><td>{{ M.P(r.pk) }}</td><td>{{ M.T(r.tk, r.team) }}</td><td class="num">{{ r.n }}</td><td class="num">{{ r.wins }}:{{ r.losses }}</td><td class="num strong">{{ r.avg|de(2) }}</td></tr>{% endfor %}
 </tbody></table>
 </section>
