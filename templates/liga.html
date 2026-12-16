@@ -4,6 +4,7 @@
 <p class="crumbs"><a href="{{ base }}saison/{{ lt.season }}.html">Saison {{ M.seasonfmt(lt.season) }}</a></p>
 <h1>{{ lt.name }} <span class="muted">{{ M.seasonfmt(lt.season) }}</span></h1>
 <section class="card"><h2>Tabelle</h2>{{ M.table(lt) }}</section>
+{% if upcoming %}<section class="card"><h2>Anstehende Wettkämpfe</h2><p class="small muted">Begegnung anklicken für Vorschau, direkten Vergleich und Bilanz der Schützen.</p>{% set days = upcoming %}{% include "upcoming.html" %}</section>{% endif %}
 {% if hist %}<section class="card"><h2>Ergebnisverteilung</h2>{{ hist|safe }}</section>{% endif %}
 
 {% for d in lt.matchdays %}

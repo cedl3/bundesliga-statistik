@@ -51,3 +51,22 @@ main a{text-decoration:underline;text-decoration-color:color-mix(in srgb,current
 main a:hover{text-decoration-color:currentColor;color:var(--accent)}
 .pills a{text-decoration:none}
 table.data.standings th{white-space:normal;vertical-align:bottom}
+/* Vorschau anstehender Wettkämpfe */
+h3.upday{margin:18px 0 6px;font-size:15px}
+details.preview{border:1px solid var(--line);border-radius:8px;margin:0 0 8px;background:var(--surface)}
+details.preview>summary{list-style:none;display:grid;grid-template-columns:52px 1fr auto 1fr 14px;gap:12px;align-items:center;padding:10px 12px;cursor:pointer}
+details.preview>summary::-webkit-details-marker{display:none}
+details.preview>summary .vs{color:var(--text2);font-size:12px}
+details.preview[open]>summary{border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--text) 3%,transparent)}
+details.preview>summary:after,details.sub>summary:after,details.sh>summary:after{content:"▾";color:var(--text2);margin-left:6px}
+.pv{padding:12px 14px}.pv h4{margin:16px 0 6px;font-size:14px}.pv h4:first-child{margin-top:0}
+.pvgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}.pvcol.right{text-align:right}
+.form .res{margin-right:3px}.pvcol.right .form{direction:rtl}.pvcol.right .form .small{direction:ltr}
+table.h2h td{width:33%}table.h2h td.center{text-align:center}
+details.sub{margin:8px 0}details.sub>summary{cursor:pointer;font-weight:600;font-size:14px;padding:6px 0;list-style:none}
+details.sh{border-bottom:1px solid var(--line)}details.sh>summary{list-style:none;display:grid;grid-template-columns:1fr 104px 170px 14px;gap:4px 10px;align-items:baseline;padding:6px 2px;cursor:pointer}
+details.sh>summary>span:nth-child(3){text-align:right}
+details.sh>summary::-webkit-details-marker,details.sub>summary::-webkit-details-marker{display:none}
+details.sh>summary:hover{background:color-mix(in srgb,var(--text) 4%,transparent)}
+.shbody{padding:2px 4px 10px}
+@media (max-width:640px){.pvgrid{grid-template-columns:1fr}.pvcol.right{text-align:left}.pvcol.right .form{direction:ltr}details.preview>summary{grid-template-columns:40px 1fr auto 1fr 12px;gap:6px}details.sh>summary{grid-template-columns:1fr auto 12px}details.sh>summary>span:nth-child(2){display:none}}

@@ -13,6 +13,14 @@
 {% endfor %}
 </div>
 
+{% for lt in leagues if lt.tier == 1 and upcoming[lt.slug] %}
+<section class="card">
+<h2>Anstehende Wettkämpfe · {{ M.L(lt.season, lt.slug, lt.name) }}</h2>
+<p class="small muted">Begegnung anklicken für Vorschau, direkten Vergleich und Bilanz der Schützen.</p>
+{% set days = upcoming[lt.slug] %}{% include "upcoming.html" %}
+</section>
+{% endfor %}
+
 <section class="card">
 <h2>Nord gegen Süd <span class="muted">· Saison {{ M.seasonfmt(current) }}</span></h2>
 {% include "nordsued.html" %}
