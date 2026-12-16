@@ -54,8 +54,7 @@
   </details>
   {% else %}<p class="small muted">Die beiden Teams sind seit 2010/11 noch nicht aufeinandergetroffen.</p>{% endif %}
 
-  <h4>Schütz*innen gegen den heutigen Gegner</h4>
-  <p class="small muted">Die Aufstellungen wechseln, darum steht hier pro Schütz*in jedes Einzelduell gegen diesen Verein, egal gegen wen und für welchen Verein damals geschossen wurde.</p>
+  <h4>Vergangene Duelle im direkten Vergleich</h4>
   <div class="pvgrid">
     <div>{% for x in it.shA %}{{ shooter_vs(x, m.away) }}{% else %}<p class="small muted">Keine Schütz*innen in dieser Saison.</p>{% endfor %}</div>
     <div>{% for x in it.shB %}{{ shooter_vs(x, m.home) }}{% else %}<p class="small muted">Keine Schütz*innen in dieser Saison.</p>{% endfor %}</div>
