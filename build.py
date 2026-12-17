@@ -436,9 +436,9 @@ def person_badges(dl):
         n += 1
         w += r["win"]
         if n in (50, 100, 150, 200, 250, 300):
-            out.append({"label": f"{n} Antritte", "tip": _when(r), "rec": r, "kind": "n"})
+            out.append({"label": f"{n} Antritte", "tip": _when(r), "kind": "n"})
         if r["win"] and w in (50, 100, 150, 200):
-            out.append({"label": f"{w} Siege", "tip": _when(r), "rec": r, "kind": "w"})
+            out.append({"label": f"{w} Siege", "tip": _when(r), "kind": "w"})
         for thr in (390, 395):
             if (r["total"] or 0) >= thr and thr not in first:
                 first[thr] = 1
@@ -483,9 +483,9 @@ def team_badges(tk, matches, history, current):
         won = (sd[1] or 0) > (sd[2] or 0)
         w += won
         if n in (50, 100, 150, 200, 250):
-            best["n"] = {"label": f"{n} Wettkämpfe", "tip": _when(m), "rec": m}
+            best["n"] = {"label": f"{n} Wettkämpfe", "tip": _when(m)}
         if won and w in (25, 50, 100, 150, 200):
-            best["w"] = {"label": f"{w} Siege", "tip": _when(m), "rec": m}
+            best["w"] = {"label": f"{w} Siege", "tip": _when(m)}
         for thr in (1900, 1925, 1950):
             if (sd[0] or 0) >= thr and f"r{thr}" not in best:
                 best[f"r{thr}"] = {"label": f"Club {thr}+", "tip": f"Erstes {thr}+: {_when(m)}, {sd[0]} Ringe",
