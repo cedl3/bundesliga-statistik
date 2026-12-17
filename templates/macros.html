@@ -50,6 +50,8 @@
 <table class="data"><thead><tr><th></th><th class="num">{{ what }}</th><th class="num">Bilanz</th><th class="num">Schnitt</th></tr></thead><tbody>
 <tr><td>Heim <span class="muted small">(Verein ist Ausrichter)</span></td><td class="num">{{ ha.H.n }}</td><td class="num">{{ PCT(ha.H) }}</td><td class="num strong">{{ ha.H.avg|de(1) if ha.H.avg else '–' }}</td></tr>
 <tr><td>Auswärts</td><td class="num">{{ ha.A.n }}</td><td class="num">{{ PCT(ha.A) }}</td><td class="num strong">{{ ha.A.avg|de(1) if ha.A.avg else '–' }}</td></tr>
+<tr class="sub"><td>gegen Ausrichter</td><td class="num">{{ ha.AH.n }}</td><td class="num">{{ PCT(ha.AH) }}</td><td class="num">{{ ha.AH.avg|de(1) if ha.AH.avg else '–' }}</td></tr>
+<tr class="sub"><td>gegen andere Gäste</td><td class="num">{{ ha.AO.n }}</td><td class="num">{{ PCT(ha.AO) }}</td><td class="num">{{ ha.AO.avg|de(1) if ha.AO.avg else '–' }}</td></tr>
 </tbody></table>
 {% if ha.missing %}<p class="small warn">Nicht enthalten, weil für diese Saisons keine Angabe zum Ausrichter vorliegt: {% for s, lg in ha.missing %}<b>{{ seasonfmt(s) }}</b> ({{ lg }}){% if not loop.last %}, {% endif %}{% endfor %}.</p>{% endif %}
 {% endmacro %}

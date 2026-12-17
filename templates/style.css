@@ -132,3 +132,4 @@ details.match>summary .team,details.preview>summary .team{min-width:0;hyphens:au
 .tsel button{font:inherit;font-size:13px;font-weight:600;padding:6px 14px;border:0;border-right:1px solid var(--line);background:transparent;color:var(--text2);cursor:pointer}
 .tsel button:last-child{border-right:0}.tsel button.on{background:var(--text);color:var(--surface)}
 table.club tr:target td{background:color-mix(in srgb,var(--c-sued) 22%,transparent)}table.club tr{scroll-margin-top:90px}
+table.data tr.sub td:first-child{padding-left:22px;color:var(--text2)}table.data tr.sub td{font-size:13px}

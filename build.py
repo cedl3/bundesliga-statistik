@@ -247,6 +247,7 @@ def build_model(seasons):
                                 "shootoff": me["shootoff"], "opp_shootoff": op["shootoff"],
                                 "series": me["series"], "home": side == "home",
                                 "ha": None if hs is None else ("H" if hs == side else "A"),
+                                "vh": hs == other,
                                 "anchor": m["anchor"],
                             })
     return duels, matches, team_names, roster, league_tables, foreign
@@ -413,6 +414,8 @@ def ha_split(dl, label):
     """Heim/Auswärts-Bilanz und Saisons ohne Ausrichter-Angabe."""
     missing = sorted({(r["season"], label(r)) for r in dl if r["ha"] is None})
     return {"H": mini([r for r in dl if r["ha"] == "H"]), "A": mini([r for r in dl if r["ha"] == "A"]),
+            "AH": mini([r for r in dl if r["ha"] == "A" and r["vh"]]),
+            "AO": mini([r for r in dl if r["ha"] == "A" and not r["vh"]]),
             "missing": missing}
 
 
@@ -856,7 +859,10 @@ def main():
                 miss.add((m["season"], m["league_name"]))
                 continue
             tot, pts, opts = team_side_raw(m, tk)
-            hm["H" if m["hs"] == side else "A"].append({"win": (pts or 0) > (opts or 0), "total": tot})
+            hm["H" if m["hs"] == side else "A"].append({"win": (pts or 0) > (opts or 0), "total": tot,
+                                                       "vh": m["hs"] not in (side, "neutral")})
+        hm["AH"] = [x for x in hm["A"] if x["vh"]]
+        hm["AO"] = [x for x in hm["A"] if not x["vh"]]
         v["ha"] = {k: {**mini([{"win": x["win"], "total": None} for x in vv]),
                        "avg": (lambda tt: sum(tt) / len(tt) if tt else None)(
                            [x["total"] for x in vv if x["total"] and x["total"] >= 5 * MIN_VALID])}
@@ -917,7 +923,10 @@ def main():
                 miss.add((m["season"], m["league_name"]))
                 continue
             tot, pts, opts = team_side_raw(m, tk)
-            hm["H" if m["hs"] == side else "A"].append({"win": (pts or 0) > (opts or 0), "total": tot})
+            hm["H" if m["hs"] == side else "A"].append({"win": (pts or 0) > (opts or 0), "total": tot,
+                                                       "vh": m["hs"] not in (side, "neutral")})
+        hm["AH"] = [x for x in hm["A"] if x["vh"]]
+        hm["AO"] = [x for x in hm["A"] if not x["vh"]]
         t["ha"] = {k: {**mini([{"win": x["win"], "total": None} for x in v]),
                        "avg": (lambda tt: sum(tt) / len(tt) if tt else None)(
                            [x["total"] for x in v if x["total"] and x["total"] >= 5 * MIN_VALID])}

@@ -102,6 +102,7 @@ window.addEventListener('hashchange', openAnchor);
 openAnchor();
 // Sprachumschalter Deutsch/Englisch: übersetzt feste Texte im Browser, Namen bleiben unverändert
 const I18N = [
+  ['gegen Ausrichter', 'vs. host'], ['gegen andere Gäste', 'vs. other guests'],
   ['nur 1. BL', '1st BL only'], ['nur 2. BL', '2nd BL only'],
   // ganze Sätze und lange Wendungen zuerst
   ['Tabellen, Ergebnisse und Statistiken der DSB-Bundesliga.', 'Tables, results and statistics of the DSB Bundesliga.'],
