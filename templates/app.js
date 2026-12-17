@@ -102,6 +102,32 @@ window.addEventListener('hashchange', openAnchor);
 openAnchor();
 // Sprachumschalter Deutsch/Englisch: übersetzt feste Texte im Browser, Namen bleiben unverändert
 const I18N = [
+  ['Rückblick Wettkampfwochenende', 'Competition weekend review'],
+  ['Zum ganzen Rückblick mit Überraschungen, Stechen und allen Bestleistungen', 'Full review with upsets, shoot-offs and all personal bests'],
+  ['Tabellenspitze nach dem Wochenende', 'Leaders after the weekend'],
+  ['Bester Schnitt des Wochenendes', 'Best average of the weekend'],
+  ['Mindestens 2 Antritte, alle Ligen.', 'At least 2 appearances, all leagues.'],
+  ['An diesem Wochenende hatte niemand 2 Antritte.', 'Nobody had 2 appearances this weekend.'],
+  ['Top-Einzelergebnisse', 'Top individual results'],
+  ['Größte Überraschungen', 'Biggest upsets'],
+  ['Teams: Sieg gegen ein Team, das vor dem Wettkampf mindestens 3 Plätze besser stand.', 'Teams: win against a team ranked at least 3 places higher before the match.'],
+  ['Duelle: Sieg mit dem größten Rückstand im ewigen Schnitt vor dem Duell (beide mindestens 5 Antritte).', 'Duels: wins with the largest career-average deficit before the duel (both at least 5 appearances).'],
+  ['Keine Überraschungen, die Favorit*innen haben gewonnen.', 'No upsets, the favourites won.'],
+  ['Neue persönliche Bestleistungen', 'New personal bests'],
+  ['Besser als jedes frühere Ergebnis, mindestens 5 Antritte zuvor.', 'Better than every earlier result, at least 5 previous appearances.'],
+  ['Kein Duell ging ins Stechen.', 'No duel went to a shoot-off.'],
+  ['Erster Bundesliga-Antritt', 'Bundesliga debut'],
+  ['Ohne Datum in den Daten und deshalb hier nicht enthalten', 'No date in the data, therefore not included'],
+  ['Tabellenplatz nach jedem Wettkampftag', 'Table position after each matchday'],
+  ['Linie oder Punkt antippen für Details', 'Tap a line or point for details'],
+  ['Saisonverlauf', 'Season progression'],
+  ['Name oder Verein suchen', 'Search name or club'],
+  ['Wettkampfwochenende wählen', 'Choose competition weekend'],
+  ['Vorheriges Wettkampfwochenende', 'Previous competition weekend'], ['Nächstes Wettkampfwochenende', 'Next competition weekend'],
+  ['← zurück', '← back'], ['weiter →', 'next →'],
+  ['Topergebnis', 'Top result'], ['Rückblick', 'Review'], ['Keine.', 'None.'],
+  ['Freitag', 'Friday'], ['Samstag', 'Saturday'], ['Sonntag', 'Sunday'], ['Montag', 'Monday'], ['Dienstag', 'Tuesday'], ['Mittwoch', 'Wednesday'], ['Donnerstag', 'Thursday'],
+  ['Duelle, Ø', 'duels, Ø'], ['Ringe.', 'rings.'], ['früher', 'formerly'], ['Platz', 'Place'],
   ['gegen Ausrichter', 'vs. host'], ['gegen andere Gäste', 'vs. other guests'],
   ['nur 1. BL', '1st BL only'], ['nur 2. BL', '2nd BL only'],
   // ganze Sätze und lange Wendungen zuerst
@@ -308,3 +334,57 @@ document.querySelectorAll('.tsel').forEach(g => g.addEventListener('click', e =>
   document.querySelectorAll('.tview').forEach(v => v.hidden = v.dataset.v !== b.dataset.v);
   document.querySelectorAll('.tonly').forEach(v => v.hidden = !v.dataset.vs.split(' ').includes(b.dataset.v));
 }));
+
+// Rückblick: Auswahl des Wettkampfwochenendes
+document.querySelectorAll('select.rbsel').forEach(sel => sel.addEventListener('change', () => { location.href = sel.value; }));
+// Saisonverlauf: Linie antippen hebt sie hervor (Mobilgeräte ohne Hover)
+document.querySelectorAll('svg.bump').forEach(svg => svg.addEventListener('click', e => {
+  const g = e.target.closest('g.bl'); if (!g) return;
+  const on = !g.classList.contains('pick');
+  svg.querySelectorAll('g.bl').forEach(x => x.classList.remove('pick'));
+  if (on) { g.classList.add('pick'); g.parentNode.appendChild(g); }
+  svg.classList.toggle('picking', on);
+}));
+// Suche mit Autovervollständigung (Personen und Vereine)
+document.querySelectorAll('.gsearch').forEach(box => {
+  const inp = box.querySelector('input'), list = box.querySelector('.gs-list'), base = inp.dataset.base;
+  let loaded = false, sel = -1, hits = [];
+  const load = () => { if (loaded) return; loaded = true; const sc = document.createElement('script'); sc.src = base + 'search.js'; sc.onload = () => run(); document.head.appendChild(sc); };
+  const norm = s => s.toLowerCase().replace(/ß/g, 'ss').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' ');
+  const alt = s => s.replace(/ae/g, 'a').replace(/oe/g, 'o').replace(/ue/g, 'u');
+  const esc = s => s.replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  const show = () => {
+    list.innerHTML = hits.map((h, i) => `<li${i === sel ? ' class="on"' : ''}><a href="${base}${h[1]}"><span class="gs-n">${esc(h[0])}</span><span class="gs-s">${h[2] ? '<i>Verein</i> ' : ''}${esc(h[3])}</span></a></li>`).join('')
+      || (inp.value.trim() ? '<li class="gs-none">Nichts gefunden</li>' : '');
+    list.hidden = !list.innerHTML;
+    if (LANG === 'en') applyLang('en');
+  };
+  const run = () => {
+    if (!window.SEARCH) return;
+    const toks = norm(inp.value).split(' ').filter(Boolean);
+    if (!toks.length) { hits = []; sel = -1; show(); return; }
+    const res = [];
+    for (const it of window.SEARCH) {
+      if (!it._w) { it._w = it[4].split(' ').filter(Boolean); it._a = it._w.map(alt); }
+      let ok = true, exact = 0;
+      for (const t of toks) {
+        const ta = alt(t);
+        const i = it._w.findIndex(w => w.startsWith(t)), j = it._a.findIndex(w => w.startsWith(ta));
+        if (i < 0 && j < 0) { ok = false; break; }
+        if (it._w[i] === t) exact++;
+      }
+      if (ok) res.push([exact, it]);
+    }
+    res.sort((a, b) => b[0] - a[0] || b[1][5] - a[1][5]);
+    hits = res.slice(0, 10).map(r => r[1]); sel = hits.length ? 0 : -1; show();
+  };
+  inp.addEventListener('focus', load);
+  inp.addEventListener('input', () => { load(); run(); });
+  inp.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (hits.length) { sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + hits.length) % hits.length; show(); } }
+    else if (e.key === 'Enter' && hits[sel]) { location.href = base + hits[sel][1]; }
+    else if (e.key === 'Escape') { list.hidden = true; inp.blur(); }
+  });
+  document.addEventListener('click', e => { if (!box.contains(e.target)) list.hidden = true; });
+  inp.addEventListener('focus', () => { if (hits.length) list.hidden = false; });
+});

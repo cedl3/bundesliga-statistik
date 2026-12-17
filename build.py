@@ -11,6 +11,8 @@ import unicodedata
 from collections import defaultdict
 from pathlib import Path
 
+from html import escape
+
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 ROOT = Path(__file__).resolve().parent
@@ -45,6 +47,7 @@ if _PALIAS_FILE.exists():
         for _n in _g:
             PERSON_ALIAS[_raw_person_key(_n)] = _raw_person_key(_g[0])
     PERSON_DISPLAY = set(_pa.get("anzeigen", []))
+TEAM_ALL_NAMES = {}  # Vereinsschlüssel -> alle je genutzten Namen (für die Suche)
 FOREIGN = {}  # (saison, person_key) -> A/EU/AS, wird in main() gefüllt
 PLACEHOLDER_NAMES = {"-", "–", "angetreten", "nicht angetreten"}
 
@@ -141,6 +144,7 @@ def load():
                 for m in d["matches"]:
                     for side in ("home", "away"):
                         latest[team_key(m[side])] = m[side]
+                        TEAM_ALL_NAMES.setdefault(team_key(m[side]), set()).add(m[side])
             for r in lg.get("table") or []:
                 latest.setdefault(team_key(r["team"]), r["team"])
     for sd in seasons:
@@ -290,6 +294,7 @@ def make_person(pk, dl, seasons_list):
     st["pk"] = pk
     fixed = [n for n in names if n in PERSON_DISPLAY]
     st["name"] = fixed[0] if fixed else max(names, key=lambda n: (names[n][1], names[n][0]))
+    st["alt_names"] = sorted(n for n in names if n != st["name"])
     st["teams"] = list(dict.fromkeys(r["team"] for r in reversed(dl)))
     st["team_keys"] = list(dict.fromkeys(r["tk"] for r in reversed(dl)))
     st["last_team"] = dl[-1]["team"]
@@ -813,6 +818,202 @@ def preview(m, matches, duels, teams_by_key, current, table_by_key):
 
 
 # ---------------------------------------------------------------- Rendern
+# ---------------------------------------------------------------- Saisonverlauf
+def rank_progress(lt):
+    """Tabellenplatz jedes Vereins nach jedem ausgetragenen Wettkampftag. -> (tage, {tk: [platz|None]}, {tk: [punkte]})"""
+    days = [d for d in lt["matchdays"] if any(m["played"] for m in d["matches"])]
+    keys = [r["key"] for r in lt["table"]]
+    ranks = {k: [] for k in keys}
+    pts = {k: [] for k in keys}
+    for i in range(len(days)):
+        tab = compute_table({"matchdays": lt["matchdays"][:lt["matchdays"].index(days[i]) + 1]})
+        if i == len(days) - 1:  # letzter Stand = angezeigte Tabelle (Live-Tabelle hat Vorrang)
+            tab = lt["table"]
+        by = {team_key(r["team"]): r for r in tab}
+        for k in keys:
+            r = by.get(k)
+            ranks[k].append(r["rank"] if r and r["n"] else None)
+            pts[k].append(f'{r["pts"][0]}:{r["pts"][1]}' if r else "")
+    return [d["day"] for d in days], ranks, pts
+
+
+def rank_chart(lt, hl=None, width=720):
+    """Saisonverlauf als Platzierungsdiagramm. hl: Vereinsschlüssel, der hervorgehoben wird."""
+    days, ranks, pts = rank_progress(lt)
+    if len(days) < 2:
+        return ""
+    n = len(ranks)
+    names = {r["key"]: r["team"] for r in lt["table"]}
+    short = lambda s: s if len(s) <= 26 else s[:25] + "…"  # noqa: E731
+    L, R, T, B = 34, 200, 14, 30
+    rowh = 26
+    H = rowh * (n - 1)
+    height = T + H + B
+    W = width - L - R
+    x = lambda i: L + W * i / (len(days) - 1)  # noqa: E731
+    y = lambda rk: T + rowh * (rk - 1)  # noqa: E731
+    out = [f'<svg class="chart bump{" hl" if hl else ""}" viewBox="0 0 {width} {height}" role="img" '
+           f'aria-label="Tabellenplatz nach jedem Wettkampftag" style="max-height:{height}px">']
+    for rk in range(1, n + 1):
+        out.append(f'<line class="grid" x1="{L}" x2="{L + W}" y1="{y(rk)}" y2="{y(rk)}"/>'
+                   f'<text class="axis" x="{L - 8}" y="{y(rk) + 4}" text-anchor="end">{rk}.</text>')
+    for i, d in enumerate(days):
+        out.append(f'<text class="axis" x="{x(i):.1f}" y="{height - 8}" text-anchor="middle">{d}. WK</text>')
+    order = sorted(ranks, key=lambda k: (k == hl, -(ranks[k][-1] or 99)))  # Hervorgehobenes zuletzt (oben)
+    for k in order:
+        rs = ranks[k]
+        pts_xy = [(x(i), y(r)) for i, r in enumerate(rs) if r]
+        cls = "bl on" if k == hl else "bl"
+        pl = " ".join(f"{a:.1f},{b:.1f}" for a, b in pts_xy)
+        out.append(f'<g class="{cls}"><polyline class="hl" points="{pl}"/><polyline points="{pl}"/>')
+        for i, r in enumerate(rs):
+            if r:
+                out.append(f'<circle cx="{x(i):.1f}" cy="{y(r):.1f}" r="4" '
+                           f'data-tip="{names[k]} · {days[i]}. WK: Platz {r} ({pts[k][i]} Punkte)"/>')
+        last = rs[-1] or next(r for r in reversed(rs) if r)
+        out.append(f'<text class="endlab" x="{x(len(days) - 1) + 10:.1f}" y="{y(last) + 4}">{escape(short(names[k]))}</text></g>')
+    out.append("</svg>")
+    return "".join(out)
+
+
+# ---------------------------------------------------------------- Rückblick Wettkampfwochenende
+WEEKDAYS = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"]
+
+
+def weekend_reviews(duels, matches, league_tables, persons):
+    """Je Saison die Wettkampfwochenenden (Fr bis Mo = ein Wochenende), aufgeteilt nach Kalendertag."""
+    import datetime as dt
+    # Vorwerte je Person: ewiger Schnitt, Antritte und Bestleistung vor dem jeweiligen Duell
+    acc = {}
+    for r in sorted(duels, key=lambda r: r["seq"]):
+        a = acc.setdefault(r["pk"], [0, 0, 0])
+        r["prior_n"], r["prior_avg"], r["prior_max"] = a[1], (a[0] / a[1] if a[1] else None), a[2]
+        if r["total"] and r["total"] >= MIN_VALID:
+            a[0] += r["total"]; a[1] += 1
+        a[2] = max(a[2], r["total"] or 0)
+    prior_of = {(r["seq"], r["pk"]): r for r in duels}
+    # Tabellenplatz vor jedem Wettkampftag
+    rank_before = {}
+    for (s, slug), lt in league_tables.items():
+        days, ranks, _ = rank_progress(lt)
+        for i, d in enumerate(days):
+            for k, rs in ranks.items():
+                rank_before[(s, slug, d, k)] = rs[i - 1] if i else None
+    by_match = defaultdict(list)
+    for r in duels:
+        by_match[r["seq"]].append(r)
+    groups = defaultdict(lambda: defaultdict(list))  # saison -> wochenende -> begegnungen
+    undated = defaultdict(set)
+    for m in matches:
+        if not m["played"]:
+            continue
+        if not m["date"]:
+            undated[m["season"]].add(m["league_name"])
+            continue
+        d = dt.date.fromisoformat(m["date"])
+        wk = (d - dt.timedelta(days=4)).isocalendar()[:2]
+        groups[m["season"]][wk].append(m)
+    out = []
+    for s in sorted(groups):
+        for wk in sorted(groups[s]):
+            ms = sorted(groups[s][wk], key=lambda m: m["seq"])
+            dates = sorted({m["date"] for m in ms})
+            we = {"season": s, "dates": dates, "days": [], "undated": sorted(undated.get(s, []))}
+            for date in dates:
+                dm = [m for m in ms if m["date"] == date]
+                dd = [r for m in dm for r in by_match[m["seq"]]]
+                wd = WEEKDAYS[dt.date.fromisoformat(date).weekday()]
+                leagues = []
+                for m in dm:
+                    lab = (m["league_name"], m["league"], m["day"])
+                    if lab not in leagues:
+                        leagues.append(lab)
+                team_res = []
+                for m in dm:
+                    for side, tk, tot, opp in (("home", m["hk"], m["home_total"], m["away"]),
+                                               ("away", m["ak"], m["away_total"], m["home"])):
+                        if tot:
+                            team_res.append({"tk": tk, "team": m[side], "total": tot, "opp": opp, "m": m})
+                upsets = []
+                for r in dd:
+                    if not r["win"] or not r["opk"]:
+                        continue
+                    o = prior_of.get((r["seq"], r["opk"]))
+                    if o and r["prior_n"] >= 5 and o["prior_n"] >= 5 and o["prior_avg"] - r["prior_avg"] >= 2:
+                        upsets.append({"r": r, "o": o, "gap": o["prior_avg"] - r["prior_avg"]})
+                upsets.sort(key=lambda u: -u["gap"])
+                tups = []
+                for m in dm:
+                    if m["home_points"] == m["away_points"]:
+                        continue
+                    wk_, lk = (m["hk"], m["ak"]) if m["home_points"] > m["away_points"] else (m["ak"], m["hk"])
+                    rw, rl = rank_before.get((s, m["league"], m["day"], wk_)), rank_before.get((s, m["league"], m["day"], lk))
+                    if rw and rl and rw - rl >= 3:
+                        tups.append({"m": m, "wk": wk_, "lk": lk, "rw": rw, "rl": rl, "gap": rw - rl})
+                tups.sort(key=lambda u: -u["gap"])
+                pbs = sorted([r for r in dd if r["prior_n"] >= 5 and (r["total"] or 0) > r["prior_max"]],
+                             key=lambda r: (-r["total"], r["seq"]))
+                debut = sorted([r for r in dd if r["prior_n"] == 0 and r["prior_max"] == 0], key=lambda r: -(r["total"] or 0))
+                so = [r for r in dd if r["shootoff"] is not None and r["win"]]
+                we["days"].append({
+                    "date": date, "weekday": wd, "leagues": leagues,
+                    "top": sorted([r for r in dd if r["total"]], key=lambda r: (-r["total"], r["seq"]))[:5],
+                    "teams": sorted(team_res, key=lambda r: -r["total"])[:3],
+                    "upsets": upsets[:3], "team_upsets": tups[:3], "pbs": pbs, "debut": debut, "shootoffs": so,
+                    "n_duels": len(dd) // 2, "avg": avg([r["total"] for r in dd if r["total"] and r["total"] >= MIN_VALID]),
+                })
+            # Wochenendwertung: bester Schnitt (mind. 2 Antritte am Wochenende)
+            wd_all = defaultdict(list)
+            for m in ms:
+                for r in by_match[m["seq"]]:
+                    wd_all[r["pk"]].append(r)
+            best = []
+            for pk, rl in wd_all.items():
+                vals = [r["total"] for r in rl if r["total"] and r["total"] >= MIN_VALID]
+                if len(rl) >= 2 and len(vals) == len(rl):
+                    best.append({"pk": pk, "n": len(rl), "avg": sum(vals) / len(vals), "w": sum(r["win"] for r in rl),
+                                 "tk": rl[-1]["tk"], "team": rl[-1]["team"]})
+            we["best_avg"] = sorted(best, key=lambda b: -b["avg"])[:5]
+            # Tabellenspitze nach dem Wochenende (je Liga, die angetreten ist)
+            leads = []
+            for slug in dict.fromkeys(m["league"] for m in sorted(ms, key=lambda m: (m["tier"], m["group"] != "Nord", m["league"]))):
+                lt = league_tables[(s, slug)]
+                days, ranks, pts = rank_progress(lt)
+                lastday = max(m["day"] for m in ms if m["league"] == slug)
+                i = days.index(lastday)
+                top = sorted((k for k in ranks if ranks[k][i]), key=lambda k: ranks[k][i])[:1]
+                for k in top:
+                    leads.append({"league": slug, "league_name": lt["name"], "tk": k, "pts": pts[k][i], "day": lastday})
+            we["leads"] = leads
+            we["pbs_all"] = list({r["pk"]: r for r in sorted((r for dd in we["days"] for r in dd["pbs"]),
+                                                              key=lambda r: (r["total"], -r["seq"]))}.values())[::-1]
+            out.append(we)
+    for i, we in enumerate(out):
+        we["id"] = f'{we["season"]}-{sum(1 for w in out[:i] if w["season"] == we["season"]) + 1}'
+    for i, we in enumerate(out):
+        we["prev"] = out[i - 1]["id"] if i else None
+        we["next"] = out[i + 1]["id"] if i + 1 < len(out) else None
+        d0, d1 = we["dates"][0], we["dates"][-1]
+        we["label"] = de_date(d0) if d0 == d1 else f"{de_date(d0)[:6]} bis {de_date(d1)}"
+    return out
+
+
+# ---------------------------------------------------------------- Suche
+def search_index(persons, team_list):
+    norm = lambda s: re.sub(r"[^a-z0-9 ]", " ", unicodedata.normalize("NFKD", s.lower().replace("ß", "ss"))  # noqa: E731
+                            .encode("ascii", "ignore").decode())
+    items = []
+    for t in team_list:
+        names = sorted(TEAM_ALL_NAMES.get(t["key"], set()) - {t["name"]})
+        items.append([t["name"], f'verein/{t["key"]}.html', 1,
+                      (t["current"]["league_name"] if t.get("current") else "Verein") + (f' · früher {names[0]}' if names else ""),
+                      " ".join(norm(n) for n in [t["name"], *names]), 10000 + t["n"]])
+    for p in persons.values():
+        items.append([p["name"], f'schuetze/{p["pk"]}.html', 0, f'{p["last_team"]} · {p["n"]} Antritte',
+                      " ".join(norm(n) for n in [p["name"], *p.get("alt_names", [])]), p["n"]])
+    return items
+
+
 def main():
     seasons = load()
     season_ids = [s["season"] for s in seasons]
@@ -1098,7 +1299,9 @@ def main():
         for m in sorted(open_m, key=lambda m: m["seq"]):
             days[(m["day"], m["date"])].append(preview(m, matches, duels, teams_by_key, current, tab))
         upcoming[lt["slug"]] = [{"day": d, "date": dt, "games": it} for (d, dt), it in sorted(days.items())]
-    render("index.html", "index.html", leagues=cur_leagues, summary=summaries[current], last_day=last_day,
+    reviews = weekend_reviews(duels, matches, league_tables, persons)
+    env.globals["last_review"] = reviews[-1]["id"] if reviews else None
+    render("index.html", "index.html", review=reviews[-1] if reviews else None, leagues=cur_leagues, summary=summaries[current], last_day=last_day,
            ns_chart=ns_chart, upcoming=upcoming, hot=hot)
 
     by_league = defaultdict(list)
@@ -1107,11 +1310,16 @@ def main():
     for (s, slug), lt in league_tables.items():
         render("liga.html", f"liga/{s}-{slug}.html", lt=lt, upcoming=upcoming.get(slug) if s == current else None,
                prog=prognosis(lt) if s == current else None, hot=hot_hand([r for r in duels if r["league"] == slug], current, persons) if s == current else None,
-               hist=histogram_block([(lt["name"], by_league[(s, slug)])], "h-liga"))
+               hist=histogram_block([(lt["name"], by_league[(s, slug)])], "h-liga"), bump=rank_chart(lt))
     for s in season_ids:
         lgs = sorted([lt for (ss, _), lt in league_tables.items() if ss == s],
                      key=lambda l: (l["tier"], l["group"] != "Nord", l["slug"]))
-        render("saison.html", f"saison/{s}.html", s=s, sm=summaries[s], leagues=lgs, hot=hot if s == current else None)
+        render("saison.html", f"saison/{s}.html", s=s, sm=summaries[s], leagues=lgs, hot=hot if s == current else None,
+               weekends=[w for w in reviews if w["season"] == s])
+    (OUT / "rueckblick").mkdir(exist_ok=True)
+    for we in reviews:
+        render("rueckblick.html", f"rueckblick/{we['id']}.html", we=we,
+               season_weekends=[w for w in reviews if w["season"] == we["season"]])
     render("saisons.html", "saisons.html", summaries=summaries, ns_chart=ns_chart, ns_rows=ns_rows,
            champions={s: {lt["group"]: lt["table"][0] for (ss, _), lt in league_tables.items()
                           if ss == s and lt["tier"] == 1 and lt["table"]} for s in season_ids})
@@ -1122,7 +1330,8 @@ def main():
         for vw in t["views"]:
             vw["hist"] = histogram_block(season_groups(vw["v"].get("duels") or by_team[t["key"]], season_ids),
                                          "h-verein" + ("" if vw["id"] == "all" else vw["id"]))
-        render("verein.html", f"verein/{t['key']}.html", t=t)
+        bump = rank_chart(league_tables[(current, t["current"]["league"])], hl=t["key"]) if t.get("current") else ""
+        render("verein.html", f"verein/{t['key']}.html", t=t, bump=bump)
     render("vereine.html", "vereine.html", teams=team_list)
     def person_charts(p, hid):
         chart = ""
@@ -1183,6 +1392,8 @@ def main():
     render("rekorde.html", "rekorde.html", recsets=recsets, eternal={e["group"]: e for e in eternal_tables})
     render("wechsel.html", "wechsel.html", moves=sorted(moves, key=lambda mv: mv["season"], reverse=True),
            move_seasons=sorted({mv["season"] for mv in moves}, reverse=True))
+    (OUT / "search.js").write_text("window.SEARCH=" + json.dumps(search_index(persons, team_list), ensure_ascii=False,
+                                                                 separators=(",", ":")) + ";", encoding="utf-8")
     print(f"Fertig: {len(list(OUT.rglob('*.html')))} Seiten in {OUT}")
 
 

@@ -4,6 +4,7 @@
 <p class="crumbs"><a href="{{ base }}saison/{{ lt.season }}.html">Saison {{ M.seasonfmt(lt.season) }}</a></p>
 <h1>{{ lt.name }} <span class="muted">{{ M.seasonfmt(lt.season) }}</span></h1>
 <section class="card"><h2>Tabelle</h2>{{ M.table(lt) }}</section>
+{% if bump %}<section class="card"><h2>Saisonverlauf</h2><p class="small muted">Tabellenplatz nach jedem Wettkampftag. Linie oder Punkt antippen für Details.</p>{{ bump|safe }}</section>{% endif %}
 {% if upcoming %}<section class="card"><h2>Anstehende Wettkämpfe</h2><p class="small muted">Begegnung anklicken für Vorschau, direkten Vergleich und Bilanz der Schütz*innen.</p>{% set days = upcoming %}{% include "upcoming.html" %}</section>{% endif %}
 {% if hot %}<section class="card"><h2>Heißeste Hand</h2><p class="small muted">Bester Schnitt aus den letzten 3 Antritten dieser Saison.</p>{{ M.HOT(hot) }}</section>{% endif %}
 {% if prog %}<section class="card prog" id="prog"><h2>Saisonprognose</h2>

@@ -1,0 +1,56 @@
+{% extends "base.html" %}{% import "macros.html" as M with context %}
+{% block title %}Rückblick Wettkampfwochenende {{ we.label }}{% endblock %}
+{% block content %}
+<p class="crumbs"><a href="{{ base }}saison/{{ we.season }}.html">Saison {{ M.seasonfmt(we.season) }}</a></p>
+<h1>Rückblick Wettkampfwochenende <span class="muted">{{ we.label }}</span></h1>
+<div class="rbnav">
+{% if we.prev %}<a href="{{ we.prev }}.html" title="Vorheriges Wettkampfwochenende">← zurück</a>{% else %}<span></span>{% endif %}
+<select class="hsel rbsel" aria-label="Wettkampfwochenende wählen">{% for w in season_weekends %}<option value="{{ w.id }}.html"{% if w.id == we.id %} selected{% endif %}>{{ w.label }}</option>{% endfor %}</select>
+{% if we.next %}<a href="{{ we.next }}.html" title="Nächstes Wettkampfwochenende">weiter →</a>{% else %}<span></span>{% endif %}
+</div>
+{% if we.undated %}<p class="small muted">Ohne Datum in den Daten und deshalb hier nicht enthalten: {{ we.undated|join(', ') }}.</p>{% endif %}
+
+<div class="grid2">
+<section class="card"><h2>Tabellenspitze nach dem Wochenende</h2>
+<table class="data"><thead><tr><th>Liga</th><th>Verein</th><th class="num">Punkte</th></tr></thead><tbody>
+{% for l in we.leads %}<tr><td>{{ M.L(we.season, l.league, l.league_name) }}</td><td>{{ M.T(l.tk) }}</td><td class="num strong">{{ l.pts }}</td></tr>{% endfor %}
+</tbody></table></section>
+<section class="card"><h2>Bester Schnitt des Wochenendes</h2><p class="small muted">Mindestens 2 Antritte, alle Ligen.</p>
+{% if we.best_avg %}<table class="data"><thead><tr><th>Name</th><th>Verein</th><th class="num">Antr.</th><th class="num">S:N</th><th class="num">Ø</th></tr></thead><tbody>
+{% for b in we.best_avg %}<tr><td>{{ M.P(b.pk) }}</td><td>{{ M.T(b.tk, b.team) }}</td><td class="num">{{ b.n }}</td><td class="num">{{ b.w }}:{{ b.n - b.w }}</td><td class="num strong">{{ b.avg|de(1) }}</td></tr>{% endfor %}
+</tbody></table>{% else %}<p class="muted">An diesem Wochenende hatte niemand 2 Antritte.</p>{% endif %}
+</section>
+</div>
+
+{% for d in we.days %}
+<h2 class="rbday">{{ d.weekday }}, {{ d.date|date }}</h2>
+<p class="small muted">{% for l in d.leagues %}{{ M.L(we.season, l[1], l[0]) }} {{ l[2] }}. WK{% if not loop.last %} · {% endif %}{% endfor %}<br>{{ d.n_duels }} Duelle, Ø {{ d.avg|de(1) }} Ringe.</p>
+<div class="grid2">
+<section class="card"><h3>Top-Einzelergebnisse</h3>
+<table class="data"><tbody>
+{% for r in d.top %}<tr><td class="num strong">{{ M.R(r, r.total) }}</td><td>{{ M.P(r.pk) }}</td><td class="small">{{ M.T(r.tk, r.team) }}</td><td class="small muted nw">{{ r|lshort }}</td></tr>{% endfor %}
+</tbody></table>
+<h3>Beste Teamergebnisse</h3>
+<table class="data"><tbody>
+{% for r in d.teams %}<tr><td class="num strong">{{ M.R(r.m, r.total) }}</td><td>{{ M.T(r.tk, r.team) }}</td><td class="small muted">gegen {{ r.opp }}</td></tr>{% endfor %}
+</tbody></table></section>
+<section class="card"><h3>Größte Überraschungen</h3>
+{% if d.team_upsets %}<p class="small muted">Teams: Sieg gegen ein Team, das vor dem Wettkampf mindestens 3 Plätze besser stand.</p>
+<table class="data"><tbody>{% for u in d.team_upsets %}<tr><td>{{ M.T(u.wk) }} <span class="muted small">({{ u.rw }}.)</span></td><td class="num strong">{{ M.R(u.m, (u.m.home_points ~ ':' ~ u.m.away_points) if u.m.hk == u.wk else (u.m.away_points ~ ':' ~ u.m.home_points)) }}</td><td>{{ M.T(u.lk) }} <span class="muted small">({{ u.rl }}.)</span></td></tr>{% endfor %}</tbody></table>{% endif %}
+{% if d.upsets %}<p class="small muted">Duelle: Sieg mit dem größten Rückstand im ewigen Schnitt vor dem Duell (beide mindestens 5 Antritte).</p>
+<table class="data"><tbody>{% for u in d.upsets %}<tr><td>{{ M.P(u.r.pk) }} <span class="muted small">Ø {{ u.r.prior_avg|de(1) }}</span></td><td class="num strong nw">{{ M.R(u.r, u.r.total ~ ':' ~ u.o.total) }}</td><td>{{ M.P(u.o.pk) }} <span class="muted small">Ø {{ u.o.prior_avg|de(1) }}</span></td></tr>{% endfor %}</tbody></table>{% endif %}
+{% if not d.upsets and not d.team_upsets %}<p class="muted">Keine Überraschungen, die Favorit*innen haben gewonnen.</p>{% endif %}
+</section>
+</div>
+<div class="grid2">
+<section class="card"><h3>Neue persönliche Bestleistungen</h3><p class="small muted">Besser als jedes frühere Ergebnis, mindestens 5 Antritte zuvor.</p>
+{% if d.pbs %}<table class="data"><tbody>{% for r in d.pbs %}<tr><td class="num strong">{{ M.R(r, r.total) }}</td><td>{{ M.P(r.pk) }}</td><td class="small">{{ M.T(r.tk, r.team) }}</td><td class="num small muted" title="Bisherige Bestleistung {{ r.prior_max }}">+{{ r.total - r.prior_max }}</td></tr>{% endfor %}</tbody></table>
+{% else %}<p class="muted">Keine.</p>{% endif %}</section>
+<section class="card"><h3>Stechen</h3>
+{% if d.shootoffs %}<table class="data"><tbody>{% for r in d.shootoffs %}<tr><td>{{ M.P(r.pk) }}</td><td class="num nw">{{ M.R(r, r.total ~ ' (' ~ r.shootoff ~ ':' ~ r.opp_shootoff ~ ')') }}</td><td>{{ M.N(r.opp) }}</td></tr>{% endfor %}</tbody></table>
+{% else %}<p class="muted">Kein Duell ging ins Stechen.</p>{% endif %}
+{% if d.debut %}<h3>Erster Bundesliga-Antritt</h3><p>{% for r in d.debut %}{{ M.P(r.pk) }} <span class="muted small">{{ M.R(r, r.total) }}</span>{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+</section>
+</div>
+{% endfor %}
+{% endblock %}

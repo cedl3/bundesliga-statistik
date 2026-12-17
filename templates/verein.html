@@ -23,6 +23,7 @@
 <div class="tscroll"><table class="data setz"><thead><tr><th>Name</th>{% for d in t.cur_days %}<th class="wk">WK{{ d }}</th>{% endfor %}<th class="num">Antritte</th><th class="num">S:N</th><th class="num">Schnitt</th><th class="num">Best</th><th class="num">Ewiger Schnitt</th></tr></thead><tbody>
 {% for s in t.shooters_current %}<tr><td class="nw">{{ M.P(s.pk) }}{{ M.F(s.foreign) }}</td>{% for d in t.cur_days %}{% set r = s.wk.get(d) %}<td class="wk">{% if r %}{{ M.R(r, r.total) }}{% else %}<span class="muted">-</span>{% endif %}</td>{% endfor %}<td class="num">{{ s.cur.n }}</td><td class="num">{{ s.cur.wins }}:{{ s.cur.losses }}</td><td class="num strong">{{ s.cur.avg|de(2) }}</td><td class="num">{{ s.cur.best }}</td><td class="num muted">{{ persons[s.pk].avg|de(2) }}</td></tr>{% endfor %}
 </tbody></table></div></section>
+{% if bump %}<section class="card"><h2>Saisonverlauf {{ M.seasonfmt(current) }} <span class="muted">· {{ t.current.league_name }}</span></h2><p class="small muted">Tabellenplatz nach jedem Wettkampftag.</p>{{ bump|safe }}</section>{% endif %}
 {% for vw in t.views %}<div class="tview" data-v="{{ vw.id }}"{% if not loop.first %} hidden{% endif %}>{% if vw.moves_in or vw.moves_out %}<section class="card"><h2>Zu- und Abgänge {{ M.seasonfmt(current) }}</h2>
 {% if vw.moves_in %}<h3>Zugänge</h3>{{ M.MOVES(vw.moves_in) }}{% endif %}
 {% if vw.moves_out %}<h3>Abgänge</h3>{{ M.MOVES(vw.moves_out) }}{% endif %}

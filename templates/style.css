@@ -133,3 +133,24 @@ details.match>summary .team,details.preview>summary .team{min-width:0;hyphens:au
 .tsel button:last-child{border-right:0}.tsel button.on{background:var(--text);color:var(--surface)}
 table.club tr:target td{background:color-mix(in srgb,var(--c-sued) 22%,transparent)}table.club tr{scroll-margin-top:90px}
 table.data tr.sub td:first-child{padding-left:22px;color:var(--text2)}table.data tr.sub td{font-size:13px}
+
+/* Saisonverlauf (Platzierungsdiagramm) */
+svg.bump{max-height:none}svg.bump g.bl polyline{fill:none;stroke:var(--text2);stroke-width:2;opacity:.45;stroke-linejoin:round}
+svg.bump g.bl circle{fill:var(--text2);stroke:var(--surface);stroke-width:2;opacity:.6;cursor:pointer}
+svg.bump .endlab{fill:var(--text2);font-size:12px}
+svg.bump g.bl:hover polyline,svg.bump g.bl.pick polyline,svg.bump g.bl.on polyline{stroke:var(--accent);opacity:1;stroke-width:3}
+svg.bump g.bl:hover circle,svg.bump g.bl.pick circle,svg.bump g.bl.on circle{fill:var(--accent);opacity:1}
+svg.bump g.bl:hover .endlab,svg.bump g.bl.pick .endlab,svg.bump g.bl.on .endlab{fill:var(--text);font-weight:700}
+svg.bump:hover g.bl:not(:hover):not(.on),svg.bump.picking g.bl:not(.pick){opacity:.35}
+/* Rückblick */
+.rbnav{display:flex;align-items:center;gap:14px;margin:0 0 14px}.rbnav select{margin:0}.rbday{margin:26px 0 2px}
+/* Suche im Kopf */
+.gsearch{position:relative;flex:1 1 200px;max-width:300px}
+.gsearch input{width:100%;box-sizing:border-box;padding:7px 10px;font:inherit;font-size:14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text)}
+.gs-list{position:absolute;left:0;right:0;top:100%;margin:4px 0 0;padding:4px 0;list-style:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.15);z-index:20;min-width:260px;max-height:70vh;overflow:auto}
+.gs-list a{display:block;padding:6px 10px;color:var(--text);text-decoration:none}.gs-list li.on a,.gs-list a:hover{background:color-mix(in srgb,var(--text) 6%,transparent)}
+.gs-n{display:block;font-weight:600}.gs-s{display:block;font-size:12px;color:var(--text2)}.gs-s i{font-style:normal;font-size:10px;font-weight:700;text-transform:uppercase;border:1px solid var(--line);border-radius:4px;padding:0 4px;margin-right:4px}
+.gs-none{padding:6px 10px;color:var(--text2);font-size:13px}
+@media (max-width:640px){.gsearch{order:3;max-width:none;flex-basis:100%}}
+svg.bump g.bl polyline.hl{stroke:transparent;stroke-width:14;opacity:1;pointer-events:stroke;cursor:pointer}svg.bump g.bl:hover polyline.hl,svg.bump g.bl.pick polyline.hl,svg.bump g.bl.on polyline.hl{stroke:transparent}
+@media (max-width:640px){.top{position:static}.gsearch{order:3;flex:1 1 150px}.langbtn{order:4}svg.bump{min-width:560px}}
