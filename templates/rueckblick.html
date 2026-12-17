@@ -10,19 +10,21 @@
 </div>
 {% if we.undated %}<p class="small muted">Ohne Datum in den Daten und deshalb hier nicht enthalten: {{ we.undated|join(', ') }}.</p>{% endif %}
 
+{% if we.views|length > 1 %}<div class="tsel" role="group" aria-label="Liga">{% for vw in we.views %}<button type="button" data-v="{{ vw.id }}"{% if loop.first %} class="on"{% endif %}>{{ vw.label }}</button>{% endfor %}</div>{% endif %}
+{% for vw in we.views %}<div class="tview" data-v="{{ vw.id }}"{% if not loop.first %} hidden{% endif %}>
 <div class="grid2">
 <section class="card"><h2>Tabellenspitze nach dem Wochenende</h2>
 <table class="data"><thead><tr><th>Liga</th><th>Verein</th><th class="num">Punkte</th></tr></thead><tbody>
-{% for l in we.leads %}<tr><td>{{ M.L(we.season, l.league, l.league_name) }}</td><td>{{ M.T(l.tk) }}</td><td class="num strong">{{ l.pts }}</td></tr>{% endfor %}
+{% for l in vw.leads %}<tr><td>{{ M.L(we.season, l.league, l.league_name) }}</td><td>{{ M.T(l.tk) }}</td><td class="num strong">{{ l.pts }}</td></tr>{% endfor %}
 </tbody></table></section>
-<section class="card"><h2>Bester Schnitt des Wochenendes</h2><p class="small muted">Mindestens 2 Antritte, alle Ligen.</p>
-{% if we.best_avg %}<table class="data"><thead><tr><th>Name</th><th>Verein</th><th class="num">Antr.</th><th class="num">S:N</th><th class="num">Ø</th></tr></thead><tbody>
-{% for b in we.best_avg %}<tr><td>{{ M.P(b.pk) }}</td><td>{{ M.T(b.tk, b.team) }}</td><td class="num">{{ b.n }}</td><td class="num">{{ b.w }}:{{ b.n - b.w }}</td><td class="num strong">{{ b.avg|de(1) }}</td></tr>{% endfor %}
+<section class="card"><h2>Bester Schnitt des Wochenendes</h2>
+{% if vw.best_avg %}<table class="data"><thead><tr><th>Name</th><th>Verein</th><th class="num">Antr.</th><th class="num">S:N</th><th class="num">Ø</th></tr></thead><tbody>
+{% for b in vw.best_avg %}<tr><td>{{ M.P(b.pk) }}</td><td>{{ M.T(b.tk, b.team) }}</td><td class="num">{{ b.n }}</td><td class="num">{{ b.w }}:{{ b.n - b.w }}</td><td class="num strong">{{ b.avg|de(1) }}</td></tr>{% endfor %}
 </tbody></table>{% else %}<p class="muted">An diesem Wochenende hatte niemand 2 Antritte.</p>{% endif %}
 </section>
 </div>
 
-{% for d in we.days %}
+{% for d in vw.days %}
 <h2 class="rbday">{{ d.tier_name }} <span class="muted">· {{ d.weekday }}</span></h2>
 <p class="small muted">{% for l in d.leagues %}{{ M.L(we.season, l[1], l[0]) }} {{ l[2] }}. WK{% if not loop.last %} · {% endif %}{% endfor %}<br>{{ d.n_duels }} Duelle, Ø {{ d.avg|de(1) }} Ringe.</p>
 <div class="grid2">
@@ -53,4 +55,5 @@
 </section>
 </div>
 {% endfor %}
+</div>{% endfor %}
 {% endblock %}
