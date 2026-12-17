@@ -37,3 +37,5 @@ Die Seite wird automatisch von GitHub Actions gebaut (`.github/workflows/website
 - Sprachumschalter: Button „English“ oben rechts übersetzt die festen Texte im Browser (Auswahl wird gespeichert).
 - Automatische Saisonprognose: Button „Prognose eintragen“ erscheint nur mit `?prognose` in der Adresse einer Ligaseite der laufenden Saison.
 - Jedes Ergebnis verlinkt auf die Ligaseite mit Anker `#wk<Tag>-<Heim>-<Gast>`; die Begegnung klappt dort auf.
+
+- Fehlende Ausrichter der 1. BL (z. B. 2025/26) leitet `python3 -I scraper/infer_hosts.py <saison>` aus dem Ablauf der Wochenenden ab.
