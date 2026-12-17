@@ -928,6 +928,7 @@ def weekend_reviews(duels, matches, league_tables, persons):
                     lab = (m["league_name"], m["league"], m["day"])
                     if lab not in leagues:
                         leagues.append(lab)
+                leagues.sort(key=lambda l: (l[1][0], "nord" not in l[1], l[1], l[2]))
                 team_res = []
                 for m in dm:
                     for side, tk, tot, opp in (("home", m["hk"], m["home_total"], m["away"]),
