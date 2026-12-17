@@ -111,7 +111,7 @@ const I18N = [
   ['Top-Einzelergebnisse', 'Top individual results'],
   ['Größte Überraschungen', 'Biggest upsets'],
   ['Teams: Sieg gegen ein Team, das vor dem Wettkampf mindestens 3 Plätze besser stand.', 'Teams: win against a team ranked at least 3 places higher before the match.'],
-  ['Duelle: Sieg mit dem größten Rückstand im ewigen Schnitt vor dem Duell (beide mindestens 5 Antritte).', 'Duels: wins with the largest career-average deficit before the duel (both at least 5 appearances).'],
+  ['Sieg mit dem größten Rückstand im ewigen Schnitt der', 'Wins with the largest career-average deficit in the'], ['vor dem Duell (beide mindestens 5 Antritte dort).', 'before the duel (both at least 5 appearances there).'],
   ['Keine Überraschungen, die Favorit*innen haben gewonnen.', 'No upsets, the favourites won.'],
   ['Neue persönliche Bestleistungen', 'New personal bests'],
   ['Besser als jedes frühere Ergebnis, mindestens 5 Antritte zuvor.', 'Better than every earlier result, at least 5 previous appearances.'],

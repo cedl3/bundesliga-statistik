@@ -39,8 +39,8 @@
 <section class="card"><h3>Größte Überraschungen</h3>
 {% if d.team_upsets %}<p class="small muted">Teams: Sieg gegen ein Team, das vor dem Wettkampf mindestens 3 Plätze besser stand.</p>
 <table class="data"><tbody>{% for u in d.team_upsets %}<tr><td>{{ M.T(u.wk) }} <span class="muted small">({{ u.rw }}.)</span></td><td class="num strong">{{ M.R(u.m, (u.m.home_points ~ ':' ~ u.m.away_points) if u.m.hk == u.wk else (u.m.away_points ~ ':' ~ u.m.home_points)) }}</td><td>{{ M.T(u.lk) }} <span class="muted small">({{ u.rl }}.)</span></td></tr>{% endfor %}</tbody></table>{% endif %}
-{% if d.upsets %}<p class="small muted">Duelle: Sieg mit dem größten Rückstand im ewigen Schnitt vor dem Duell (beide mindestens 5 Antritte).</p>
-<table class="data"><tbody>{% for u in d.upsets %}<tr><td>{{ M.P(u.r.pk) }} <span class="muted small">Ø {{ u.r.prior_avg|de(1) }}</span></td><td class="num strong nw">{{ M.R(u.r, u.r.total ~ ':' ~ u.o.total) }}</td><td>{{ M.P(u.o.pk) }} <span class="muted small">Ø {{ u.o.prior_avg|de(1) }}</span></td></tr>{% endfor %}</tbody></table>{% endif %}
+{% if d.upsets %}<p class="small muted">Duelle: Sieg mit dem größten Rückstand im ewigen Schnitt der {{ vw.tier }}. BL vor dem Duell (beide mindestens 5 Antritte dort).</p>
+<table class="data"><tbody>{% for u in d.upsets %}<tr><td>{{ M.P(u.r.pk) }} <span class="muted small">Ø {{ u.r.prior_tavg|de(1) }}</span></td><td class="num strong nw">{{ M.R(u.r, u.r.total ~ ':' ~ u.o.total) }}</td><td>{{ M.P(u.o.pk) }} <span class="muted small">Ø {{ u.o.prior_tavg|de(1) }}</span></td></tr>{% endfor %}</tbody></table>{% endif %}
 {% if not d.upsets and not d.team_upsets %}<p class="muted">Keine Überraschungen, die Favorit*innen haben gewonnen.</p>{% endif %}
 </section>
 </div>

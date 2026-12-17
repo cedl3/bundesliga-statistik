@@ -891,6 +891,10 @@ def weekend_reviews(duels, matches, league_tables, persons):
         if r["total"] and r["total"] >= MIN_VALID:
             a[0] += r["total"]; a[1] += 1
         a[2] = max(a[2], r["total"] or 0)
+        b = acc.setdefault((r["pk"], r["tier"]), [0, 0])  # ewiger Schnitt nur in der Liga (1. oder 2. BL) des Duells
+        r["prior_tn"], r["prior_tavg"] = b[1], (b[0] / b[1] if b[1] else None)
+        if r["total"] and r["total"] >= MIN_VALID:
+            b[0] += r["total"]; b[1] += 1
     prior_of = {(r["seq"], r["pk"]): r for r in duels}
     # Tabellenplatz vor jedem Wettkampftag
     rank_before = {}
@@ -958,8 +962,8 @@ def weekend_reviews(duels, matches, league_tables, persons):
                         if not r["win"] or not r["opk"]:
                             continue
                         o = prior_of.get((r["seq"], r["opk"]))
-                        if o and r["prior_n"] >= 5 and o["prior_n"] >= 5 and o["prior_avg"] - r["prior_avg"] >= 2:
-                            upsets.append({"r": r, "o": o, "gap": o["prior_avg"] - r["prior_avg"]})
+                        if o and r["prior_tn"] >= 5 and o["prior_tn"] >= 5 and o["prior_tavg"] - r["prior_tavg"] >= 2:
+                            upsets.append({"r": r, "o": o, "gap": o["prior_tavg"] - r["prior_tavg"]})
                     upsets.sort(key=lambda u: -u["gap"])
                     tups = []
                     for m in dm:
@@ -1007,12 +1011,12 @@ def weekend_reviews(duels, matches, league_tables, persons):
                 v["pbs_all"] = list({r["pk"]: r for r in sorted((r for dd in v["days"] for r in dd["pbs"]),
                                                                   key=lambda r: (r["total"], -r["seq"]))}.values())[::-1]
                 return v
-            we["views"] = [{"id": "all", "label": "Gesamt", **build_view(ms)}]
+            we["views"] = [{"id": "all", "label": "Gesamt", "tier": ms[0]["tier"], **build_view(ms)}]
             slugs = sorted({m["league"] for m in ms}, key=lambda x: (x[0], "nord" not in x, x))
             if len(slugs) > 1:
                 for slug in slugs:
                     lt = league_tables[(s, slug)]
-                    we["views"].append({"id": slug, "label": lt["name"].replace("Bundesliga", "BL"),
+                    we["views"].append({"id": slug, "label": lt["name"].replace("Bundesliga", "BL"), "tier": lt["tier"],
                                         **build_view([m for m in ms if m["league"] == slug])})
             we.update({k: we["views"][0][k] for k in ("days", "best_avg", "leads", "pbs_all")})
             out.append(we)
