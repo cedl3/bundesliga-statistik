@@ -10,8 +10,8 @@
 </div>
 {% if we.undated %}<p class="small muted">Ohne Datum in den Daten und deshalb hier nicht enthalten: {{ we.undated|join(', ') }}.</p>{% endif %}
 
-{% if we.views|length > 1 %}<div class="tsel" role="group" aria-label="Liga">{% for vw in we.views %}<button type="button" data-v="{{ vw.id }}"{% if loop.first %} class="on"{% endif %}>{{ vw.label }}</button>{% endfor %}</div>{% endif %}
-{% for vw in we.views %}<div class="tview" data-v="{{ vw.id }}"{% if not loop.first %} hidden{% endif %}>
+{% set lviews = we.views[1:] if we.views|length > 1 else we.views %}{% if lviews|length > 1 %}<div class="tsel" role="group" aria-label="Liga">{% for vw in lviews %}<button type="button" data-v="{{ vw.id }}"{% if loop.first %} class="on"{% endif %}>{{ vw.label }}</button>{% endfor %}</div>{% endif %}
+{% for vw in lviews %}<div class="tview" data-v="{{ vw.id }}"{% if not loop.first %} hidden{% endif %}>
 <div class="grid2">
 <section class="card"><h2>Tabellenspitze nach dem Wochenende</h2>
 <table class="data"><thead><tr><th>Liga</th><th>Verein</th><th class="num">Punkte</th></tr></thead><tbody>
@@ -49,7 +49,7 @@
 {% if d.pbs %}<table class="data"><tbody>{% for r in d.pbs %}<tr><td class="num strong">{{ M.R(r, r.total) }}</td><td>{{ M.P(r.pk) }}</td><td class="small">{{ M.T(r.tk, r.team) }}</td><td class="num small muted" title="Bisherige Bestleistung {{ r.prior_max }}">+{{ r.total - r.prior_max }}</td></tr>{% endfor %}</tbody></table>
 {% else %}<p class="muted">Keine.</p>{% endif %}</section>
 <section class="card"><h3>Stechen</h3>
-{% if d.shootoffs %}<table class="data"><tbody>{% for r in d.shootoffs %}<tr><td>{{ M.P(r.pk) }}</td><td class="num nw">{{ M.R(r, r.total ~ ' (' ~ r.shootoff ~ ':' ~ r.opp_shootoff ~ ')') }}</td><td>{{ M.N(r.opp) }}</td></tr>{% endfor %}</tbody></table>
+{% if d.shootoffs %}<table class="data"><tbody>{% for r in d.shootoffs %}<tr><td>{{ M.P(r.pk) }}<br><span class="small">{{ M.T(r.tk, r.team) }}</span></td><td class="num strong nw"><a class="rl" href="{{ base }}liga/{{ r.season }}-{{ r.league }}.html#{{ r.anchor }}" title="Zum Wettkampf">{{ r.total }}<sup title="Stechen">{{ r.shootoff }}</sup>:{{ r.opp_total }}<sup title="Stechen">{{ r.opp_shootoff if r.opp_shootoff is not none else '' }}</sup></a></td><td>{{ M.N(r.opp) }}<br><span class="small">{{ M.T(r.otk, r.opp_team) }}</span></td></tr>{% endfor %}</tbody></table>
 {% else %}<p class="muted">Kein Duell ging ins Stechen.</p>{% endif %}
 {% if d.debut %}<h3>Erster Bundesliga-Antritt</h3><p>{% for r in d.debut %}{{ M.P(r.pk) }} <span class="muted small">{{ M.R(r, r.total) }}</span>{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
 </section>
