@@ -24,8 +24,10 @@ const applyFilter = sel => {
 document.querySelectorAll('input[data-filter]').forEach(inp => inp.addEventListener('input', () => applyFilter(inp.dataset.filter)));
 document.querySelectorAll('select.lsel, input.lcur, select.ssel').forEach(el => el.addEventListener('change', () => applyFilter(el.dataset.target)));
 // Auswahl der Rekord-Liga
-document.querySelectorAll('select.recsel').forEach(sel => {
-  sel.addEventListener('change', () => document.querySelectorAll('.recset').forEach(g => g.hidden = g.dataset.id !== sel.value));
+document.querySelectorAll('.tsel.recsw').forEach(g => {
+  g.addEventListener('click', e => { const b = e.target.closest('button[data-id]'); if (!b) return;
+    g.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    document.querySelectorAll('.recset').forEach(r => r.hidden = r.dataset.id !== b.dataset.id); });
 });
 // Sortierbare Tabellen
 const val = td => { const t = td.textContent.trim(); const m = t.replace(/\./g,'').replace(',', '.').match(/^-?\d+(\.\d+)?/); return m ? parseFloat(m[0]) : t.toLowerCase(); };

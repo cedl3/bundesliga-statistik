@@ -2,7 +2,7 @@
 {% block title %}Rekorde{% endblock %}
 {% block content %}
 <h1>Rekorde und ewige Bestenlisten <span class="muted">seit 2010/11</span></h1>
-<label class="recsel-l">Liga: <select class="recsel" aria-label="Liga wählen">{% for rs in recsets %}<option value="{{ rs.id }}">{{ rs.label }}</option>{% endfor %}</select></label>
+<div class="tsel recsw" role="group" aria-label="Liga">{% for rs in recsets %}<button type="button" data-id="{{ rs.id }}"{% if loop.first %} class="on"{% endif %}>{{ rs.label }}</button>{% endfor %}</div>
 {% for rec in recsets %}
 <div class="recset" data-id="{{ rec.id }}"{% if not loop.first %} hidden{% endif %}>
 <div class="grid2">

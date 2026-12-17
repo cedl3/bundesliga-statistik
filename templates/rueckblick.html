@@ -1,17 +1,16 @@
 {% extends "base.html" %}{% import "macros.html" as M with context %}
-{% block title %}Rückblick Wettkampfwochenende {{ we.label }}{% endblock %}
+{% block title %}Rückblick {{ vw.lname }} {{ vw.n }}. Wettkampfwochenende{% endblock %}
 {% block content %}
 <p class="crumbs"><a href="{{ base }}saison/{{ we.season }}.html">Saison {{ M.seasonfmt(we.season) }}</a></p>
-<h1>Rückblick Wettkampfwochenende <span class="muted">{{ we.label }}</span></h1>
+<h1>Rückblick {{ vw.n }}. Wettkampfwochenende <span class="muted">{{ vw.lname }}</span></h1>
+<p class="lede">{{ vw.wklabel }} · {{ vw.dlabel }}</p>
+<div class="tsel" role="group" aria-label="Liga">{% for t in tabs %}<a href="{{ t.page }}.html"{% if t.on %} class="on"{% endif %}>{{ t.label }}</a>{% endfor %}</div>
 <div class="rbnav">
-{% if we.prev %}<a href="{{ we.prev }}.html" title="Vorheriges Wettkampfwochenende">← zurück</a>{% else %}<span></span>{% endif %}
-<select class="hsel rbsel" aria-label="Wettkampfwochenende wählen">{% for w in season_weekends %}<option value="{{ w.id }}.html"{% if w.id == we.id %} selected{% endif %}>{{ w.label }}</option>{% endfor %}</select>
-{% if we.next %}<a href="{{ we.next }}.html" title="Nächstes Wettkampfwochenende">weiter →</a>{% else %}<span></span>{% endif %}
+{% if vw.prev %}<a href="{{ vw.prev }}.html" title="Vorheriges Wettkampfwochenende">← zurück</a>{% else %}<span></span>{% endif %}
+<select class="hsel rbsel" aria-label="Wettkampfwochenende wählen">{% for o in opts %}<option value="{{ o.page }}.html"{% if o.page == vw.page %} selected{% endif %}>{{ o.label_full }}</option>{% endfor %}</select>
+{% if vw.next %}<a href="{{ vw.next }}.html" title="Nächstes Wettkampfwochenende">weiter →</a>{% else %}<span></span>{% endif %}
 </div>
 {% if we.undated %}<p class="small muted">Ohne Datum in den Daten und deshalb hier nicht enthalten: {{ we.undated|join(', ') }}.</p>{% endif %}
-
-{% set lviews = we.views[1:] if we.views|length > 1 else we.views %}{% if lviews|length > 1 %}<div class="tsel" role="group" aria-label="Liga">{% for vw in lviews %}<button type="button" data-v="{{ vw.id }}"{% if loop.first %} class="on"{% endif %}>{{ vw.label }}</button>{% endfor %}</div>{% endif %}
-{% for vw in lviews %}<div class="tview" data-v="{{ vw.id }}"{% if not loop.first %} hidden{% endif %}>
 <div class="grid2">
 <section class="card"><h2>Tabellenspitze nach dem Wochenende</h2>
 <table class="data"><thead><tr><th>Liga</th><th>Verein</th><th class="num">Punkte</th></tr></thead><tbody>
@@ -55,5 +54,4 @@
 </section>
 </div>
 {% endfor %}
-</div>{% endfor %}
 {% endblock %}

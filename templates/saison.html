@@ -4,7 +4,7 @@
 <p class="crumbs"><a href="{{ base }}saisons.html">Alle Saisons</a></p>
 <h1>Saison {{ M.seasonfmt(s) }}</h1>
 <p class="pills">{% for lt in leagues %}{{ M.L(lt.season, lt.slug, lt.name) }}{% endfor %}</p>
-{% if weekends %}<p class="small">Rückblick Wettkampfwochenende: {% for w in weekends %}<a href="{{ base }}rueckblick/{{ w.id }}.html">{{ w.label }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
+{% if review_leagues %}<section class="card"><h2>Rückblick Wettkampfwochenenden</h2><table class="data"><tbody>{% for slug, name, lst in review_leagues %}<tr><td class="nw">{{ name }}</td><td>{% for we, vw in lst %}<a href="{{ base }}rueckblick/{{ vw.page }}.html" title="{{ vw.wklabel }} · {{ vw.dlabel }}">{{ vw.n }}. ({{ vw.wklabel }})</a>{% if not loop.last %} · {% endif %}{% endfor %}</td></tr>{% endfor %}</tbody></table></section>{% endif %}
 <div class="grid2">
 {% for lt in leagues if lt.tier == 1 %}<section class="card"><h2>{{ M.L(lt.season, lt.slug, lt.name) }}</h2>{{ M.table(lt) }}</section>{% endfor %}
 </div>

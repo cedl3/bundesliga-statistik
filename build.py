@@ -1010,10 +1010,12 @@ def weekend_reviews(duels, matches, league_tables, persons):
                 v["leads"] = leads
                 v["pbs_all"] = list({r["pk"]: r for r in sorted((r for dd in v["days"] for r in dd["pbs"]),
                                                                   key=lambda r: (r["total"], -r["seq"]))}.values())[::-1]
+                v["wks"] = sorted({m["day"] for m in ms})
+                v["vdates"] = sorted({m["date"] for m in ms})
                 return v
             we["views"] = [{"id": "all", "label": "Gesamt", "tier": ms[0]["tier"], **build_view(ms)}]
             slugs = sorted({m["league"] for m in ms}, key=lambda x: (x[0], "nord" not in x, x))
-            if len(slugs) > 1:
+            if True:
                 for slug in slugs:
                     lt = league_tables[(s, slug)]
                     we["views"].append({"id": slug, "label": lt["name"].replace("Bundesliga", "BL"), "tier": lt["tier"],
@@ -1027,7 +1029,24 @@ def weekend_reviews(duels, matches, league_tables, persons):
         we["next"] = out[i + 1]["id"] if i + 1 < len(out) else None
         d0, d1 = we["dates"][0], we["dates"][-1]
         we["label"] = de_date(d0) if d0 == d1 else f"{de_date(d0)[:6]} bis {de_date(d1)}"
-    return out
+    # Seiten je Liga und Wettkampfwochenende (Liga zuerst, dann Wochenende)
+    by_sl = defaultdict(list)
+    for we in out:
+        for vw in we["views"][1:]:
+            by_sl[(we["season"], vw["id"])].append((we, vw))
+    for (s, slug), lst in by_sl.items():
+        for n, (we, vw) in enumerate(lst, 1):
+            d0, d1 = vw["vdates"][0], vw["vdates"][-1]
+            vw.update(n=n, page=f"{s}-{slug}-{n}", season=s, lname=league_tables[(s, slug)]["name"],
+                      wklabel=("WK " if len(vw["wks"]) == 1 else "WK ") + " + ".join(str(d) for d in vw["wks"]),
+                      dlabel=de_date(d0) if d0 == d1 else f"{de_date(d0)[:6]} bis {de_date(d1)}")
+            vw["label_full"] = f'{n}. Wochenende · {vw["wklabel"]} · {vw["dlabel"]}'
+        for i, (we, vw) in enumerate(lst):
+            vw["prev"] = lst[i - 1][1]["page"] if i else None
+            vw["next"] = lst[i + 1][1]["page"] if i + 1 < len(lst) else None
+    for we in out:
+        we["link"] = we["views"][1]["page"]
+    return out, by_sl
 
 
 # ---------------------------------------------------------------- Suche
@@ -1331,8 +1350,8 @@ def main():
         for m in sorted(open_m, key=lambda m: m["seq"]):
             days[(m["day"], m["date"])].append(preview(m, matches, duels, teams_by_key, current, tab))
         upcoming[lt["slug"]] = [{"day": d, "date": dt, "games": it} for (d, dt), it in sorted(days.items())]
-    reviews = weekend_reviews(duels, matches, league_tables, persons)
-    env.globals["last_review"] = reviews[-1]["id"] if reviews else None
+    reviews, review_pages = weekend_reviews(duels, matches, league_tables, persons)
+    env.globals["last_review"] = reviews[-1]["link"] if reviews else None
     render("index.html", "index.html", review=reviews[-1] if reviews else None, leagues=cur_leagues, summary=summaries[current], last_day=last_day,
            ns_chart=ns_chart, upcoming=upcoming, hot=hot)
 
@@ -1347,11 +1366,19 @@ def main():
         lgs = sorted([lt for (ss, _), lt in league_tables.items() if ss == s],
                      key=lambda l: (l["tier"], l["group"] != "Nord", l["slug"]))
         render("saison.html", f"saison/{s}.html", s=s, sm=summaries[s], leagues=lgs, hot=hot if s == current else None,
-               weekends=[w for w in reviews if w["season"] == s])
+               review_leagues=sorted(((k[1], league_tables[k]["name"], v) for k, v in review_pages.items() if k[0] == s),
+                                     key=lambda x: (x[0][0], "nord" not in x[0], x[0])))
     (OUT / "rueckblick").mkdir(exist_ok=True)
-    for we in reviews:
-        render("rueckblick.html", f"rueckblick/{we['id']}.html", we=we,
-               season_weekends=[w for w in reviews if w["season"] == we["season"]])
+    for (s, slug), lst in review_pages.items():
+        sl = sorted((k for k in review_pages if k[0] == s), key=lambda k: (k[1][0], "nord" not in k[1], k[1]))
+        for we, vw in lst:
+            tabs = []
+            for k in sl:
+                other = review_pages[k]
+                tgt = next((o for w, o in other if w is we), None) or \
+                    next((o for w, o in reversed(other) if w["dates"][0] <= we["dates"][0]), other[0][1])
+                tabs.append({"label": league_tables[k]["name"].replace("Bundesliga", "BL"), "page": tgt["page"], "on": k[1] == slug})
+            render("rueckblick.html", f"rueckblick/{vw['page']}.html", we=we, vw=vw, tabs=tabs, opts=[o for _, o in lst])
     render("saisons.html", "saisons.html", summaries=summaries, ns_chart=ns_chart, ns_rows=ns_rows,
            champions={s: {lt["group"]: lt["table"][0] for (ss, _), lt in league_tables.items()
                           if ss == s and lt["tier"] == 1 and lt["table"]} for s in season_ids})
@@ -1406,7 +1433,8 @@ def main():
         for p in plist:
             hits = [r for r in p["duels"] if (r["total"] or 0) >= thr]
             if hits:
-                rows.append({"pk": p["pk"], "n": len(hits), "first": hits[0], "best": max(r["total"] for r in hits)})
+                rows.append({"pk": p["pk"], "n": len(hits), "first": hits[0], "best": max(r["total"] for r in hits),
+                             "best_r": max(hits, key=lambda r: (r["total"], -r["seq"]))})
         rows.sort(key=lambda r: (-r["n"], r["first"]["seq"]))
         render("club.html", f"club-{thr}.html", thr=thr, rows=rows, teams=False)
     for thr in (1900, 1925, 1950):
@@ -1415,8 +1443,9 @@ def main():
             hits = [(team_side_raw(m, t["key"])[0], m) for m in sorted(t["matches"], key=lambda m: m["seq"])
                     if m["played"] and (team_side_raw(m, t["key"])[0] or 0) >= thr]
             if hits:
+                bt, bm = max(hits, key=lambda h: (h[0], -h[1]["seq"]))
                 rows.append({"tk": t["key"], "n": len(hits), "first": hits[0][1], "first_total": hits[0][0],
-                             "best": max(h[0] for h in hits)})
+                             "best": bt, "best_m": bm})
         rows.sort(key=lambda r: (-r["n"], r["first"]["seq"]))
         if rows:
             render("club.html", f"club-{thr}.html", thr=thr, rows=rows, teams=True)

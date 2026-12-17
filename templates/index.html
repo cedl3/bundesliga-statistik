@@ -19,7 +19,7 @@
 <div><h3>Bester Schnitt des Wochenendes</h3>{% set b = review.best_avg[0] if review.best_avg else none %}{% if b %}<p>{{ M.P(b.pk) }} <b>{{ b.avg|de(1) }}</b> <span class="muted small">({{ b.n }} Antritte)</span></p>{% else %}<p class="muted">–</p>{% endif %}</div>
 <div><h3>Neue persönliche Bestleistungen</h3>{% if review.pbs_all %}<p>{% for r in review.pbs_all[:5] %}{{ M.P(r.pk) }} {{ M.R(r, r.total) }}{% if not loop.last %}, {% endif %}{% endfor %}{% if review.pbs_all|length > 5 %} <span class="muted small">und {{ review.pbs_all|length - 5 }} weitere</span>{% endif %}</p>{% else %}<p class="muted">Keine.</p>{% endif %}</div>
 </div>
-<p><a href="{{ base }}rueckblick/{{ review.id }}.html">Zum ganzen Rückblick mit Überraschungen, Stechen und allen Bestleistungen →</a></p>
+<p><a href="{{ base }}rueckblick/{{ review.link }}.html">Zum ganzen Rückblick mit Überraschungen, Stechen und allen Bestleistungen →</a></p>
 </section>{% endif %}
 
 {% for lt in leagues if lt.tier == 1 and upcoming[lt.slug] %}
