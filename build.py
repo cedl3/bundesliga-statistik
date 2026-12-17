@@ -919,10 +919,26 @@ def weekend_reviews(duels, matches, league_tables, persons):
             ms = sorted(groups[s][wk], key=lambda m: m["seq"])
             dates = sorted({m["date"] for m in ms})
             we = {"season": s, "dates": dates, "days": [], "undated": sorted(undated.get(s, []))}
-            for date in dates:
-                dm = [m for m in ms if m["date"] == date]
+            # 1. BL: zwei Tage (je WK-Nummer ein Tag), 2. BL: immer ein Tag
+            blocks = []
+            t1 = [m for m in ms if m["tier"] == 1]
+            t1_days = sorted({m["day"] for m in t1})
+            for i, dn in enumerate(t1_days):
+                dm = [m for m in t1 if m["day"] == dn]
+                ds = sorted({m["date"] for m in dm})
+                same = len({m["date"] for m in t1}) < len(t1_days)  # Archiv: beide Tage mit gleichem Datum
+                title = (f"{i + 1}. Tag" if same and len(t1_days) > 1 else
+                         f"{WEEKDAYS[dt.date.fromisoformat(ds[0]).weekday()]}, {de_date(ds[0])}")
+                blocks.append(("1. Bundesliga", title, dm))
+            t2 = [m for m in ms if m["tier"] == 2]
+            if t2:
+                ds = sorted({m["date"] for m in t2})
+                title = " / ".join(f"{WEEKDAYS[dt.date.fromisoformat(x).weekday()]}, {de_date(x)}" for x in ds)
+                blocks.append(("2. Bundesliga", title, t2))
+            for tier_name, title, dm in blocks:
+                date = dm[0]["date"]
+                wd = title
                 dd = [r for m in dm for r in by_match[m["seq"]]]
-                wd = WEEKDAYS[dt.date.fromisoformat(date).weekday()]
                 leagues = []
                 for m in dm:
                     lab = (m["league_name"], m["league"], m["day"])
@@ -957,7 +973,7 @@ def weekend_reviews(duels, matches, league_tables, persons):
                 debut = sorted([r for r in dd if r["prior_n"] == 0 and r["prior_max"] == 0], key=lambda r: -(r["total"] or 0))
                 so = [r for r in dd if r["shootoff"] is not None and r["win"]]
                 we["days"].append({
-                    "date": date, "weekday": wd, "leagues": leagues,
+                    "date": date, "weekday": wd, "tier_name": tier_name, "leagues": leagues,
                     "top": sorted([r for r in dd if r["total"]], key=lambda r: (-r["total"], r["seq"]))[:5],
                     "teams": sorted(team_res, key=lambda r: -r["total"])[:3],
                     "upsets": upsets[:3], "team_upsets": tups[:3], "pbs": pbs, "debut": debut, "shootoffs": so,

@@ -23,7 +23,7 @@
 </div>
 
 {% for d in we.days %}
-<h2 class="rbday">{{ d.weekday }}, {{ d.date|date }}</h2>
+<h2 class="rbday">{{ d.tier_name }} <span class="muted">· {{ d.weekday }}</span></h2>
 <p class="small muted">{% for l in d.leagues %}{{ M.L(we.season, l[1], l[0]) }} {{ l[2] }}. WK{% if not loop.last %} · {% endif %}{% endfor %}<br>{{ d.n_duels }} Duelle, Ø {{ d.avg|de(1) }} Ringe.</p>
 <div class="grid2">
 <section class="card"><h3>Top-Einzelergebnisse</h3>
