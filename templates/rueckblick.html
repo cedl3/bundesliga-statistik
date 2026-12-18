@@ -16,11 +16,11 @@
 <table class="data standings"><thead><tr><th class="num">Pl.</th><th>Verein</th><th class="num">Punkte</th><th class="num" title="Veränderung gegenüber dem Stand vor dem Wochenende">±</th></tr></thead><tbody>
 {% for l in vw.leads %}<tr{% if l.rank == 1 %} class="lead"{% endif %}><td class="num">{{ l.rank }}</td><td>{{ M.T(l.tk) }}</td><td class="num strong">{{ l.pts }}</td><td class="num {{ 'pos' if l.chg and l.chg > 0 else ('neg' if l.chg and l.chg < 0 else 'muted') }}">{% if l.chg %}{{ '%+d'|format(l.chg) }}{% elif l.chg == 0 %}–{% endif %}</td></tr>{% endfor %}
 </tbody></table></section>
-<section class="card"><h2>Bester Schnitt des Wochenendes</h2>
+{% if vw.wks|length > 1 %}<section class="card"><h2>Bester Schnitt des Wochenendes</h2>
 {% if vw.best_avg %}<table class="data"><thead><tr><th>Name</th><th>Verein</th><th class="num">Antr.</th><th class="num">S:N</th><th class="num">Ø</th></tr></thead><tbody>
 {% for b in vw.best_avg %}<tr><td>{{ M.P(b.pk) }}</td><td>{{ M.T(b.tk, b.team) }}</td><td class="num">{{ b.n }}</td><td class="num">{{ b.w }}:{{ b.n - b.w }}</td><td class="num strong">{{ b.avg|de(1) }}</td></tr>{% endfor %}
 </tbody></table>{% else %}<p class="muted">An diesem Wochenende hatte niemand 2 Antritte.</p>{% endif %}
-</section>
+</section>{% endif %}
 </div>
 
 {% for d in vw.days %}
