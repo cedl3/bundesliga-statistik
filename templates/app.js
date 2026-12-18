@@ -106,7 +106,7 @@ openAnchor();
 const I18N = [
   ['Rückblick Wettkampfwochenende', 'Competition weekend review'],
   ['Zum ganzen Rückblick mit Überraschungen, Stechen und allen Bestleistungen', 'Full review with upsets, shoot-offs and all personal bests'],
-  ['Tabellenspitze nach dem Wochenende', 'Leaders after the weekend'],
+  ['Tabelle nach dem Wochenende', 'Table after the weekend'], ['Veränderung gegenüber dem Stand vor dem Wochenende', 'Change compared to before the weekend'],
   ['Bester Schnitt des Wochenendes', 'Best average of the weekend'],
   ['Mindestens 2 Antritte, alle Ligen.', 'At least 2 appearances, all leagues.'],
   ['An diesem Wochenende hatte niemand 2 Antritte.', 'Nobody had 2 appearances this weekend.'],

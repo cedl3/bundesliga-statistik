@@ -1004,9 +1004,12 @@ def weekend_reviews(duels, matches, league_tables, persons):
                     days, ranks, pts = rank_progress(lt)
                     lastday = max(m["day"] for m in ms if m["league"] == slug)
                     i = days.index(lastday)
-                    top = sorted((k for k in ranks if ranks[k][i]), key=lambda k: ranks[k][i])[:1]
-                    for k in top:
-                        leads.append({"league": slug, "league_name": lt["name"], "tk": k, "pts": pts[k][i], "day": lastday})
+                    firstday = min(m["day"] for m in ms if m["league"] == slug)
+                    j = days.index(firstday) - 1  # Stand vor dem Wochenende
+                    for k in sorted((k for k in ranks if ranks[k][i]), key=lambda k: ranks[k][i]):
+                        before = ranks[k][j] if j >= 0 else None
+                        leads.append({"league": slug, "league_name": lt["name"], "tk": k, "pts": pts[k][i], "day": lastday,
+                                      "rank": ranks[k][i], "chg": (before - ranks[k][i]) if before else None})
                 v["leads"] = leads
                 v["pbs_all"] = list({r["pk"]: r for r in sorted((r for dd in v["days"] for r in dd["pbs"]),
                                                                   key=lambda r: (r["total"], -r["seq"]))}.values())[::-1]
