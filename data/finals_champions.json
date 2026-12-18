@@ -1,0 +1,114 @@
+{
+ "source": "https://bundesliga.dsb.de/schiesssport/top-events/bundesligafinale/statistik",
+ "note": "Deutsche Meister Luftpistole (Bundesliga-Finale). 2020/21 wegen Corona ausgefallen. 'SV Kriftel' (2017/18) = SV 1935 Kriftel.",
+ "champions": {
+  "1997-98": {
+   "team": "PSV Olympia Berlin",
+   "place": "Gelsenkirchen"
+  },
+  "1998-99": {
+   "team": "PSV Olympia Berlin",
+   "place": "Gelsenkirchen"
+  },
+  "1999-00": {
+   "team": "PSV Olympia Berlin",
+   "place": "Gelsenkirchen"
+  },
+  "2000-01": {
+   "team": "PSV Olympia Berlin",
+   "place": "Affalterbach"
+  },
+  "2001-02": {
+   "team": "VSS Haltern",
+   "place": "Affalterbach"
+  },
+  "2002-03": {
+   "team": "PSV Olympia Berlin",
+   "place": "Gelsenkirchen"
+  },
+  "2003-04": {
+   "team": "VSS Haltern",
+   "place": "Gelsenkirchen"
+  },
+  "2004-05": {
+   "team": "SGI Waldenburg",
+   "place": "Waldkraiburg"
+  },
+  "2005-06": {
+   "team": "SGI Waldenburg",
+   "place": "Waldkraiburg"
+  },
+  "2006-07": {
+   "team": "ESV Weil am Rhein",
+   "place": "Elsen"
+  },
+  "2007-08": {
+   "team": "SGI Waldenburg",
+   "place": "Elsen"
+  },
+  "2008-09": {
+   "team": "SV Kelheim-Gmünd",
+   "place": "Coburg"
+  },
+  "2009-10": {
+   "team": "SGI Waldenburg",
+   "place": "Coburg"
+  },
+  "2010-11": {
+   "team": "SGI Waldenburg",
+   "place": "Elsen"
+  },
+  "2011-12": {
+   "team": "SGI Waldenburg",
+   "place": "Elsen"
+  },
+  "2012-13": {
+   "team": "SV 1935 Kriftel",
+   "place": "Rotenburg/Fulda (Mengshausen)"
+  },
+  "2013-14": {
+   "team": "SGI Waldenburg",
+   "place": "Rotenburg/Fulda (Mengshausen)"
+  },
+  "2014-15": {
+   "team": "SV Kelheim-Gmünd",
+   "place": "Rotenburg/Fulda (Mengshausen)"
+  },
+  "2015-16": {
+   "team": "SV Waldkirch",
+   "place": "Rotenburg/Fulda (Mengshausen)"
+  },
+  "2016-17": {
+   "team": "SV Kelheim-Gmünd",
+   "place": "Paderborn"
+  },
+  "2017-18": {
+   "team": "SV 1935 Kriftel",
+   "place": "Paderborn"
+  },
+  "2018-19": {
+   "team": "SGi Ludwigsburg",
+   "place": "Paderborn"
+  },
+  "2019-20": {
+   "team": "Braunschweiger SG",
+   "place": "Rotenburg/Fulda (Mengshausen)"
+  },
+  "2021-22": {
+   "team": "SGI Waldenburg",
+   "place": "München"
+  },
+  "2022-23": {
+   "team": "SV Kelheim-Gmünd",
+   "place": "Neu-Ulm"
+  },
+  "2023-24": {
+   "team": "SV Kelheim-Gmünd",
+   "place": "Neu-Ulm"
+  },
+  "2024-25": {
+   "team": "ESV Weil am Rhein",
+   "place": "Rotenburg/Fulda (Mengshausen)"
+  }
+ }
+}

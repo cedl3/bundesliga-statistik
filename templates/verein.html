@@ -1,17 +1,11 @@
 {% extends "base.html" %}{% import "macros.html" as M with context %}
-{% block title %}{{ t.name }}{% if t.finals %}<div class="tview" data-v="fin" hidden>
-<div class="kpis"><div><b>{{ t.finals|length }}</b><span>Finalteilnahmen</span></div><div><b>{{ t.finals|selectattr("place","equalto",1)|list|length }}</b><span>Deutsche Meistertitel</span></div><div><b>{{ t.finals|map(attribute="place")|min }}.</b><span>Beste Platzierung</span></div></div>
-<section class="card"><h2>Bundesliga-Finale</h2>
-<table class="data"><thead><tr><th>Saison</th><th class="num">Platz</th><th>Begegnungen</th></tr></thead><tbody>
-{% for x in t.finals %}<tr><td class="nw"><a href="{{ base }}finale/{{ x.season }}.html">{{ M.seasonfmt(x.season) }}</a></td><td class="num strong">{% if x.place == 5 %}5.–8.{% else %}{{ x.place }}.{% endif %}</td><td class="small">{% for m in x.matches %}{% set home = m.hk == t.key %}{{ m.round_name }}: <a class="rl" href="{{ base }}finale/{{ x.season }}.html#{{ m.anchor }}">{{ (m.home_points ~ ':' ~ m.away_points) if home else (m.away_points ~ ':' ~ m.home_points) }}</a> gegen {{ m.away if home else m.home }}{% if not loop.last %}<br>{% endif %}{% endfor %}</td></tr>{% endfor %}
-</tbody></table><p class="small muted">Das Finale zählt nicht in Gesamt, dort steht nur die Vorrunde. Finalergebnisse liegen nur für 2010/11 und 2025/26 vor.</p></section></div>{% endif %}
-{% endblock %}
+{% block title %}{{ t.name }}{% endblock %}
 {% block content %}
 <p class="crumbs"><a href="{{ base }}vereine.html">Vereine</a></p>
 <h1>{{ t.name }}</h1>
 <p class="lede">{% if t.current %}Aktuell: {{ M.L(t.current.season, t.current.league, t.current.league_name) }}, Platz {{ t.current.rank }}.{% endif %}
 {{ t.history|length|saisons }} im Archiv, davon {{ t.tier1_seasons }} in der 1. Bundesliga.</p>
-{% if t.views|length > 1 or t.finals %}<div class="tsel" role="group" aria-label="Liga">{% for vw in t.views %}<button type="button" data-v="{{ vw.id }}"{% if loop.first %} class="on"{% endif %}>{{ vw.label }}</button>{% endfor %}{% if t.finals %}<button type="button" data-v="fin">Finale</button>{% endif %}</div>{% endif %}
+{% if t.views|length > 1 or t.finals or t.titles %}<div class="tsel" role="group" aria-label="Liga">{% for vw in t.views %}<button type="button" data-v="{{ vw.id }}"{% if loop.first %} class="on"{% endif %}>{{ vw.label }}</button>{% endfor %}{% if t.finals or t.titles %}<button type="button" data-v="fin">Finale</button>{% endif %}</div>{% endif %}
 {% for vw in t.views %}{% set v = vw.v %}<div class="tview" data-v="{{ vw.id }}"{% if not loop.first %} hidden{% endif %}>
 {{ M.BADGES(vw.badges) }}
 <div class="kpis">
@@ -65,10 +59,10 @@
 </details>{% endif %}{% endfor %}
 </section>
 </div>{% endfor %}
-{% if t.finals %}<div class="tview" data-v="fin" hidden>
-<div class="kpis"><div><b>{{ t.finals|length }}</b><span>Finalteilnahmen</span></div><div><b>{{ t.finals|selectattr("place","equalto",1)|list|length }}</b><span>Deutsche Meistertitel</span></div><div><b>{{ t.finals|map(attribute="place")|min }}.</b><span>Beste Platzierung</span></div></div>
-<section class="card"><h2>Bundesliga-Finale</h2>
+{% if t.finals or t.titles %}<div class="tview" data-v="fin" hidden>
+<div class="kpis"><div><b>{{ t.titles|length }}</b><span>Deutsche Meistertitel{% if t.titles %} <span class="nw">({% for x in t.titles %}{{ M.seasonfmt(x) }}{% if not loop.last %}, {% endif %}{% endfor %})</span>{% endif %}</span></div></div>
+{% if t.finals %}<section class="card"><h2>Bundesliga-Finale</h2>
 <table class="data"><thead><tr><th>Saison</th><th class="num">Platz</th><th>Begegnungen</th></tr></thead><tbody>
 {% for x in t.finals %}<tr><td class="nw"><a href="{{ base }}finale/{{ x.season }}.html">{{ M.seasonfmt(x.season) }}</a></td><td class="num strong">{% if x.place == 5 %}5.–8.{% else %}{{ x.place }}.{% endif %}</td><td class="small">{% for m in x.matches %}{% set home = m.hk == t.key %}{{ m.round_name }}: <a class="rl" href="{{ base }}finale/{{ x.season }}.html#{{ m.anchor }}">{{ (m.home_points ~ ':' ~ m.away_points) if home else (m.away_points ~ ':' ~ m.home_points) }}</a> gegen {{ m.away if home else m.home }}{% if not loop.last %}<br>{% endif %}{% endfor %}</td></tr>{% endfor %}
-</tbody></table><p class="small muted">Das Finale zählt nicht in Gesamt, dort steht nur die Vorrunde. Finalergebnisse liegen nur für 2010/11 und 2025/26 vor.</p></section></div>{% endif %}
+</tbody></table><p class="small muted">Das Finale zählt nicht in Gesamt, dort steht nur die Vorrunde. Finalergebnisse liegen nur für 2010/11 und 2025/26 vor.</p></section>{% endif %}</div>{% endif %}
 {% endblock %}

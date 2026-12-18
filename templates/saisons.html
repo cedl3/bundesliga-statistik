@@ -16,10 +16,10 @@
 {% for s in seasons|reverse %}{% set sm = summaries[s] %}{% set ch = champions[s] %}
 <tr><td><a href="saison/{{ s }}.html"><b>{{ M.seasonfmt(s) }}</b></a>{% if s == current %} <span class="badge">läuft</span>{% endif %}</td>
 {% for g in ['Nord','Süd'] %}<td{% if s == current %} class="running"{% endif %}>{% if ch[g] %}{{ M.T(ch[g].key, ch[g].team) }}{% if s == current %} <span class="small muted">noch laufend</span>{% endif %}{% endif %}</td>{% endfor %}
-<td>{% if finals[s] %}{% set ch1 = finals[s].places[0] %}{{ M.T(ch1.tk, ch1.team) }} <a class="small" href="finale/{{ s }}.html">Finale</a>{% else %}<span class="muted small">keine Daten</span>{% endif %}</td>
+<td>{% set c = champs.get(s) %}{% if c %}{{ M.T(c.tk, c.team) if c.link else c.team }}{% if c.has %} <a class="small" href="finale/{{ s }}.html">Finale</a>{% endif %}{% elif s == current %}<span class="muted small">noch offen</span>{% else %}<span class="muted small">–</span>{% endif %}</td>
 {% for g in ['Nord','Süd'] %}<td class="num">{% for x in sm.groups if x.group == g %}{{ x.avg|de(2) }}{% endfor %}</td>{% endfor %}
 </tr>
 {% endfor %}</tbody></table>
-<p class="muted small">„Meister“ = Tabellenerster nach der Vorrunde. „Deutscher Meister“ = Sieger des Bundesliga-Finales; Ergebnisse dazu liegen nur für 2010/11 und 2025/26 vor. Bei der laufenden Saison steht der aktuelle Tabellenerste, kursiv und grau hinterlegt.</p>
+<p class="muted small">„Meister“ = Tabellenerster nach der Vorrunde. „Deutscher Meister“ = Sieger des Bundesliga-Finales; Ergebnisse dazu liegen nur für 2010/11 und 2025/26 vor, die Meister aller Jahre laut DSB. Bei der laufenden Saison steht der aktuelle Tabellenerste, kursiv und grau hinterlegt.</p>
 </section>
 {% endblock %}

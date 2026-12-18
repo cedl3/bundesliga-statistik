@@ -5,9 +5,14 @@
 <p class="lede">Die besten Teams aus Nord und Süd ermitteln im K.-o.-System den Deutschen Meister. Das Finale zählt nicht in die Liga-Statistiken und Rekorde. Ergebnisse liegen nur für {% for s in finals %}{{ M.seasonfmt(s) }}{% if not loop.last %} und {% endif %}{% endfor %} vor.</p>
 {% if missing %}<div class="note"><b>Hinweis:</b> Für die Finals {% for s in missing %}{{ M.seasonfmt(s) }}{% if not loop.last %}, {% endif %}{% endfor %} fehlen die Ergebnisse noch. Sie werden ergänzt, sobald die Daten vorliegen.</div>{% endif %}
 <div class="tsel" role="group" aria-label="Saison"><a href="index.html" class="on">Übersicht</a>{% for s in finals %}<a href="{{ s }}.html">{{ M.seasonfmt(s) }}</a>{% endfor %}</div>
-<section class="card"><h2>Platzierungen</h2>
-<table class="data"><thead><tr><th>Saison</th><th>Ort</th><th>Deutscher Meister</th><th>Platz 2</th><th>Platz 3</th></tr></thead><tbody>
-{% for s, f in finals|dictsort(reverse=true) %}{% set pl = f.places %}<tr><td class="nw"><a href="{{ s }}.html"><b>{{ M.seasonfmt(s) }}</b></a></td><td class="small">{{ f.place }}</td>{% for n in [1, 2, 3] %}<td>{% for x in pl if x.place == n %}{{ M.T(x.tk, x.team) }}{% endfor %}</td>{% endfor %}</tr>{% endfor %}
+<section class="card"><h2>Alle Deutschen Meister</h2>
+<table class="data"><thead><tr><th>Saison</th><th>Deutscher Meister</th><th>Platz 2</th><th>Platz 3</th><th>Ort</th></tr></thead><tbody>
+{% for s, c in champions|dictsort(reverse=true) %}{% set f = finals.get(s) %}<tr><td class="nw">{% if f %}<a href="{{ s }}.html"><b>{{ M.seasonfmt(s) }}</b></a>{% else %}{{ M.seasonfmt(s) }}{% endif %}</td><td>{% if c.link %}{{ M.T(c.tk, c.team) }}{% else %}{{ c.team }}{% endif %}</td>{% for n in [2, 3] %}<td class="small">{% if f %}{% for x in f.places if x.place == n %}{{ M.T(x.tk, x.team) }}{% endfor %}{% else %}<span class="muted">–</span>{% endif %}</td>{% endfor %}<td class="small muted">{{ c.place }}</td></tr>{% endfor %}
+</tbody></table>
+<p class="small muted">Meisterliste laut <a href="https://bundesliga.dsb.de/schiesssport/top-events/bundesligafinale/statistik">DSB</a>, 2020/21 wegen Corona ausgefallen. Platz 2 und 3 nur, wo Ergebnisse vorliegen.</p></section>
+<section class="card"><h2>Titel je Verein</h2>
+<table class="data"><thead><tr><th>Verein</th><th class="num">Titel</th><th>Saisons</th></tr></thead><tbody>
+{% for tk, cs in ctitles %}<tr><td>{% if cs[-1].link %}{{ M.T(tk, cs[-1].team) }}{% else %}{{ cs[-1].team }}{% endif %}</td><td class="num strong">{{ cs|length }}</td><td class="small">{% for c in cs %}{{ M.seasonfmt(c.season) }}{% if not loop.last %}, {% endif %}{% endfor %}</td></tr>{% endfor %}
 </tbody></table></section>
 <div class="grid2">
 <section class="card"><h2>Beste Einzelergebnisse</h2>
