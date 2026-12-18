@@ -160,3 +160,5 @@ table.data.standings th.num{max-width:none;overflow:visible}th .sh{display:none}
 main.finmode>*:not(.tview):not(.tsel):not(h1):not(.lede):not(.crumbs){display:none}.gsearch{max-width:220px}
 @media (min-width:641px){.top nav{gap:14px}.top{gap:8px 18px}.gsearch{flex:1 1 140px}}
 .note{background:color-mix(in srgb,var(--accent) 8%,var(--surface));border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));border-radius:8px;padding:10px 14px;margin:0 0 16px;font-size:14px}
+:root{--m1:#cfe0f7;--m2:#9cc0ee;--m3:#5f98df;--m4:#2f6fc2;--m5:#16447f}@media (prefers-color-scheme:dark){:root{--m1:#1d3557;--m2:#25508a;--m3:#3470bb;--m4:#5d97e0;--m5:#a5c8f5}}
+svg.worldmap{max-height:none}svg.worldmap path{fill:color-mix(in srgb,var(--text) 9%,var(--surface));stroke:var(--surface);stroke-width:.5}svg.worldmap path.on{cursor:pointer}svg.worldmap path.on:hover{stroke:var(--text);stroke-width:1}

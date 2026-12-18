@@ -1122,6 +1122,41 @@ def load_finals(team_names):
     return out
 
 
+# ---------------------------------------------------------------- Herkunft (Weltkarte)
+NATION_ISO = {
+    "Deutschland": "276", "Aserbaidschan": "031", "Belgien": "056", "Bulgarien": "100", "Dänemark": "208",
+    "Finnland": "246", "Frankreich": "250", "Griechenland": "300", "Indien": "356", "Iran": "364", "Israel": "376",
+    "Italien": "380", "Kirgisistan": "417", "Kolumbien": "170", "Kroatien": "191", "Mexiko": "484", "Mongolei": "496",
+    "Niederlande": "528", "Norwegen": "578", "Polen": "616", "Rumänien": "642", "Russland": "643", "Schweden": "752",
+    "Schweiz": "756", "Serbien": "688", "Spanien": "724", "Tschechien": "203", "Türkei": "792", "Ukraine": "804",
+    "Ungarn": "348", "Vereinigtes Königreich": "826", "Ägypten": "818", "Österreich": "040", "Wallis und Futuna": "876",
+    "Slowenien": "705", "Slowakei": "703", "Litauen": "440", "Lettland": "428", "Estland": "233", "Luxemburg": "442",
+    "Portugal": "620", "Irland": "372", "Kasachstan": "398", "Usbekistan": "860", "Belarus": "112", "Weißrussland": "112",
+    "Vereinigte Staaten": "840", "USA": "840", "Kanada": "124", "Brasilien": "076", "Argentinien": "032", "China": "156",
+    "Japan": "392", "Südkorea": "410", "Korea, Republik": "410", "Australien": "036", "Neuseeland": "554",
+    "Georgien": "268", "Armenien": "051", "Moldau": "498", "Bosnien und Herzegowina": "070", "Montenegro": "499",
+    "Nordmazedonien": "807", "Albanien": "008", "Zypern": "196", "Malta": "470", "Island": "352", "Vietnam": "704",
+    "Thailand": "764", "Singapur": "702", "Malaysia": "458", "Indonesien": "360", "Südafrika": "710", "Tunesien": "788",
+    "Marokko": "504", "Algerien": "012", "Venezuela": "862", "Peru": "604", "Chile": "152", "Kuba": "192",
+}
+
+
+def world_map(counts):
+    """counts: {iso: (name, n)} -> SVG mit eingefärbten Ländern (Stufen) und Tooltip."""
+    shapes = json.loads((ROOT / "data" / "world_110m.json").read_text(encoding="utf-8"))
+    steps = [(1, "--m1"), (2, "--m2"), (5, "--m3"), (10, "--m4"), (50, "--m5")]
+    out = ['<svg class="chart worldmap" viewBox="0 0 960 470" role="img" aria-label="Herkunftsländer der Schütz*innen">']
+    for sh in shapes:
+        c = counts.get(sh.get("id"))
+        if c:
+            var = [v for lo, v in steps if c[1] >= lo][-1]
+            out.append(f'<path d="{sh["d"]}" class="on" style="fill:var({var})" data-tip="{escape(c[0])}: {c[1]}"/>')
+        else:
+            out.append(f'<path d="{sh["d"]}"/>')
+    out.append("</svg>")
+    return "".join(out)
+
+
 def main():
     seasons = load()
     season_ids = [s["season"] for s in seasons]
@@ -1335,7 +1370,31 @@ def main():
                 for side, k in (("home", "hk"), ("away", "ak")):
                     if m[f"{side}_total"]:
                         teamres.append({"team": m[side], "tk": m[k], "total": m[f"{side}_total"], "m": m})
+        # Teamtreue: Saisons für denselben Verein (und längste ununterbrochene Folge)
+        pt = defaultdict(list)
+        for r in dsub:
+            pt[(r["pk"], r["tk"])].append(r)
+        loyal = []
+        for (pk, tk), rl in pt.items():
+            sis = sorted({r["si"] for r in rl})
+            run = best = 1
+            for a, b in zip(sis, sis[1:]):
+                run = run + 1 if b == a + 1 else 1
+                best = max(best, run)
+            loyal.append({"pk": pk, "tk": tk, "seasons": len(sis), "run": best, "n": len(rl),
+                          "first": season_ids[sis[0]], "last": season_ids[sis[-1]], "active": season_ids[sis[-1]] == current})
+        loyal.sort(key=lambda x: (-x["seasons"], -x["run"], -x["n"]))
+        # Konstanz: geringste Streuung (Standardabweichung) der gültigen Einzelergebnisse
+        min_steady = MIN_DUELS_LIFE if min_pct >= 50 else min_pct
+        steady = []
+        for pk, rl in per.items():
+            v = [r["total"] for r in rl if r["total"] and r["total"] >= MIN_VALID]
+            if len(v) >= min_steady:
+                mu = sum(v) / len(v)
+                steady.append({"pk": pk, "n": len(v), "avg": mu, "sd": (sum((x - mu) ** 2 for x in v) / len(v)) ** 0.5})
+        steady.sort(key=lambda x: x["sd"])
         return {
+            "loyal": loyal[:15], "steady": steady[:15], "min_steady": min_steady,
             "avg": sorted([p for p in pl if p["avg_n"] >= MIN_DUELS_LIFE and p["avg_v"]], key=lambda p: -p["avg_v"])[:REC_AVG_N],
             "duels": sorted(pl, key=lambda p: -p["n"])[:10],
             "wins": sorted(pl, key=lambda p: -p["wins"])[:10],
@@ -1571,7 +1630,17 @@ def main():
         rows.sort(key=lambda r: (-r["n"], r["first"]["seq"]))
         if rows:
             render("club.html", f"club-{thr}.html", thr=thr, rows=rows, teams=True)
-    render("schuetzen.html", "schuetzen.html", plist=sorted(plist, key=lambda p: p["name"].lower()))
+    nat = defaultdict(list)
+    for p in plist:
+        if current in p["seasons"]:
+            info = roster.get(slugify(" ".join(reversed([x.strip() for x in p["name"].split(",", 1)]))))
+            n = (info or {}).get("nation") or ""
+            nat[n if n and not n.startswith("*") else "unbekannt"].append(p)
+    nations = sorted(((k, sorted(v, key=lambda p: p["name"])) for k, v in nat.items() if k != "unbekannt"), key=lambda x: (-len(x[1]), x[0]))
+    WORLD_IDS = {x.get("id") for x in json.loads((ROOT / "data" / "world_110m.json").read_text(encoding="utf-8"))}
+    wmap = world_map({NATION_ISO[k]: (k, len(v)) for k, v in nations if k in NATION_ISO})
+    render("schuetzen.html", "schuetzen.html", plist=sorted(plist, key=lambda p: p["name"].lower()), wmap=wmap,
+           nations=nations, nat_unknown=len(nat.get("unbekannt", [])), nat_nomap=[k for k, _ in nations if NATION_ISO.get(k) not in WORLD_IDS])
     render("rekorde.html", "rekorde.html", recsets=recsets, eternal={e["group"]: e for e in eternal_tables})
     render("wechsel.html", "wechsel.html", moves=sorted(moves, key=lambda mv: mv["season"], reverse=True),
            move_seasons=sorted({mv["season"] for mv in moves}, reverse=True))

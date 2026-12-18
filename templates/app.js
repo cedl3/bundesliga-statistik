@@ -104,6 +104,8 @@ window.addEventListener('hashchange', openAnchor);
 openAnchor();
 // Sprachumschalter Deutsch/Englisch: übersetzt feste Texte im Browser, Namen bleiben unverändert
 const I18N = [
+  ['Herkunft', 'Origin'], ['Alle Länder mit Namen', 'All countries with names'], ['Land antippen für die Anzahl.', 'Tap a country for the count.'], ['Ohne Angabe', 'Not specified'], ['Auf der Karte zu klein', 'Too small for the map'], ['Länder', 'countries'], ['Land', 'Country'],
+  ['Teamtreue', 'Club loyalty'], ['Meiste Saisons für denselben Verein.', 'Most seasons for the same club.'], ['am Stück', 'in a row'], ['Konstanz', 'Consistency'], ['Geringste Streuung der Einzelergebnisse (Standardabweichung in Ringen)', 'Lowest spread of individual results (standard deviation in rings)'], ['heute', 'today'],
   ['Finalteilnahmen seit', 'Final appearances since'], ['Finalteilnahme', 'final appearance'],
   ['Hinweis:', 'Note:'], ['fehlen die Ergebnisse noch. Sie werden ergänzt, sobald die Daten vorliegen.', 'results are still missing. They will be added once the data is available.'], ['Für die Finals', 'For the finals'],
   ['Bundesliga-Finale', 'Bundesliga final'], ['Deutscher Meister', 'German champion'], ['Deutsche Meistertitel', 'German titles'], ['Finalteilnahmen', 'Final appearances'], ['Beste Platzierung', 'Best placing'], ['Antritte im Finale', 'Appearances in finals'], ['Schnitt im Finale', 'Average in finals'], ['Bestes Finalergebnis', 'Best final result'], ['Viertelfinale', 'Quarter-final'], ['Halbfinale', 'Semi-final'], ['Bronzefinale', 'Bronze final'], ['Finale', 'Final'],

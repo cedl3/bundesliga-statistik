@@ -2,6 +2,15 @@
 {% block title %}Schütz*innen{% endblock %}
 {% block content %}
 <h1>Schütz*innen <span class="muted">({{ plist|length }})</span></h1>
+{% if wmap %}<section class="card"><h2>Herkunft <span class="muted">· Saison {{ M.seasonfmt(current) }}</span></h2>
+<p class="small muted">{{ nations|map(attribute=1)|map('length')|sum }} Schütz*innen aus {{ nations|length }} Ländern, die in dieser Saison angetreten sind (Nation laut Kadermeldung). Land antippen für die Anzahl.{% if nat_unknown %} Ohne Angabe: {{ nat_unknown }}.{% endif %}{% if nat_nomap %} Auf der Karte zu klein: {{ nat_nomap|join(', ') }}.{% endif %}</p>
+<div class="legend"><span><i style="background:var(--m1)"></i>1</span><span><i style="background:var(--m2)"></i>2–4</span><span><i style="background:var(--m3)"></i>5–9</span><span><i style="background:var(--m4)"></i>10–49</span><span><i style="background:var(--m5)"></i>50+</span></div>
+{{ wmap|safe }}
+<details><summary class="small">Alle Länder mit Namen</summary>
+<table class="data"><thead><tr><th>Land</th><th class="num">Anzahl</th><th>Schütz*innen</th></tr></thead><tbody>
+{% for k, ps in nations %}<tr><td class="nw">{{ k }}</td><td class="num strong">{{ ps|length }}</td><td class="small">{% if ps|length > 30 %}<span class="muted">{{ ps|length }} Schütz*innen</span>{% else %}{% for p in ps %}{{ M.P(p.pk) }}{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}</td></tr>{% endfor %}
+</tbody></table></details>
+</section>{% endif %}
 <div class="lfilter">
 <input class="search" type="search" placeholder="Name oder Verein suchen …" data-filter="#ts">
 <select class="lsel" data-target="#ts" aria-label="Liga wählen"><option value="">Alle Ligen</option>{% for slug, name in league_opts %}<option value="{{ slug }}">{{ name }}</option>{% endfor %}</select>

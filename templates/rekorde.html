@@ -35,6 +35,16 @@
 <section class="card"><h2>Nervenstärke</h2><p class="muted small">Meiste Siege in knappen Duellen (höchstens 2 Ringe Unterschied), bei Gleichstand die bessere Quote</p><table class="data one"><tbody>{% for p in rec.close %}<tr><td>{{ M.P(p.pk) }}</td><td class="num strong">{{ p.close_w }}:{{ p.close_n - p.close_w }}</td><td class="num">{{ (100 * p.close_w / p.close_n)|de(0) }}&nbsp;%</td></tr>{% endfor %}</tbody></table></section>
 <section class="card"><h2>Stechkönig*innen</h2><p class="muted small">Meiste gewonnene Stechen, bei Gleichstand die bessere Quote</p><table class="data one"><tbody>{% for p in rec.shootoff %}<tr><td>{{ M.P(p.pk) }}</td><td class="num strong">{{ p.so_w }}:{{ p.so_n - p.so_w }}</td><td class="num">{{ (100 * p.so_w / p.so_n)|de(0) }}&nbsp;%</td></tr>{% endfor %}</tbody></table></section>
 </div>
+<div class="grid2">
+<section class="card"><h2>Teamtreue</h2><p class="muted small">Meiste Saisons für denselben Verein. S. = Saisons. Bei Unterbrechung steht die längste Folge am Stück dabei (2020/21 fiel aus und zählt nicht als Unterbrechung).</p>
+<table class="data one"><thead><tr><th>Name</th><th>Verein</th><th class="num" title="Saisons für diesen Verein">S.</th><th>Zeitraum</th></tr></thead><tbody>
+{% for x in rec.loyal %}<tr><td>{{ M.P(x.pk) }}</td><td class="small">{{ M.T(x.tk) }}</td><td class="num strong">{{ x.seasons }}</td><td class="small nowrap">{{ x.first[2:4] }}/{{ x.first[5:] }}–{% if x.active %}heute{% else %}{{ x.last[2:4] }}/{{ x.last[5:] }}{% endif %}{% if x.run < x.seasons %} <span class="muted" title="Längste ununterbrochene Folge">({{ x.run }} am Stück)</span>{% endif %}</td></tr>{% endfor %}
+</tbody></table></section>
+<section class="card"><h2>Konstanz</h2><p class="muted small">Geringste Streuung der Einzelergebnisse (Standardabweichung in Ringen), mindestens {{ rec.min_steady }} Antritte. Ergebnisse unter {{ MIN_VALID }} zählen nicht.</p>
+<table class="data one"><thead><tr><th>#</th><th>Name</th><th class="num">Antr.</th><th class="num">Ø</th><th class="num" title="Standardabweichung">±</th></tr></thead><tbody>
+{% for x in rec.steady %}<tr><td class="num muted">{{ loop.index }}</td><td>{{ M.P(x.pk) }}</td><td class="num">{{ x.n }}</td><td class="num">{{ x.avg|de(2) }}</td><td class="num strong">{{ x.sd|de(2) }}</td></tr>{% endfor %}
+</tbody></table></section>
+</div>
 {% if rec.eternal %}<div class="grid2">
 {% for g in rec.eternal %}{% set et = eternal[g] %}
 <section class="card"><h2>Ewige Tabelle 1. Bundesliga {{ et.group }}</h2><p class="muted small">Summe der Punkte seit {{ M.seasonfmt(et.since) }}, seitdem es 12 Teams gibt. S = Saisons, TP = Teampunkte, EP = Einzelpunkte, ★ = Platz 1 nach der Vorrunde (abgeschlossene Saisons).</p>
