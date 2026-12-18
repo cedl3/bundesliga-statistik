@@ -1276,6 +1276,13 @@ def main():
             pl = next((x["place"] for x in f["places"] if x["tk"] == tk), None)
             if pl:
                 t["finals"].append({"season": fs, "place": pl, "matches": [m for m in f["matches"] if tk in (m["hk"], m["ak"])]})
+        # Finalteilnahme = Platz 1-4 einer 1.-BL-Gruppe nach der Vorrunde (abgeschlossene Saisons)
+        t["final_apps"] = sorted(h["season"] for h in t["history"] if h["tier"] == 1 and h["rank"] <= 4 and h["season"] != current)
+        if t["final_apps"]:
+            n = len(t["final_apps"])
+            t["badges"] = [{"label": "Finalteilnahme" if n == 1 else f"{n} Finalteilnahmen",
+                            "tip": "Bundesliga-Finale (Top 4 nach der Vorrunde): " + ", ".join(x[:4] + "/" + x[5:] for x in t["final_apps"]),
+                            "href": "finale/index.html"}] + t["badges"]
         t["titles"] = [c["season"] for c in champions.values() if c["tk"] == tk]
         if t["titles"]:
             t["badges"] = [{"label": ("" if len(t["titles"]) == 1 else f'{len(t["titles"])}× ') + "Deutscher Meister",
@@ -1291,7 +1298,7 @@ def main():
                 t["views"].append({"id": f"t{tier}", "label": f"nur {tier}. BL", "tier": tier,
                                    "v": team_view(tk, [m for m in t["matches"] if m["tier"] == tier],
                                                   [r for r in tduels if r["tier"] == tier]),
-                                   "badges": ([b for b in t["badges"] if "Deutscher Meister" in b["label"]] if tier == 1 else []) +
+                                   "badges": ([b for b in t["badges"] if "Deutscher Meister" in b["label"] or "Finalteilnahme" in b["label"]] if tier == 1 else []) +
                                              team_badges(tk, [m for m in t["matches"] if m["tier"] == tier],
                                                          [h for h in t["history"] if h["tier"] == tier], current)})
         if len(t["views"]) > 1:
