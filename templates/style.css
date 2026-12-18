@@ -155,3 +155,5 @@ svg.bump:hover g.bl:not(:hover):not(.on),svg.bump.picking g.bl:not(.pick){opacit
 svg.bump g.bl polyline.hl{stroke:transparent;stroke-width:14;opacity:1;pointer-events:stroke;cursor:pointer}svg.bump g.bl:hover polyline.hl,svg.bump g.bl.pick polyline.hl,svg.bump g.bl.on polyline.hl{stroke:transparent}
 @media (max-width:640px){.top{position:static}.gsearch{order:3;flex:1 1 150px}.langbtn{order:4}svg.bump{min-width:560px}}
 .tsel a{font-size:13px;font-weight:600;padding:6px 14px;border-right:1px solid var(--line);color:var(--text2);text-decoration:none!important}.tsel a:last-child{border-right:0}.tsel a.on{background:var(--text);color:var(--surface)}.tsel{flex-wrap:wrap}
+table.data.standings th.num{max-width:none;overflow:visible}th .sh{display:none}@media (max-width:640px){th .lg{display:none}th .sh{display:inline}}.grid3>div{min-width:0;overflow-x:auto}
+.grid3{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}

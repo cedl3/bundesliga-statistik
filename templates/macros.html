@@ -9,7 +9,7 @@
 
 {% macro table(lt, compact=False) %}
 <table class="data standings">
-<thead><tr><th class="num">Pl.</th><th>Verein</th>{% if not compact %}<th class="num wkc" title="Wettkämpfe">WK</th>{% endif %}<th class="num" title="Einzelpunkte">Einzel</th><th class="num" title="Teampunkte">Punkte</th></tr></thead>
+<thead><tr><th class="num">Pl.</th><th>Verein</th>{% if not compact %}<th class="num wkc" title="Wettkämpfe">WK</th>{% endif %}<th class="num" title="Einzelpunkte">{% if compact %}Einzelp.{% else %}<span class="lg">Einzelpunkte</span><span class="sh">Einzelp.</span>{% endif %}</th><th class="num" title="Teampunkte">{% if compact %}Teamp.{% else %}<span class="lg">Teampunkte</span><span class="sh">Teamp.</span>{% endif %}</th></tr></thead>
 <tbody>
 {% for r in lt.table %}
 <tr{% if r.rank == 1 %} class="lead"{% endif %}><td class="num">{{ r.rank }}</td><td>{{ T(r.key, r.team) }}</td>{% if not compact %}<td class="num wkc">{{ r.n }}</td>{% endif %}
