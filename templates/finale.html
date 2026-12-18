@@ -4,6 +4,7 @@
 <p class="crumbs"><a href="{{ base }}saison/{{ f.season }}.html">Saison {{ M.seasonfmt(f.season) }}</a> · <a href="{{ base }}saisons.html">Alle Saisons</a></p>
 <h1>Bundesliga-Finale <span class="muted">{{ M.seasonfmt(f.season) }}</span></h1>
 <p class="lede">{{ f.date_from|date }} bis {{ f.date_to|date }} in {{ f.place }}. Die besten vier Teams aus Nord und Süd ermitteln im K.-o.-System den Deutschen Meister.</p>
+{% if missing %}<div class="note"><b>Hinweis:</b> Für die Finals {% for s in missing %}{{ M.seasonfmt(s) }}{% if not loop.last %}, {% endif %}{% endfor %} fehlen die Ergebnisse noch. Sie werden ergänzt, sobald die Daten vorliegen.</div>{% endif %}
 <div class="tsel" role="group" aria-label="Saison"><a href="index.html">Übersicht</a>{% for s in all_finals %}<a href="{{ s }}.html"{% if s == f.season %} class="on"{% endif %}>{{ M.seasonfmt(s) }}</a>{% endfor %}</div>
 <div class="grid2">
 <section class="card"><h2>Platzierungen</h2>

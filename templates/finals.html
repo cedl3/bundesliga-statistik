@@ -3,6 +3,7 @@
 {% block content %}
 <h1>Bundesliga-Finale</h1>
 <p class="lede">Die besten Teams aus Nord und Süd ermitteln im K.-o.-System den Deutschen Meister. Das Finale zählt nicht in die Liga-Statistiken und Rekorde. Ergebnisse liegen nur für {% for s in finals %}{{ M.seasonfmt(s) }}{% if not loop.last %} und {% endif %}{% endfor %} vor.</p>
+{% if missing %}<div class="note"><b>Hinweis:</b> Für die Finals {% for s in missing %}{{ M.seasonfmt(s) }}{% if not loop.last %}, {% endif %}{% endfor %} fehlen die Ergebnisse noch. Sie werden ergänzt, sobald die Daten vorliegen.</div>{% endif %}
 <div class="tsel" role="group" aria-label="Saison"><a href="index.html" class="on">Übersicht</a>{% for s in finals %}<a href="{{ s }}.html">{{ M.seasonfmt(s) }}</a>{% endfor %}</div>
 <section class="card"><h2>Platzierungen</h2>
 <table class="data"><thead><tr><th>Saison</th><th>Ort</th><th>Deutscher Meister</th><th>Platz 2</th><th>Platz 3</th></tr></thead><tbody>

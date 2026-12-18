@@ -159,3 +159,4 @@ table.data.standings th.num{max-width:none;overflow:visible}th .sh{display:none}
 .grid3{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
 main.finmode>*:not(.tview):not(.tsel):not(h1):not(.lede):not(.crumbs){display:none}.gsearch{max-width:220px}
 @media (min-width:641px){.top nav{gap:14px}.top{gap:8px 18px}.gsearch{flex:1 1 140px}}
+.note{background:color-mix(in srgb,var(--accent) 8%,var(--surface));border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));border-radius:8px;padding:10px 14px;margin:0 0 16px;font-size:14px}

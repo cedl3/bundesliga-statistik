@@ -1472,7 +1472,7 @@ def main():
         top = sorted((r for m in f["matches"] for d in m["duels"] for side in ("home", "away")
                       for r in [{"pk": person_key(d[side]["name"]), "total": d[side]["total"], "m": m,
                                  "tk": m["hk"] if side == "home" else m["ak"]}]), key=lambda r: -r["total"])[:5]
-        render("finale.html", f"finale/{fs}.html", f=f, top=top, all_finals=finals)
+        render("finale.html", f"finale/{fs}.html", missing=[x for x in season_ids if x != current and x not in finals], f=f, top=top, all_finals=finals)
     if finals:
         fres = sorted(({"pk": person_key(d[sd]["name"]), "total": d[sd]["total"], "m": m, "s": fs,
                         "tk": m["hk"] if sd == "home" else m["ak"], "team": m["home"] if sd == "home" else m["away"]}
@@ -1483,7 +1483,7 @@ def main():
                         for tk, tn, tot, on in ((m["hk"], m["home"], m["home_total"], m["away"]), (m["ak"], m["away"], m["away_total"], m["home"]))),
                        key=lambda r: -r["total"])[:10]
         fmost = sorted((p for p in persons.values() if p["finals"]), key=lambda p: (-p["finals_sum"]["n"], -p["finals_sum"]["w"], -(p["finals_sum"]["avg"] or 0)))[:15]
-        render("finals.html", "finale/index.html", finals=finals, fres=fres, fteam=fteam, fmost=fmost)
+        render("finals.html", "finale/index.html", missing=[x for x in season_ids if x != current and x not in finals], finals=finals, fres=fres, fteam=fteam, fmost=fmost)
     render("saisons.html", "saisons.html", finals=finals, summaries=summaries, ns_chart=ns_chart, ns_rows=ns_rows,
            champions={s: {lt["group"]: lt["table"][0] for (ss, _), lt in league_tables.items()
                           if ss == s and lt["tier"] == 1 and lt["table"]} for s in season_ids})
