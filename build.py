@@ -837,6 +837,18 @@ def rank_progress(lt):
     return [d["day"] for d in days], ranks, pts
 
 
+def table_after(lt, day):
+    """Tabelle nach dem Wettkampftag `day` (letzter Stand = angezeigte Tabelle)."""
+    days = [d for d in lt["matchdays"] if any(m["played"] for m in d["matches"])]
+    if days and days[-1]["day"] == day:
+        return lt["table"]
+    idx = next(i for i, d in enumerate(lt["matchdays"]) if d["day"] == day)
+    tab = compute_table({"matchdays": lt["matchdays"][:idx + 1]})
+    for r in tab:
+        r["key"] = team_key(r["team"])
+    return tab
+
+
 def rank_chart(lt, hl=None, width=720):
     """Saisonverlauf als Platzierungsdiagramm. hl: Vereinsschlüssel, der hervorgehoben wird."""
     days, ranks, pts = rank_progress(lt)
@@ -1006,10 +1018,14 @@ def weekend_reviews(duels, matches, league_tables, persons):
                     i = days.index(lastday)
                     firstday = min(m["day"] for m in ms if m["league"] == slug)
                     j = days.index(firstday) - 1  # Stand vor dem Wochenende
-                    for k in sorted((k for k in ranks if ranks[k][i]), key=lambda k: ranks[k][i]):
-                        before = ranks[k][j] if j >= 0 else None
-                        leads.append({"league": slug, "league_name": lt["name"], "tk": k, "pts": pts[k][i], "day": lastday,
-                                      "rank": ranks[k][i], "chg": (before - ranks[k][i]) if before else None})
+                    for r in table_after(lt, lastday):
+                        if not r["n"]:
+                            continue
+                        k = r["key"]
+                        before = ranks[k][j] if j >= 0 and k in ranks else None
+                        leads.append({"league": slug, "league_name": lt["name"], "tk": k, "team": r["team"], "day": lastday,
+                                      "rank": r["rank"], "n": r["n"], "ind": r["ind"], "pts": r["pts"],
+                                      "chg": (before - r["rank"]) if before else None})
                 v["leads"] = leads
                 v["pbs_all"] = list({r["pk"]: r for r in sorted((r for dd in v["days"] for r in dd["pbs"]),
                                                                   key=lambda r: (r["total"], -r["seq"]))}.values())[::-1]
