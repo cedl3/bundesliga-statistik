@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% import "macros.html" as M with context %}
+{% block title %}Bundesliga-Finale{% endblock %}
+{% block content %}
+<h1>Bundesliga-Finale</h1>
+<p class="lede">Die besten Teams aus Nord und Süd ermitteln im K.-o.-System den Deutschen Meister. Das Finale zählt nicht in die Liga-Statistiken und Rekorde. Ergebnisse liegen nur für {% for s in finals %}{{ M.seasonfmt(s) }}{% if not loop.last %} und {% endif %}{% endfor %} vor.</p>
+<div class="tsel" role="group" aria-label="Saison"><a href="index.html" class="on">Übersicht</a>{% for s in finals %}<a href="{{ s }}.html">{{ M.seasonfmt(s) }}</a>{% endfor %}</div>
+<section class="card"><h2>Platzierungen</h2>
+<table class="data"><thead><tr><th>Saison</th><th>Ort</th><th>Deutscher Meister</th><th>Platz 2</th><th>Platz 3</th></tr></thead><tbody>
+{% for s, f in finals|dictsort(reverse=true) %}{% set pl = f.places %}<tr><td class="nw"><a href="{{ s }}.html"><b>{{ M.seasonfmt(s) }}</b></a></td><td class="small">{{ f.place }}</td>{% for n in [1, 2, 3] %}<td>{% for x in pl if x.place == n %}{{ M.T(x.tk, x.team) }}{% endfor %}</td>{% endfor %}</tr>{% endfor %}
+</tbody></table></section>
+<div class="grid2">
+<section class="card"><h2>Beste Einzelergebnisse</h2>
+<table class="data"><tbody>{% for r in fres %}<tr><td class="num strong"><a class="rl" href="{{ r.s }}.html#{{ r.m.anchor }}">{{ r.total }}</a></td><td>{{ M.P(r.pk) }}</td><td class="small">{{ M.T(r.tk, r.team) }}</td><td class="small muted nw">{{ M.seasonfmt(r.s) }}, {{ r.m.round_name }}</td></tr>{% endfor %}</tbody></table></section>
+<section class="card"><h2>Beste Teamergebnisse</h2>
+<table class="data"><tbody>{% for r in fteam %}<tr><td class="num strong"><a class="rl" href="{{ r.s }}.html#{{ r.m.anchor }}">{{ r.total }}</a></td><td>{{ M.T(r.tk, r.team) }}</td><td class="small muted">gegen {{ r.opp }}</td><td class="small muted nw">{{ M.seasonfmt(r.s) }}, {{ r.m.round_name }}</td></tr>{% endfor %}</tbody></table></section>
+</div>
+<section class="card"><h2>Meiste Finalduelle</h2>
+<table class="data"><thead><tr><th>Name</th><th class="num">Antr.</th><th class="num">S:N</th><th class="num">Ø</th></tr></thead><tbody>
+{% for p in fmost %}<tr><td>{{ M.P(p.pk) }}</td><td class="num">{{ p.finals_sum.n }}</td><td class="num">{{ p.finals_sum.w }}:{{ p.finals_sum.l }}</td><td class="num strong">{{ p.finals_sum.avg|de(2) if p.finals_sum.avg else '–' }}</td></tr>{% endfor %}
+</tbody></table></section>
+{% endblock %}

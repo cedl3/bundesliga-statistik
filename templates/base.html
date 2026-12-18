@@ -16,6 +16,7 @@
     <a href="{{ base }}vereine.html">Vereine</a>
     <a href="{{ base }}schuetzen.html">Schütz*innen</a>
     <a href="{{ base }}rekorde.html">Rekorde</a>
+    {% if has_finals %}<a href="{{ base }}finale/index.html">Finale</a>{% endif %}
     <a href="{{ base }}wechsel.html">Wechsel</a>
   </nav>
   <div class="gsearch"><input type="search" placeholder="Name oder Verein suchen" aria-label="Suche" autocomplete="off" data-base="{{ base }}"><ul class="gs-list" hidden></ul></div>

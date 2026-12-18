@@ -1,0 +1,1236 @@
+{
+ "2010-11": {
+  "season": "2010-11",
+  "matches": [
+   {
+    "round": "viertel",
+    "home": "Sgi Waldenburg",
+    "away": "SSGi Bremen-Bassum I",
+    "home_points": 3,
+    "away_points": 2,
+    "home_total": 1886,
+    "away_total": 1875,
+    "duels": [
+     {
+      "pos": 1,
+      "home": {
+       "name": "Ustaoglu, Abdullah",
+       "total": 384,
+       "point": 0
+      },
+      "away": {
+       "name": "Kostevych, Olena",
+       "total": 385,
+       "point": 1
+      }
+     },
+     {
+      "pos": 2,
+      "home": {
+       "name": "Heise, Michael",
+       "total": 372,
+       "point": 1
+      },
+      "away": {
+       "name": "Grieskamp, Albert",
+       "total": 368,
+       "point": 0
+      }
+     },
+     {
+      "pos": 3,
+      "home": {
+       "name": "Grozdeva, Maria",
+       "total": 386,
+       "point": 1
+      },
+      "away": {
+       "name": "Gevorgjan, Artur",
+       "total": 381,
+       "point": 0
+      }
+     },
+     {
+      "pos": 4,
+      "home": {
+       "name": "Heise, Andreas",
+       "total": 375,
+       "point": 0
+      },
+      "away": {
+       "name": "Noeske, Antje",
+       "total": 376,
+       "point": 1
+      }
+     },
+     {
+      "pos": 5,
+      "home": {
+       "name": "Renner, Wolfgang",
+       "total": 369,
+       "point": 1
+      },
+      "away": {
+       "name": "Sandmann, Sascha",
+       "total": 365,
+       "point": 0
+      }
+     }
+    ]
+   },
+   {
+    "round": "viertel",
+    "home": "SpSch TSV Ötlingen",
+    "away": "SV 1935 Kriftel",
+    "home_points": 1,
+    "away_points": 3,
+    "home_total": 1848,
+    "away_total": 1860,
+    "duels": [
+     {
+      "pos": 1,
+      "home": {
+       "name": "Lengerer, Patrik",
+       "total": 369,
+       "point": 0
+      },
+      "away": {
+       "name": "Reitz, Christian",
+       "total": 375,
+       "point": 1
+      }
+     },
+     {
+      "pos": 2,
+      "home": {
+       "name": "Braun, Leo",
+       "total": 374,
+       "point": 1
+      },
+      "away": {
+       "name": "Bartkow-Kwiatowska, Beata",
+       "total": 373,
+       "point": 0
+      }
+     },
+     {
+      "pos": 3,
+      "home": {
+       "name": "Geipel, Markus",
+       "total": 372,
+       "point": 0
+      },
+      "away": {
+       "name": "Sänger, Dominik",
+       "total": 378,
+       "point": 1
+      }
+     },
+     {
+      "pos": 4,
+      "home": {
+       "name": "Rieger, Achim",
+       "total": 369,
+       "point": 0
+      },
+      "away": {
+       "name": "Heinen, Dirk",
+       "total": 370,
+       "point": 1
+      }
+     },
+     {
+      "pos": 5,
+      "home": {
+       "name": "Scharpf, Stefan",
+       "total": 364,
+       "point": 0
+      },
+      "away": {
+       "name": "van der Burg, Thomas",
+       "total": 364,
+       "point": 0
+      }
+     }
+    ]
+   },
+   {
+    "round": "viertel",
+    "home": "SV Kelheim-Gmünd",
+    "away": "SB Broistedt",
+    "home_points": 2,
+    "away_points": 3,
+    "home_total": 1866,
+    "away_total": 1867,
+    "duels": [
+     {
+      "pos": 1,
+      "home": {
+       "name": "Sekaric, Jasna",
+       "total": 381,
+       "point": 1
+      },
+      "away": {
+       "name": "Meyer, Hans Jörg",
+       "total": 379,
+       "point": 0
+      }
+     },
+     {
+      "pos": 2,
+      "home": {
+       "name": "Rosner, Sebastian",
+       "total": 368,
+       "point": 0
+      },
+      "away": {
+       "name": "Scheuber, Patrick",
+       "total": 369,
+       "point": 1
+      }
+     },
+     {
+      "pos": 3,
+      "home": {
+       "name": "Dorjsuren, Munkhbayar",
+       "total": 368,
+       "point": 0
+      },
+      "away": {
+       "name": "Hoppe, Thomas",
+       "total": 372,
+       "point": 1
+      }
+     },
+     {
+      "pos": 4,
+      "home": {
+       "name": "Schultheiß, Christoph",
+       "total": 373,
+       "point": 0
+      },
+      "away": {
+       "name": "Peirick, Michael",
+       "total": 376,
+       "point": 1
+      }
+     },
+     {
+      "pos": 5,
+      "home": {
+       "name": "Piechaczek, Tobias",
+       "total": 376,
+       "point": 1
+      },
+      "away": {
+       "name": "Ullrich, Florian",
+       "total": 371,
+       "point": 0
+      }
+     }
+    ]
+   },
+   {
+    "round": "viertel",
+    "home": "SSG Dynamit Fürth",
+    "away": "PSV Olympia Berlin",
+    "home_points": 2,
+    "away_points": 3,
+    "home_total": 1870,
+    "away_total": 1891,
+    "duels": [
+     {
+      "pos": 1,
+      "home": {
+       "name": "Meyerhoff, Susanne",
+       "total": 379,
+       "point": 1
+      },
+      "away": {
+       "name": "Knapik, Wojciech",
+       "total": 376,
+       "point": 0
+      }
+     },
+     {
+      "pos": 2,
+      "home": {
+       "name": "Verdicchio-Krause, Claudia",
+       "total": 375,
+       "point": 0
+      },
+      "away": {
+       "name": "Schmidt, Florian",
+       "total": 376,
+       "point": 1
+      }
+     },
+     {
+      "pos": 3,
+      "home": {
+       "name": "Pfundstein, Kathrin",
+       "total": 378,
+       "point": 1
+      },
+      "away": {
+       "name": "Thurmann, Stefanie",
+       "total": 375,
+       "point": 0
+      }
+     },
+     {
+      "pos": 4,
+      "home": {
+       "name": "Kelch, Christian",
+       "total": 375,
+       "point": 0
+      },
+      "away": {
+       "name": "Rexin, Torsten",
+       "total": 384,
+       "point": 1
+      }
+     },
+     {
+      "pos": 5,
+      "home": {
+       "name": "Krause, Gordon",
+       "total": 363,
+       "point": 0
+      },
+      "away": {
+       "name": "Potteck, Uwe",
+       "total": 380,
+       "point": 1
+      }
+     }
+    ]
+   },
+   {
+    "round": "halb",
+    "home": "Sgi Waldenburg",
+    "away": "SB Broistedt",
+    "home_points": 5,
+    "away_points": 0,
+    "home_total": 1903,
+    "away_total": 1888,
+    "duels": [
+     {
+      "pos": 1,
+      "home": {
+       "name": "Ustaoglu, Abdullah",
+       "total": 386,
+       "point": 1
+      },
+      "away": {
+       "name": "Meyer, Hans Jörg",
+       "total": 384,
+       "point": 0
+      }
+     },
+     {
+      "pos": 2,
+      "home": {
+       "name": "Heise, Michael",
+       "total": 381,
+       "point": 1
+      },
+      "away": {
+       "name": "Scheuber, Patrick",
+       "total": 379,
+       "point": 0
+      }
+     },
+     {
+      "pos": 3,
+      "home": {
+       "name": "Grozdeva, Maria",
+       "total": 378,
+       "point": 1
+      },
+      "away": {
+       "name": "Hoppe, Thomas",
+       "total": 374,
+       "point": 0
+      }
+     },
+     {
+      "pos": 4,
+      "home": {
+       "name": "Heise, Andreas",
+       "total": 380,
+       "point": 1
+      },
+      "away": {
+       "name": "Peirick, Michael",
+       "total": 377,
+       "point": 0
+      }
+     },
+     {
+      "pos": 5,
+      "home": {
+       "name": "Renner, Wolfgang",
+       "total": 378,
+       "point": 1
+      },
+      "away": {
+       "name": "Keune, Andreas",
+       "total": 374,
+       "point": 0
+      }
+     }
+    ]
+   },
+   {
+    "round": "halb",
+    "home": "SV 1935 Kriftel",
+    "away": "PSV Olympia Berlin",
+    "home_points": 2,
+    "away_points": 3,
+    "home_total": 1878,
+    "away_total": 1886,
+    "duels": [
+     {
+      "pos": 1,
+      "home": {
+       "name": "Reitz, Christian",
+       "total": 382,
+       "point": 1
+      },
+      "away": {
+       "name": "Knapik, Wojciech",
+       "total": 379,
+       "point": 0
+      }
+     },
+     {
+      "pos": 2,
+      "home": {
+       "name": "Bartkow-Kwiatowska, Beata",
+       "total": 379,
+       "point": 0
+      },
+      "away": {
+       "name": "Schmidt, Florian",
+       "total": 380,
+       "point": 1
+      }
+     },
+     {
+      "pos": 3,
+      "home": {
+       "name": "Sänger, Dominik",
+       "total": 378,
+       "point": 1
+      },
+      "away": {
+       "name": "Thurmann, Stefanie",
+       "total": 376,
+       "point": 0
+      }
+     },
+     {
+      "pos": 4,
+      "home": {
+       "name": "Heinen, Dirk",
+       "total": 374,
+       "point": 0
+      },
+      "away": {
+       "name": "Rexin, Torsten",
+       "total": 376,
+       "point": 1
+      }
+     },
+     {
+      "pos": 5,
+      "home": {
+       "name": "Rink, Thomas",
+       "total": 365,
+       "point": 0
+      },
+      "away": {
+       "name": "Potteck, Uwe",
+       "total": 375,
+       "point": 1
+      }
+     }
+    ]
+   },
+   {
+    "round": "bronze",
+    "home": "SB Broistedt",
+    "away": "SV 1935 Kriftel",
+    "home_points": 1,
+    "away_points": 4,
+    "home_total": 1882,
+    "away_total": 1890,
+    "duels": [
+     {
+      "pos": 1,
+      "home": {
+       "name": "Meyer, Hans Jörg",
+       "total": 382,
+       "point": 0
+      },
+      "away": {
+       "name": "Reitz, Christian",
+       "total": 383,
+       "point": 1
+      }
+     },
+     {
+      "pos": 2,
+      "home": {
+       "name": "Scheuber, Patrick",
+       "total": 384,
+       "point": 1
+      },
+      "away": {
+       "name": "Bartkow-Kwiatowska, Beata",
+       "total": 374,
+       "point": 0
+      }
+     },
+     {
+      "pos": 3,
+      "home": {
+       "name": "Hoppe, Thomas",
+       "total": 375,
+       "point": 0
+      },
+      "away": {
+       "name": "Sänger, Dominik",
+       "total": 387,
+       "point": 1
+      }
+     },
+     {
+      "pos": 4,
+      "home": {
+       "name": "Peirick, Michael",
+       "total": 371,
+       "point": 0
+      },
+      "away": {
+       "name": "Heinen, Dirk",
+       "total": 374,
+       "point": 1
+      }
+     },
+     {
+      "pos": 5,
+      "home": {
+       "name": "Ullrich, Florian",
+       "total": 370,
+       "point": 0
+      },
+      "away": {
+       "name": "van de Burg, Thomas",
+       "total": 372,
+       "point": 1
+      }
+     }
+    ]
+   },
+   {
+    "round": "gold",
+    "home": "Sgi Waldenburg",
+    "away": "PSV Olympia Berlin",
+    "home_points": 3,
+    "away_points": 1,
+    "home_total": 1899,
+    "away_total": 1891,
+    "duels": [
+     {
+      "pos": 1,
+      "home": {
+       "name": "Ustaoglu, Abdullah",
+       "total": 389,
+       "point": 1
+      },
+      "away": {
+       "name": "Knapik, Wojciech",
+       "total": 386,
+       "point": 0
+      }
+     },
+     {
+      "pos": 2,
+      "home": {
+       "name": "Heise, Michael",
+       "total": 383,
+       "point": 1
+      },
+      "away": {
+       "name": "Schmidt, Florian",
+       "total": 377,
+       "point": 0
+      }
+     },
+     {
+      "pos": 3,
+      "home": {
+       "name": "Grozdeva, Maria",
+       "total": 380,
+       "point": 0
+      },
+      "away": {
+       "name": "Thurmann, Stefanie",
+       "total": 382,
+       "point": 1
+      }
+     },
+     {
+      "pos": 4,
+      "home": {
+       "name": "Heise, Andreas",
+       "total": 373,
+       "point": 1
+      },
+      "away": {
+       "name": "Rexin, Torsten",
+       "total": 372,
+       "point": 0
+      }
+     },
+     {
+      "pos": 5,
+      "home": {
+       "name": "Renner, Wolfgang",
+       "total": 374,
+       "point": 0
+      },
+      "away": {
+       "name": "Potteck, Uwe",
+       "total": 374,
+       "point": 0
+      }
+     }
+    ]
+   }
+  ],
+  "date_from": "2011-02-05",
+  "date_to": "2011-02-06",
+  "place": "Paderborn",
+  "source": "DSB-Archiv 2010-11, Finalergebnisheft 2011.pdf"
+ },
+ "2025-26": {
+  "season": "2025-26",
+  "matches": [
+   {
+    "round": "viertel",
+    "home": "SV Falke Dasbach",
+    "away": "ESV Weil am Rhein",
+    "home_points": 1,
+    "away_points": 4,
+    "home_total": 1846,
+    "away_total": 1872,
+    "duels": [
+     {
+      "pos": 1,
+      "home": {
+       "name": "Hembre, Mattis",
+       "total": 374,
+       "point": 0
+      },
+      "away": {
+       "name": "Schwald, Michael",
+       "total": 384,
+       "point": 1
+      }
+     },
+     {
+      "pos": 2,
+      "home": {
+       "name": "Haas, Philipp",
+       "total": 369,
+       "point": 0
+      },
+      "away": {
+       "name": "Grisoni, Cédric",
+       "total": 370,
+       "point": 1
+      }
+     },
+     {
+      "pos": 3,
+      "home": {
+       "name": "Bahrmann, Ann-Kathrin",
+       "total": 374,
+       "point": 0
+      },
+      "away": {
+       "name": "Meyer, Patrick",
+       "total": 381,
+       "point": 1
+      }
+     },
+     {
+      "pos": 4,
+      "home": {
+       "name": "Braun, Lars",
+       "total": 364,
+       "point": 0
+      },
+      "away": {
+       "name": "Schaich, Enrico",
+       "total": 375,
+       "point": 1
+      }
+     },
+     {
+      "pos": 5,
+      "home": {
+       "name": "Schwender, Matthias",
+       "total": 365,
+       "point": 1
+      },
+      "away": {
+       "name": "Garconnot, Sylvain",
+       "total": 362,
+       "point": 0
+      }
+     }
+    ]
+   },
+   {
+    "round": "viertel",
+    "home": "Sp.Sch.St.Seb.Pier2000",
+    "away": "SV Waldkirch",
+    "home_points": 3,
+    "away_points": 2,
+    "home_total": 1859,
+    "away_total": 1846,
+    "duels": [
+     {
+      "pos": 1,
+      "home": {
+       "name": "Jako, Miriam",
+       "total": 379,
+       "point": 0
+      },
+      "away": {
+       "name": "Kindig, Alexander",
+       "total": 380,
+       "point": 1
+      }
+     },
+     {
+      "pos": 2,
+      "home": {
+       "name": "Kremser, Markus",
+       "total": 381,
+       "point": 1
+      },
+      "away": {
+       "name": "Aas, Ole-Harald",
+       "total": 376,
+       "point": 0
+      }
+     },
+     {
+      "pos": 3,
+      "home": {
+       "name": "Kaulen, Tobias",
+       "total": 365,
+       "point": 0
+      },
+      "away": {
+       "name": "Baamann, Theresia",
+       "total": 367,
+       "point": 1
+      }
+     },
+     {
+      "pos": 4,
+      "home": {
+       "name": "Januszek, Robin",
+       "total": 369,
+       "point": 1
+      },
+      "away": {
+       "name": "Holderried, Michael",
+       "total": 360,
+       "point": 0
+      }
+     },
+     {
+      "pos": 5,
+      "home": {
+       "name": "Verbist, Shane",
+       "total": 365,
+       "point": 1
+      },
+      "away": {
+       "name": "Gmeinder, Ronja",
+       "total": 363,
+       "point": 0
+      }
+     }
+    ]
+   },
+   {
+    "round": "viertel",
+    "home": "PSV Olympia Berlin I",
+    "away": "SV Kelheim-Gmünd",
+    "home_points": 2,
+    "away_points": 3,
+    "home_total": 1861,
+    "away_total": 1878,
+    "duels": [
+     {
+      "pos": 1,
+      "home": {
+       "name": "Giancamilli, Chiara",
+       "total": 375,
+       "point": 0
+      },
+      "away": {
+       "name": "Solari, Jason",
+       "total": 382,
+       "point": 1
+      }
+     },
+     {
+      "pos": 2,
+      "home": {
+       "name": "Obenaus, David",
+       "total": 371,
+       "point": 0
+      },
+      "away": {
+       "name": "Grimm, Philipp",
+       "total": 379,
+       "point": 1
+      }
+     },
+     {
+      "pos": 3,
+      "home": {
+       "name": "Kabisch, Leon",
+       "total": 377,
+       "point": 1
+      },
+      "away": {
+       "name": "Köppl, Andreas",
+       "total": 376,
+       "point": 0
+      }
+     },
+     {
+      "pos": 4,
+      "home": {
+       "name": "Knapik, Wojciech",
+       "total": 371,
+       "point": 1
+      },
+      "away": {
+       "name": "Weiß, Simon",
+       "total": 369,
+       "point": 0
+      }
+     },
+     {
+      "pos": 5,
+      "home": {
+       "name": "Johann, Maren",
+       "total": 367,
+       "point": 0
+      },
+      "away": {
+       "name": "Schultheiß, Christoph",
+       "total": 372,
+       "point": 1
+      }
+     }
+    ]
+   },
+   {
+    "round": "viertel",
+    "home": "SV 1935 Kriftel",
+    "away": "KKS Hambrücken",
+    "home_points": 4,
+    "away_points": 1,
+    "home_total": 1895,
+    "away_total": 1878,
+    "duels": [
+     {
+      "pos": 1,
+      "home": {
+       "name": "Reitz, Christian",
+       "total": 387,
+       "point": 0
+      },
+      "away": {
+       "name": "Walter, Robin",
+       "total": 394,
+       "point": 1
+      }
+     },
+     {
+      "pos": 2,
+      "home": {
+       "name": "Lunev, Ruslan",
+       "total": 386,
+       "point": 1
+      },
+      "away": {
+       "name": "Baumeister, Eduard",
+       "total": 375,
+       "point": 0
+      }
+     },
+     {
+      "pos": 3,
+      "home": {
+       "name": "Sänger, Dominik",
+       "total": 375,
+       "point": 1
+      },
+      "away": {
+       "name": "Fries, Hugo",
+       "total": 369,
+       "point": 0
+      }
+     },
+     {
+      "pos": 4,
+      "home": {
+       "name": "Otto, Fabian",
+       "total": 378,
+       "point": 1
+      },
+      "away": {
+       "name": "Becker, Celina Maria Paula",
+       "total": 375,
+       "point": 0
+      }
+     },
+     {
+      "pos": 5,
+      "home": {
+       "name": "Geis, Oliver",
+       "total": 369,
+       "point": 1
+      },
+      "away": {
+       "name": "Wußler, Marco",
+       "total": 365,
+       "point": 0
+      }
+     }
+    ]
+   },
+   {
+    "round": "halb",
+    "home": "Sp.Sch.St.Seb.Pier2000",
+    "away": "SV Kelheim-Gmünd",
+    "home_points": 1,
+    "away_points": 3,
+    "home_total": 1860,
+    "away_total": 1883,
+    "duels": [
+     {
+      "pos": 1,
+      "home": {
+       "name": "Jako, Miriam",
+       "total": 381,
+       "point": 0
+      },
+      "away": {
+       "name": "Solari, Jason",
+       "total": 384,
+       "point": 1
+      }
+     },
+     {
+      "pos": 2,
+      "home": {
+       "name": "Kremser, Markus",
+       "total": 381,
+       "point": 1
+      },
+      "away": {
+       "name": "Grimm, Philipp",
+       "total": 377,
+       "point": 0
+      }
+     },
+     {
+      "pos": 3,
+      "home": {
+       "name": "Kaulen, Tobias",
+       "total": 371,
+       "point": 0
+      },
+      "away": {
+       "name": "Köppl, Andreas",
+       "total": 378,
+       "point": 1
+      }
+     },
+     {
+      "pos": 4,
+      "home": {
+       "name": "Januszek, Robin",
+       "total": 359,
+       "point": 0
+      },
+      "away": {
+       "name": "Weiß, Simon",
+       "total": 376,
+       "point": 1
+      }
+     },
+     {
+      "pos": 5,
+      "home": {
+       "name": "Kögler, Andreas",
+       "total": 368,
+       "point": 0
+      },
+      "away": {
+       "name": "Schultheiß, Christoph",
+       "total": 368,
+       "point": 0
+      }
+     }
+    ]
+   },
+   {
+    "round": "halb",
+    "home": "ESV Weil am Rhein",
+    "away": "SV 1935 Kriftel",
+    "home_points": 1,
+    "away_points": 4,
+    "home_total": 1893,
+    "away_total": 1908,
+    "duels": [
+     {
+      "pos": 1,
+      "home": {
+       "name": "Schwald, Michael",
+       "total": 385,
+       "point": 0
+      },
+      "away": {
+       "name": "Reitz, Christian",
+       "total": 386,
+       "point": 1
+      }
+     },
+     {
+      "pos": 2,
+      "home": {
+       "name": "Grisoni, Cédric",
+       "total": 378,
+       "point": 0
+      },
+      "away": {
+       "name": "Lunev, Ruslan",
+       "total": 391,
+       "point": 1
+      }
+     },
+     {
+      "pos": 3,
+      "home": {
+       "name": "Meyer, Patrick",
+       "total": 378,
+       "point": 1
+      },
+      "away": {
+       "name": "Sänger, Dominik",
+       "total": 375,
+       "point": 0
+      }
+     },
+     {
+      "pos": 4,
+      "home": {
+       "name": "Schaich, Enrico",
+       "total": 376,
+       "point": 0
+      },
+      "away": {
+       "name": "Otto, Fabian",
+       "total": 379,
+       "point": 1
+      }
+     },
+     {
+      "pos": 5,
+      "home": {
+       "name": "Schelken, Nathalie",
+       "total": 376,
+       "point": 0
+      },
+      "away": {
+       "name": "Schenk, Maximilian",
+       "total": 377,
+       "point": 1
+      }
+     }
+    ]
+   },
+   {
+    "round": "bronze",
+    "home": "Sp.Sch.St.Seb.Pier2000",
+    "away": "ESV Weil am Rhein",
+    "home_points": 2,
+    "away_points": 3,
+    "home_total": 1873,
+    "away_total": 1888,
+    "duels": [
+     {
+      "pos": 1,
+      "home": {
+       "name": "Jako, Miriam",
+       "total": 375,
+       "point": 0
+      },
+      "away": {
+       "name": "Schwald, Michael",
+       "total": 390,
+       "point": 1
+      }
+     },
+     {
+      "pos": 2,
+      "home": {
+       "name": "Kremser, Markus",
+       "total": 379,
+       "point": 1
+      },
+      "away": {
+       "name": "Grisoni, Cédric",
+       "total": 378,
+       "point": 0
+      }
+     },
+     {
+      "pos": 3,
+      "home": {
+       "name": "Kaulen, Tobias",
+       "total": 373,
+       "point": 0
+      },
+      "away": {
+       "name": "Meyer, Patrick",
+       "total": 377,
+       "point": 1
+      }
+     },
+     {
+      "pos": 4,
+      "home": {
+       "name": "Januszek, Robin",
+       "total": 374,
+       "point": 0
+      },
+      "away": {
+       "name": "Schaich, Enrico",
+       "total": 376,
+       "point": 1
+      }
+     },
+     {
+      "pos": 5,
+      "home": {
+       "name": "Kögler, Andreas",
+       "total": 372,
+       "point": 1
+      },
+      "away": {
+       "name": "Schelken, Nathalie",
+       "total": 367,
+       "point": 0
+      }
+     }
+    ]
+   },
+   {
+    "round": "gold",
+    "home": "SV Kelheim-Gmünd",
+    "away": "SV 1935 Kriftel",
+    "home_points": 3,
+    "away_points": 2,
+    "home_total": 1879,
+    "away_total": 1880,
+    "duels": [
+     {
+      "pos": 1,
+      "home": {
+       "name": "Solari, Jason",
+       "total": 379,
+       "point": 0
+      },
+      "away": {
+       "name": "Reitz, Christian",
+       "total": 384,
+       "point": 1
+      }
+     },
+     {
+      "pos": 2,
+      "home": {
+       "name": "Grimm, Philipp",
+       "total": 381,
+       "point": 1
+      },
+      "away": {
+       "name": "Lunev, Ruslan",
+       "total": 376,
+       "point": 0
+      }
+     },
+     {
+      "pos": 3,
+      "home": {
+       "name": "Köppl, Andreas",
+       "total": 375,
+       "point": 1
+      },
+      "away": {
+       "name": "Sänger, Dominik",
+       "total": 374,
+       "point": 0
+      }
+     },
+     {
+      "pos": 4,
+      "home": {
+       "name": "Weiß, Simon",
+       "total": 373,
+       "point": 0
+      },
+      "away": {
+       "name": "Otto, Fabian",
+       "total": 378,
+       "point": 1
+      }
+     },
+     {
+      "pos": 5,
+      "home": {
+       "name": "Schultheiß, Christoph",
+       "total": 371,
+       "point": 1
+      },
+      "away": {
+       "name": "Schenk, Maximilian",
+       "total": 368,
+       "point": 0
+      }
+     }
+    ]
+   }
+  ],
+  "date_from": "2026-02-07",
+  "date_to": "2026-02-08",
+  "place": "Rotenburg an der Fulda",
+  "source": "Ergebnisliste Bundesligafinale (von Cedric bereitgestellt)"
+ }
+}

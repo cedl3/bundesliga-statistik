@@ -5,7 +5,7 @@
 <h1>{{ p.name }}</h1>
 <p class="lede">{% for tk in p.team_keys %}{{ M.T(tk) }}{% if not loop.last %} · {% endif %}{% endfor %}
 <br><span class="muted">{{ p.seasons|length|saisons }} ({{ M.seasonfmt(p.first) }} bis {{ M.seasonfmt(p.last) }}){% if info and info.nation %} · {{ info.nation }}{% endif %}{{ M.F(p.foreign) }}</span></p>
-{% if views|length > 1 %}<div class="tsel" role="group" aria-label="Liga">{% for vw in views %}<button type="button" data-v="{{ vw.id }}"{% if loop.first %} class="on"{% endif %}>{{ vw.label }}</button>{% endfor %}</div>{% endif %}
+{% if views|length > 1 or p.finals %}<div class="tsel" role="group" aria-label="Liga">{% for vw in views %}<button type="button" data-v="{{ vw.id }}"{% if loop.first %} class="on"{% endif %}>{{ vw.label }}</button>{% endfor %}{% if p.finals %}<button type="button" data-v="fin">Finale</button>{% endif %}</div>{% endif %}
 {% for vw in views %}{% set p = vw.v %}<div class="tview" data-v="{{ vw.id }}"{% if not loop.first %} hidden{% endif %}>
 {{ M.BADGES(p.badges) }}
 <div class="kpis">
@@ -49,5 +49,12 @@
 </tbody></table></section>
 {% if vw.moves %}<section class="card"><h2>Vereinswechsel</h2>{{ M.MOVES(vw.moves, False) }}<p class="small muted">Saison davor / danach: Schnitt in der letzten Saison beim alten und in der ersten beim neuen Verein. Gesamt: alle Antritte für den jeweiligen Verein.</p></section>{% endif %}
 </div>{% endfor %}
+{% if p.finals %}<div class="tview" data-v="fin" hidden>
+<div class="kpis"><div><b>{{ p.finals_sum.n }}</b><span>Antritte im Finale</span></div><div><b>{{ p.finals_sum.w }}:{{ p.finals_sum.l }}</b><span>Siege:Niederlagen</span></div><div><b>{{ p.finals_sum.avg|de(2) if p.finals_sum.avg else '–' }}</b><span>Schnitt im Finale</span></div><div><b>{{ p.finals|map(attribute='total')|max }}</b><span>Bestes Finalergebnis</span></div></div>
+<section class="card"><h2>Bundesliga-Finale</h2>
+<p class="small muted">Das Finale zählt nicht in Gesamt, dort steht nur die Vorrunde. Finalergebnisse liegen nur für 2010/11 und 2025/26 vor.</p>
+<table class="data"><thead><tr><th>Saison</th><th>Runde</th><th>Verein</th><th class="num">Ringe</th><th class="num"></th><th class="num">Gegner*in</th><th></th></tr></thead><tbody>
+{% for r in p.finals %}<tr><td class="nw"><a href="{{ base }}finale/{{ r.season }}.html">{{ M.seasonfmt(r.season) }}</a></td><td class="small">{{ r.round_name }}</td><td class="small">{{ M.T(r.tk, r.team) }}</td><td class="num strong"><a class="rl" href="{{ base }}finale/{{ r.season }}.html#{{ r.anchor }}">{{ r.total }}</a></td><td class="num">{% if r.point == 1 %}<span class="res w">S</span>{% elif r.opp_point == 1 %}<span class="res l">N</span>{% else %}<span class="muted">–</span>{% endif %}</td><td class="num">{{ r.opp_total }}</td><td class="small">{{ M.P(r.opk) }} <span class="muted">({{ r.opp_team }})</span></td></tr>{% endfor %}
+</tbody></table></section></div>{% endif %}
 <p class="muted small">Schütz*innen werden über den Namen zusammengeführt. Abweichende Schreibweisen im Archiv können zu getrennten Profilen führen.</p>
 {% endblock %}

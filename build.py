@@ -1084,6 +1084,44 @@ def search_index(persons, team_list):
     return items
 
 
+# ---------------------------------------------------------------- Bundesliga-Finale
+FIN_ROUNDS = [("viertel", "Viertelfinale"), ("halb", "Halbfinale"), ("bronze", "Bronzefinale"), ("gold", "Finale")]
+
+
+def load_finals(team_names):
+    p = ROOT / "data" / "finals.json"
+    if not p.exists():
+        return {}
+    out = {}
+    rname = dict(FIN_ROUNDS)
+    for s, f in sorted(json.loads(p.read_text(encoding="utf-8")).items()):
+        ms = sorted(f["matches"], key=lambda m: [k for k, _ in FIN_ROUNDS].index(m["round"]))
+        for m in ms:
+            m["hk"], m["ak"] = team_key(m["home"]), team_key(m["away"])
+            m["home"], m["away"] = team_names.get(m["hk"], m["home"]), team_names.get(m["ak"], m["away"])
+            m.update(played=True, season=s, round_name=rname[m["round"]], anchor=f'{m["round"]}-{m["hk"]}-{m["ak"]}')
+            for du in m["duels"]:
+                for side in ("home", "away"):
+                    du[side].setdefault("shootoff", None)
+                    du[side]["series"] = None
+        places = {}
+        for m in ms:
+            win, lose = (m["hk"], m["ak"]) if m["home_points"] > m["away_points"] else (m["ak"], m["hk"])
+            if m["round"] == "gold":
+                places[win], places[lose] = 1, 2
+            elif m["round"] == "bronze":
+                places[win], places[lose] = 3, 4
+            elif m["round"] == "halb":
+                places.setdefault(lose, 3)
+            else:
+                places.setdefault(lose, 5)
+        names = {m["hk"]: m["home"] for m in ms} | {m["ak"]: m["away"] for m in ms}
+        f.update(matches=ms, rounds=[(k, n, [m for m in ms if m["round"] == k]) for k, n in FIN_ROUNDS],
+                 places=sorted(({"tk": k, "team": names[k], "place": v} for k, v in places.items()), key=lambda x: (x["place"], x["team"])))
+        out[s] = f
+    return out
+
+
 def main():
     seasons = load()
     season_ids = [s["season"] for s in seasons]
@@ -1091,6 +1129,25 @@ def main():
     duels, matches, team_names, roster, league_tables, foreign = build_model(seasons)
     FOREIGN.update(foreign)
     persons = build_stats(duels, matches, team_names, league_tables, season_ids)
+    finals = load_finals(team_names)
+    for p in persons.values():
+        p["finals"] = []
+    for s, f in finals.items():
+        for m in f["matches"]:
+            for du in m["duels"]:
+                for side, other, tk, ok, tn, on in (("home", "away", m["hk"], m["ak"], m["home"], m["away"]),
+                                                    ("away", "home", m["ak"], m["hk"], m["away"], m["home"])):
+                    pk = person_key(du[side]["name"])
+                    if pk in persons:
+                        persons[pk]["finals"].append({
+                            "season": s, "round": m["round"], "round_name": m["round_name"], "anchor": m["anchor"],
+                            "tk": tk, "team": tn, "otk": ok, "opp_team": on, "opk": person_key(du[other]["name"]),
+                            "total": du[side]["total"], "opp_total": du[other]["total"], "point": du[side]["point"],
+                            "opp_point": du[other]["point"]})
+    for p in persons.values():
+        fv = [r["total"] for r in p["finals"] if r["total"] >= MIN_VALID]
+        p["finals_sum"] = {"n": len(p["finals"]), "w": sum(r["point"] == 1 for r in p["finals"]),
+                           "l": sum(r["opp_point"] == 1 for r in p["finals"]), "avg": sum(fv) / len(fv) if fv else None}
 
     # Vereine
     teams = defaultdict(lambda: {"matches": [], "history": []})
@@ -1204,6 +1261,16 @@ def main():
                    for k, v in hm.items()}
         t["ha"]["missing"] = sorted(miss)
         t["badges"] = team_badges(tk, t["matches"], t["history"], current)
+        t["finals"] = []
+        for fs, f in finals.items():
+            pl = next((x["place"] for x in f["places"] if x["tk"] == tk), None)
+            if pl:
+                t["finals"].append({"season": fs, "place": pl, "matches": [m for m in f["matches"] if tk in (m["hk"], m["ak"])]})
+        champ = [x for x in t["finals"] if x["place"] == 1]
+        if champ:
+            t["badges"] = [{"label": ("" if len(champ) == 1 else f"{len(champ)}× ") + "Deutscher Meister",
+                            "tip": "Sieg im Bundesliga-Finale " + ", ".join(x["season"][:4] + "/" + x["season"][5:] for x in champ),
+                            "href": f'finale/{champ[-1]["season"]}.html'}] + t["badges"]
         t["cur_avg"] = team_season_avg(tk, [m for m in t["matches"] if m["season"] == current]) if t["current"] else None
         t["avg_all"] = team_season_avg(tk, t["matches"])
         t["only_cur"] = all(m["season"] == current for m in played)
@@ -1214,7 +1281,8 @@ def main():
                 t["views"].append({"id": f"t{tier}", "label": f"nur {tier}. BL", "tier": tier,
                                    "v": team_view(tk, [m for m in t["matches"] if m["tier"] == tier],
                                                   [r for r in tduels if r["tier"] == tier]),
-                                   "badges": team_badges(tk, [m for m in t["matches"] if m["tier"] == tier],
+                                   "badges": ([b for b in t["badges"] if "Deutscher Meister" in b["label"]] if tier == 1 else []) +
+                                             team_badges(tk, [m for m in t["matches"] if m["tier"] == tier],
                                                          [h for h in t["history"] if h["tier"] == tier], current)})
         if len(t["views"]) > 1:
             ct = t["current"]["tier"] if t["current"] else max(played, key=lambda m: m["seq"])["tier"]
@@ -1339,6 +1407,7 @@ def main():
     env.globals.update(league_opts=league_opts, current=current, seasons=season_ids, team_names=team_names, persons=persons,
                        MIN_DUELS_LIFE=MIN_DUELS_LIFE, MIN_DUELS_SEASON=MIN_DUELS_SEASON, MIN_DUELS_AVG=MIN_DUELS_AVG, MIN_VALID=MIN_VALID,
                        generated=seasons[-1].get("scraped_at", "")[:10])
+    env.globals["has_finals"] = bool(finals)
 
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -1384,7 +1453,7 @@ def main():
     for s in season_ids:
         lgs = sorted([lt for (ss, _), lt in league_tables.items() if ss == s],
                      key=lambda l: (l["tier"], l["group"] != "Nord", l["slug"]))
-        render("saison.html", f"saison/{s}.html", s=s, sm=summaries[s], leagues=lgs, hot=hot if s == current else None,
+        render("saison.html", f"saison/{s}.html", final=finals.get(s), s=s, sm=summaries[s], leagues=lgs, hot=hot if s == current else None,
                review_leagues=sorted(((k[1], league_tables[k]["name"], v) for k, v in review_pages.items() if k[0] == s),
                                      key=lambda x: (x[0][0], "nord" not in x[0], x[0])))
     (OUT / "rueckblick").mkdir(exist_ok=True)
@@ -1398,7 +1467,24 @@ def main():
                     next((o for w, o in reversed(other) if w["dates"][0] <= we["dates"][0]), other[0][1])
                 tabs.append({"label": league_tables[k]["name"].replace("Bundesliga", "BL"), "page": tgt["page"], "on": k[1] == slug})
             render("rueckblick.html", f"rueckblick/{vw['page']}.html", we=we, vw=vw, tabs=tabs, opts=[o for _, o in lst])
-    render("saisons.html", "saisons.html", summaries=summaries, ns_chart=ns_chart, ns_rows=ns_rows,
+    (OUT / "finale").mkdir(exist_ok=True)
+    for fs, f in finals.items():
+        top = sorted((r for m in f["matches"] for d in m["duels"] for side in ("home", "away")
+                      for r in [{"pk": person_key(d[side]["name"]), "total": d[side]["total"], "m": m,
+                                 "tk": m["hk"] if side == "home" else m["ak"]}]), key=lambda r: -r["total"])[:5]
+        render("finale.html", f"finale/{fs}.html", f=f, top=top, all_finals=finals)
+    if finals:
+        fres = sorted(({"pk": person_key(d[sd]["name"]), "total": d[sd]["total"], "m": m, "s": fs,
+                        "tk": m["hk"] if sd == "home" else m["ak"], "team": m["home"] if sd == "home" else m["away"]}
+                       for fs, f in finals.items() for m in f["matches"] for d in m["duels"] for sd in ("home", "away")),
+                      key=lambda r: (-r["total"], r["s"]))[:10]
+        fteam = sorted(({"tk": tk, "team": tn, "total": tot, "m": m, "s": fs, "opp": on}
+                        for fs, f in finals.items() for m in f["matches"]
+                        for tk, tn, tot, on in ((m["hk"], m["home"], m["home_total"], m["away"]), (m["ak"], m["away"], m["away_total"], m["home"]))),
+                       key=lambda r: -r["total"])[:10]
+        fmost = sorted((p for p in persons.values() if p["finals"]), key=lambda p: (-p["finals_sum"]["n"], -p["finals_sum"]["w"], -(p["finals_sum"]["avg"] or 0)))[:15]
+        render("finals.html", "finale/index.html", finals=finals, fres=fres, fteam=fteam, fmost=fmost)
+    render("saisons.html", "saisons.html", finals=finals, summaries=summaries, ns_chart=ns_chart, ns_rows=ns_rows,
            champions={s: {lt["group"]: lt["table"][0] for (ss, _), lt in league_tables.items()
                           if ss == s and lt["tier"] == 1 and lt["table"]} for s in season_ids})
     by_team = defaultdict(list)

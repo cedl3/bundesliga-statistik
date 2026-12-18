@@ -104,6 +104,7 @@ window.addEventListener('hashchange', openAnchor);
 openAnchor();
 // Sprachumschalter Deutsch/Englisch: übersetzt feste Texte im Browser, Namen bleiben unverändert
 const I18N = [
+  ['Bundesliga-Finale', 'Bundesliga final'], ['Deutscher Meister', 'German champion'], ['Deutsche Meistertitel', 'German titles'], ['Finalteilnahmen', 'Final appearances'], ['Beste Platzierung', 'Best placing'], ['Antritte im Finale', 'Appearances in finals'], ['Schnitt im Finale', 'Average in finals'], ['Bestes Finalergebnis', 'Best final result'], ['Viertelfinale', 'Quarter-final'], ['Halbfinale', 'Semi-final'], ['Bronzefinale', 'Bronze final'], ['Finale', 'Final'],
   ['Rückblick Wettkampfwochenende', 'Competition weekend review'],
   ['Zum ganzen Rückblick mit Überraschungen, Stechen und allen Bestleistungen', 'Full review with upsets, shoot-offs and all personal bests'],
   ['Tabelle nach dem Wochenende', 'Table after the weekend'], ['Veränderung gegenüber dem Stand vor dem Wochenende', 'Change compared to before the weekend'],
@@ -335,6 +336,7 @@ document.querySelectorAll('.tsel').forEach(g => g.addEventListener('click', e =>
   g.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
   document.querySelectorAll('.tview').forEach(v => v.hidden = v.dataset.v !== b.dataset.v);
   document.querySelectorAll('.tonly').forEach(v => v.hidden = !v.dataset.vs.split(' ').includes(b.dataset.v));
+  document.querySelector('main').classList.toggle('finmode', b.dataset.v === 'fin');
 }));
 
 // Rückblick: Auswahl des Wettkampfwochenendes

@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% import "macros.html" as M with context %}
+{% block title %}Bundesliga-Finale {{ M.seasonfmt(f.season) }}{% endblock %}
+{% block content %}
+<p class="crumbs"><a href="{{ base }}saison/{{ f.season }}.html">Saison {{ M.seasonfmt(f.season) }}</a> · <a href="{{ base }}saisons.html">Alle Saisons</a></p>
+<h1>Bundesliga-Finale <span class="muted">{{ M.seasonfmt(f.season) }}</span></h1>
+<p class="lede">{{ f.date_from|date }} bis {{ f.date_to|date }} in {{ f.place }}. Die besten vier Teams aus Nord und Süd ermitteln im K.-o.-System den Deutschen Meister.</p>
+<div class="tsel" role="group" aria-label="Saison"><a href="index.html">Übersicht</a>{% for s in all_finals %}<a href="{{ s }}.html"{% if s == f.season %} class="on"{% endif %}>{{ M.seasonfmt(s) }}</a>{% endfor %}</div>
+<div class="grid2">
+<section class="card"><h2>Platzierungen</h2>
+<table class="data"><thead><tr><th class="num">Pl.</th><th>Verein</th></tr></thead><tbody>
+{% for x in f.places %}<tr{% if x.place == 1 %} class="lead"{% endif %}><td class="num">{% if x.place == 5 %}5.–8.{% else %}{{ x.place }}.{% endif %}</td><td>{{ M.T(x.tk, x.team) }}{% if x.place == 1 %} <span class="badge">Deutscher Meister</span>{% endif %}</td></tr>{% endfor %}
+</tbody></table></section>
+<section class="card"><h2>Beste Einzelergebnisse</h2>
+<table class="data"><tbody>{% for r in top %}<tr><td class="num strong"><a class="rl" href="#{{ r.m.anchor }}">{{ r.total }}</a></td><td>{{ M.P(r.pk) }}</td><td class="small">{{ M.T(r.tk) }}</td><td class="small muted">{{ r.m.round_name }}</td></tr>{% endfor %}</tbody></table>
+</section>
+</div>
+{% for key, name, ms in f.rounds|reverse if ms %}
+<section class="card"><h2>{{ name }}{% if key == 'gold' %} <span class="muted">· um Platz 1</span>{% elif key == 'bronze' %} <span class="muted">· um Platz 3</span>{% endif %}</h2>
+{% for m in ms %}{{ M.match(m, f.season, open=(key == 'gold'), aid=True) }}{% endfor %}
+</section>
+{% endfor %}
+<p class="small muted">Finalergebnisse liegen nur für {% for s in all_finals %}{{ M.seasonfmt(s) }}{% if not loop.last %} und {% endif %}{% endfor %} vor. Sie zählen nicht in Schnitte, Antritte, Serien und Rekorde der Liga. Ein Duell 0:0 wurde nicht ausgestochen, weil das Ergebnis der Begegnung schon feststand.</p>
+{% endblock %}
