@@ -8,7 +8,7 @@
 {% if upcoming %}<section class="card"><h2>Anstehende Wettkämpfe</h2><p class="small muted">Begegnung anklicken für Vorschau, direkten Vergleich und Bilanz der Schütz*innen.</p>{% set days = upcoming %}{% include "upcoming.html" %}</section>{% endif %}
 {% if hot %}<section class="card"><h2>Heißeste Hand</h2><p class="small muted">Bester Schnitt aus den letzten 3 Antritten dieser Saison.</p>{{ M.HOT(hot) }}</section>{% endif %}
 {% if prog %}<section class="card prog" id="prog"><h2>Saisonprognose</h2>
-<p class="small muted">Was wäre wenn? Ergebnisse der offenen Begegnungen auswählen, die Tabelle rechnet sofort mit. Bei Gleichstand der Punkte entscheiden die Einzelpunkte.</p>
+<p class="small muted">Was wäre wenn? Ergebnisse der offenen Begegnungen auswählen, die Tabelle rechnet sofort mit. Bei Gleichstand der Punkte entscheiden die Einzelpunkte, danach der direkte Vergleich.</p>
 <script type="application/json" id="prog-data">{{ prog.data|tojson }}</script>
 <div class="btns"><button type="button" data-act="tip" hidden>Prognose eintragen</button><button type="button" data-act="reset">Zurücksetzen</button></div>
 <p class="small muted ptipnote" hidden>„Prognose eintragen“ setzt für jede Begegnung einen Tipp nach dem Ø Teamergebnis der Saison: Der höhere Schnitt gewinnt, unter 8 Ringen Abstand 3:2, ab 8 Ringen 4:1, ab 20 Ringen 5:0.</p>

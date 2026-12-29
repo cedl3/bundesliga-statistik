@@ -58,17 +58,39 @@ document.querySelectorAll('#prog').forEach(box => {
     row.innerHTML = `<span>${name[m.h] || m.h}</span><select data-i="${i}">${opts.map(o => `<option>${o}</option>`).join('')}</select><span>${name[m.a] || m.a}</span>`;
     list.appendChild(row);
   });
+  // Reihenfolge wie order_table in build.py: Teampunkte, Einzelpunkte, direkter Vergleich (sonst bisherige Reihenfolge)
+  const cmp = (x, y) => { for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return y[i] - x[i]; return 0; };
+  const split = (keys, score) => {
+    const out = [];
+    [...keys].sort((x, y) => cmp(score(x), score(y))).forEach(k => {
+      const g = out[out.length - 1];
+      if (g && !cmp(score(g[0]), score(k))) g.push(k); else out.push([k]);
+    });
+    return out;
+  };
+  const direct = (keys, games) => {
+    if (keys.length === 1) return keys;
+    const d = {}; keys.forEach(k => d[k] = [0, 0]);
+    games.forEach(([h, a, hp, ap]) => {
+      if (!d[h] || !d[a]) return;
+      const w = Math.sign(hp - ap);
+      d[h][0] += w; d[h][1] += hp - ap; d[a][0] -= w; d[a][1] -= hp - ap;
+    });
+    const parts = split(keys, k => d[k]);
+    return parts.length === 1 ? [...keys].sort((x, y) => base[x] - base[y]) : parts.flatMap(p => direct(p, games));
+  };
   const base = {}; D.rows.forEach((r, i) => base[r.k] = i + 1);
   const calc = () => {
-    const t = {}; D.rows.forEach(r => t[r.k] = {k: r.k, p: [...r.p], i: [...r.i], r: r.r || 0});
+    const games = [...D.games], t = {}; D.rows.forEach(r => t[r.k] = {k: r.k, p: [...r.p], i: [...r.i]});
     box.querySelectorAll('select[data-i]').forEach(sel => {
       if (!sel.value) return;
       const m = D.open[+sel.dataset.i], [h, a] = sel.value.split(':').map(Number), H = t[m.h], A = t[m.a];
       if (!H || !A) return;
+      games.push([m.h, m.a, h, a]);
       H.i[0] += h; H.i[1] += a; A.i[0] += a; A.i[1] += h;
       if (h > a) { H.p[0] += 2; A.p[1] += 2; } else { A.p[0] += 2; H.p[1] += 2; }
     });
-    const rows = Object.values(t).sort((x, y) => (y.p[0] - x.p[0]) || (x.p[1] - y.p[1]) || ((y.i[0] - y.i[1]) - (x.i[0] - x.i[1])) || (y.r - x.r));
+    const rows = split(Object.keys(t), k => [t[k].p[0], -t[k].p[1], t[k].i[0] - t[k].i[1]]).flatMap(g => direct(g, games)).map(k => t[k]);
     box.querySelector('.ptable').innerHTML = rows.map((r, i) => {
       const d = base[r.k] - (i + 1);
       return `<tr><td class="num">${i + 1}</td><td>${name[r.k]}</td><td class="num">${r.i[0]}:${r.i[1]}</td><td class="num strong">${r.p[0]}:${r.p[1]}</td><td class="num ${d > 0 ? 'pos' : d < 0 ? 'neg' : 'muted'}">${d > 0 ? '+' + d : d < 0 ? d : '–'}</td></tr>`;
@@ -143,7 +165,7 @@ const I18N = [
   ['Begegnung anklicken für Vorschau, direkten Vergleich und Bilanz der Schütz*innen.', 'Click a match for a preview, head-to-head record and shooter records.'],
   ['Bester Schnitt aus den letzten 3 Antritten dieser Saison.', 'Best average over the last 3 appearances this season.'],
   ['Bester Schnitt aus den letzten 3 Antritten, alle Ligen.', 'Best average over the last 3 appearances, all leagues.'],
-  ['Was wäre wenn? Ergebnisse der offenen Begegnungen auswählen, die Tabelle rechnet sofort mit. Bei Gleichstand der Punkte entscheiden die Einzelpunkte.', 'What if? Pick results for the open matches and the table updates instantly. Ties on points are decided by individual points.'],
+  ['Was wäre wenn? Ergebnisse der offenen Begegnungen auswählen, die Tabelle rechnet sofort mit. Bei Gleichstand der Punkte entscheiden die Einzelpunkte, danach der direkte Vergleich.', 'What if? Pick results for the open matches and the table updates instantly. Ties on points are decided by individual points, then by the head-to-head result.'],
   ['„Prognose eintragen“ setzt für jede Begegnung einen Tipp nach dem Ø Teamergebnis der Saison: Der höhere Schnitt gewinnt, unter 8 Ringen Abstand 3:2, ab 8 Ringen 4:1, ab 20 Ringen 5:0.', '“Fill in forecast” sets a pick for every match from the season’s average team score: the higher average wins, 3:2 below 8 rings difference, 4:1 from 8 rings, 5:0 from 20 rings.'],
   ['(Grundlage der Prognose)', '(basis of the forecast)'],
   ['Teamergebnisse, in denen ein Einzelergebnis unter', 'Team scores that include an individual score below'],

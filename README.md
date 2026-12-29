@@ -21,6 +21,7 @@ python3 build.py                                  # erzeugt site/ (reines HTML/C
 - Vereine werden über einen normalisierten Namen zusammengeführt („v.“ = „von“, Bindestriche, „e.V.“).
 - Heim/Auswärts: Heim ist, wenn der eigene Verein den Wettkampftag ausrichtet. Ohne Ausrichter-Angabe (u. a. 2025/26, Teile von 2015/16–2023/24) wird die Begegnung nicht gezählt und auf der Seite als fehlend markiert.
 - Schnitte ignorieren Ergebnisse unter 300 Ringen (Abbruch/Nichtantritt).
+- Reihenfolge in allen Tabellen: 1. Teampunkte, 2. Einzelpunkte, 3. direkter Vergleich.
 - Tabellen der Archivsaisons werden aus den Begegnungen berechnet (ohne Strafpunkte, ohne Bundesligafinale).
 - Bekannte Lücken im Archiv: 2020/21 (Corona, keine Saison), einige 2. BL-Begegnungen und der 2. Wettkampftag 1. BL Süd 2024/25 ohne Einzelergebnisse.
 
