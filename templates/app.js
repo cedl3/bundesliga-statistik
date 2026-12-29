@@ -227,6 +227,7 @@ const I18N = [
   ['Beste Teamergebnisse', 'Best team scores'],
   ['Bestes Teamergebnis', 'Best team score'],
   ['Bestes Einzelergebnis', 'Best individual score'],
+  ['Ø Teamergebnis pro Saison', 'Ø team score per season'],
   ['Ø Teamergebnis', 'Ø team score'],
   ['Längste Siegesserien', 'Longest winning streaks'],
   ['Längste Siegesserie', 'Longest winning streak'],

@@ -635,7 +635,7 @@ def hot_hand(duels, season, persons, k=3):
 # ---------------------------------------------------------------- Charts (SVG)
 def line_chart(series, labels, width=720, height=260, ylabel="", fmt=lambda v: de(v, 1), every=None, blocks=None):
     """series: [(name, css_var, [werte|None], opts?)]. opts: points=False (nur Linie, kein Tooltip),
-    end_label="Ø …" (Beschriftung rechts am Linienende).
+    end_label="Ø …" (Beschriftung rechts am Linienende), tips=[…] (Zusatz je Punkt im Tooltip).
     blocks: je Punkt eine Gruppenbeschriftung (z. B. Saison); dann Trennlinien und eine Beschriftung je Block."""
     import math
     vals = [v for sr in series for v in sr[2] if v is not None]
@@ -697,7 +697,7 @@ def line_chart(series, labels, width=720, height=260, ylabel="", fmt=lambda v: d
         if opts.get("points", True):
             for i, v in enumerate(vs):
                 if v is not None:
-                    tip = f"{name + ' · ' if len(series) > 1 else ''}{labels[i]}: {fmt(v)}"
+                    tip = f"{name + ' · ' if len(series) > 1 else ''}{labels[i]}: {fmt(v)}{opts['tips'][i] if opts.get('tips') else ''}"
                     parts.append(f'<circle class="pt" cx="{x(i):.1f}" cy="{y(v):.1f}" r="4" fill="var({var})" '
                                  f'stroke="var(--surface)" stroke-width="2" data-tip="{tip}"/>')
     parts.append("</svg>")
@@ -1607,8 +1607,23 @@ def main():
     by_team = defaultdict(list)
     for r in duels:
         by_team[r["tk"]].append(r)
+    def team_season_chart(tk, ms):
+        """Ø Teamergebnis je Saison (Regeln wie team_season_avg), ab 2 Saisons mit Wert."""
+        by = defaultdict(list)
+        for m in ms:
+            by[m["season"]].append(m)
+        st = {s: team_season_avg(tk, sm) for s, sm in by.items()}
+        have = sorted(s for s, x in st.items() if x["avg"])
+        if len(have) < 2:
+            return ""
+        ss = [s for s in season_ids if have[0] <= s <= have[-1]]
+        tips = [f" ({by[s][0]['tier']}. BL, {st[s]['n']} WK)" if s in have else "" for s in ss]
+        return line_chart([("Ø Teamergebnis", "--c-nord", [st[s]["avg"] if s in have else None for s in ss], {"tips": tips})],
+                          [f"{s[2:4]}/{s[5:]}" for s in ss], ylabel="Ø Teamergebnis pro Saison", every=1)
+
     for t in team_list:
         for vw in t["views"]:
+            vw["chart"] = team_season_chart(t["key"], vw["v"]["matches"])
             vw["hist"] = histogram_block(season_groups(vw["v"].get("duels") or by_team[t["key"]], season_ids),
                                          "h-verein" + ("" if vw["id"] == "all" else vw["id"]))
         bump = rank_chart(league_tables[(current, t["current"]["league"])], hl=t["key"]) if t.get("current") else ""

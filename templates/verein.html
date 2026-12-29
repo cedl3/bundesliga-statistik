@@ -36,6 +36,7 @@
 </section>{% endif %}
 </div>
 {% for vw in t.views %}{% set v = vw.v %}<div class="tview" data-v="{{ vw.id }}"{% if not loop.first %} hidden{% endif %}>
+{% if vw.chart %}<section class="card"><h2>Ø Teamergebnis pro Saison</h2><div class="tscroll tavg">{{ vw.chart|safe }}</div></section>{% endif %}
 {% if vw.hist %}<section class="card"><h2>Ergebnisverteilung</h2>{{ vw.hist|safe }}</section>{% endif %}
 <div class="grid2">
 <section class="card"><h2>Bilanz nach Position</h2><p class="small muted">Bilanz und Schnitt je Position, alle Saisons.</p>{{ M.POS(v.pos_all, False) }}
