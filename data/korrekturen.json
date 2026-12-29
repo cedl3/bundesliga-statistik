@@ -1,0 +1,7 @@
+{
+ "hinweis": "Falsche Namen in den Archivdateien. Wird beim Archiv-Import angewendet (saison, liga, wk, team, pos: von -> zu).",
+ "namen": [
+  {"saison": "2024-25", "liga": "2-bl-sued", "wk": 8, "team": "Hubertus Rettenbach", "pos": 3, "von": "Maisterl, Fabian", "zu": "Meisinger, Matthias", "beleg": "Setzliste 2. BL LP Süd 2024/25: Meisinger WK 8 = 358"},
+  {"saison": "2024-25", "liga": "2-bl-sued", "wk": 9, "team": "Hubertus Rettenbach", "pos": 3, "von": "Maisterl, Fabian", "zu": "Meisinger, Matthias", "beleg": "Setzliste 2. BL LP Süd 2024/25: Meisinger WK 9 = 374"}
+ ]
+}

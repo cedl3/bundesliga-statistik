@@ -360,6 +360,21 @@ def season_of(dirname):
     return f"{m.group(1)}-{m.group(2)[-2:]}"
 
 
+def apply_corrections(season, leagues):
+    """Bekannte Namensfehler des Archivs berichtigen (data/korrekturen.json)."""
+    f = Path(__file__).resolve().parent.parent / "data" / "korrekturen.json"
+    for k in json.loads(f.read_text(encoding="utf-8"))["namen"]:
+        if k["saison"] != season:
+            continue
+        hits = [d[s] for day in leagues.get(k["liga"], {}).get("matchdays", []) if day["day"] == k["wk"]
+                for m in day["matches"] for s in ("home", "away") if m[s] == k["team"]
+                for d in m["duels"] if d["pos"] == k["pos"] and d[s]["name"] == k["von"]]
+        for h in hits:
+            h["name"] = k["zu"]
+        if len(hits) != 1:
+            print(f"  Korrektur passt nicht ({len(hits)} Treffer): {k}", file=sys.stderr)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("archive_dir")
@@ -437,6 +452,7 @@ def main():
         if p.exists() and json.loads(p.read_text()).get("imported_from") != "archiv":
             print(f"{season}: Live-Daten vorhanden, Archiv wird nicht übernommen", file=sys.stderr)
             continue
+        apply_corrections(season, sd["leagues"])
         p.write_text(json.dumps(sd, ensure_ascii=False, indent=1), encoding="utf-8")
         n = sum(len(m["duels"]) for lg in sd["leagues"].values() for d in lg["matchdays"] for m in d["matches"])
         nm = sum(len(d["matches"]) for lg in sd["leagues"].values() for d in lg["matchdays"])
