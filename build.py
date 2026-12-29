@@ -158,6 +158,44 @@ def load():
     return seasons
 
 
+def order_table(rows, games, fallback):
+    """Tabellenreihenfolge: 1. Teampunkte, 2. Einzelpunkte, 3. direkter Vergleich.
+
+    rows: {key: Zeile mit pts/ind}, games: [(heim, gast, heimpunkte, gastpunkte)] der ausgetragenen Begegnungen.
+    Der direkte Vergleich zählt nur die Begegnungen der punktgleichen Teams untereinander (Team-, dann Einzelpunkte).
+    fallback(key) entscheidet erst, wenn auch der gleich ist. Gleiche Logik in templates/app.js (Saisonprognose).
+    """
+    def split(keys, score):
+        groups = defaultdict(list)
+        for k in keys:
+            groups[score(k)].append(k)
+        return [groups[s] for s in sorted(groups, reverse=True)]
+
+    def direct(keys):
+        if len(keys) == 1:
+            return keys
+        d = {k: [0, 0] for k in keys}
+        for h, a, hp, ap in games:
+            if h in d and a in d:
+                d[h][0] += (hp > ap) - (hp < ap); d[h][1] += hp - ap
+                d[a][0] += (ap > hp) - (ap < hp); d[a][1] += ap - hp
+        parts = split(keys, lambda k: tuple(d[k]))
+        if len(parts) == 1:
+            return sorted(keys, key=fallback)
+        return [k for p in parts for k in direct(p)]  # Rest-Gleichstände erneut nur untereinander vergleichen
+
+    def total(k):
+        p, i = rows[k]["pts"], rows[k]["ind"]
+        return p[0], -p[1], i[0] - i[1]
+
+    return [k for g in split(rows, total) for k in direct(g)]
+
+
+def played_games(matchdays):
+    return [(team_key(m["home"]), team_key(m["away"]), m["home_points"] or 0, m["away_points"] or 0)
+            for d in matchdays for m in d["matches"] if m["played"]]
+
+
 def compute_table(lg):
     t = {}
     for d in lg["matchdays"]:
@@ -177,7 +215,7 @@ def compute_table(lg):
             h["n"] += 1; a["n"] += 1
             h["rings"] += m["home_total"] or 0
             a["rings"] += m["away_total"] or 0
-    rows = sorted(t.values(), key=lambda r: (-r["pts"][0], r["pts"][1], -(r["ind"][0] - r["ind"][1]), -r["rings"]))
+    rows = [t[k] for k in order_table(t, played_games(lg["matchdays"]), lambda k: -t[k]["rings"])]
     for i, r in enumerate(rows, 1):
         r["rank"] = i
     return rows
@@ -200,15 +238,18 @@ def build_model(seasons):
                     fname = f"{parts[-1]}, {' '.join(parts[:-1])}"
                 foreign[(s, person_key(fname))] = code
             table = compute_table(lg)
-            if lg.get("table"):  # Live-Tabelle der DSB-Seite bevorzugen
+            if lg.get("table"):  # Punkte der DSB-Live-Tabelle bevorzugen, Reihenfolge nach order_table
                 live = {team_key(r["team"]): r for r in lg["table"]}
                 for r in table:
                     lr = live.get(team_key(r["team"]))
                     if lr and lr["team_points"][0] is not None:
-                        r["rank"] = lr["rank"]
                         r["pts"] = lr["team_points"]
                         r["ind"] = lr["ind_points"]
-                table.sort(key=lambda r: r["rank"])
+                by_key = {team_key(r["team"]): r for r in table}
+                dsb_rank = {k: live[k]["rank"] if k in live else len(table) + r["rank"] for k, r in by_key.items()}
+                table = [by_key[k] for k in order_table(by_key, played_games(lg["matchdays"]), dsb_rank.get)]
+                for i, r in enumerate(table, 1):
+                    r["rank"] = i
             for r in table:
                 r["key"] = team_key(r["team"])
             league_tables[(s, slug)] = {**{k: lg[k] for k in ("name", "tier", "group", "slug")},
@@ -1462,7 +1503,7 @@ def main():
             info.append({"tk": r["key"], "team": r["team"], **ta})
         info.sort(key=lambda x: -(x["avg"] or 0))
         open_m = [{"d": m["day"], "h": m["hk"], "a": m["ak"]} for m in lm if not m["played"]]
-        return {"data": {"rows": rows, "open": open_m, "avg": savg}, "info": info} if open_m else None
+        return {"data": {"rows": rows, "games": played_games(lt["matchdays"]), "open": open_m, "avg": savg}, "info": info} if open_m else None
 
     # Saisons
     summaries = {s: season_summary(s, duels, matches, persons, current) for s in season_ids}
