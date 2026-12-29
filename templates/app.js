@@ -126,7 +126,15 @@ window.addEventListener('hashchange', openAnchor);
 openAnchor();
 // Sprachumschalter Deutsch/Englisch: übersetzt feste Texte im Browser, Namen bleiben unverändert
 const I18N = [
-  ['Herkunft', 'Origin'], ['Alle Länder mit Namen', 'All countries with names'], ['Land antippen für die Anzahl.', 'Tap a country for the count.'], ['Ohne Angabe', 'Not specified'], ['Auf der Karte zu klein', 'Too small for the map'], ['Länder', 'countries'], ['Land', 'Country'],
+  ['Zwei Teams oder zwei Schütz*innen gegenüberstellen: links und rechts suchen und auswählen.', 'Compare two teams or two shooters: search and select on the left and right.'],
+  ['Alle Werte ohne Bundesliga-Finale, dort liegen nur einzelne Jahre vor.', 'All figures exclude the Bundesliga final, for which only some years are available.'],
+  ['Team oder Name suchen', 'Search team or name'], ['Team suchen', 'Search team'], ['Schütz*in suchen', 'Search shooter'], ['Auswahl entfernen', 'Remove selection'],
+  ['Jetzt auf der anderen Seite ein Team auswählen.', 'Now select a team on the other side.'], ['Jetzt auf der anderen Seite eine*n Schütz*in auswählen.', 'Now select a shooter on the other side.'],
+  ['Die Daten konnten nicht geladen werden. Bitte Seite neu laden.', 'The data could not be loaded. Please reload the page.'],
+  ['Die beiden Teams sind in dieser Auswahl noch nicht aufeinandergetroffen.', 'The two teams have not met in this selection.'],
+  ['Die beiden sind in dieser Auswahl noch nicht gegeneinander angetreten.', 'The two have not competed against each other in this selection.'],
+  ['Der bessere Wert ist hervorgehoben.', 'The better value is highlighted.'], ['Statistik im Vergleich', 'Statistics compared'],
+  ['Beste Platzierung 1. BL', 'Best placing 1st BL'],  ['Herkunft', 'Origin'], ['Alle Länder mit Namen', 'All countries with names'], ['Land antippen für die Anzahl.', 'Tap a country for the count.'], ['Ohne Angabe', 'Not specified'], ['Auf der Karte zu klein', 'Too small for the map'], ['Länder', 'countries'], ['Land', 'Country'],
   ['Teamtreue', 'Club loyalty'], ['Meiste Saisons für denselben Verein.', 'Most seasons for the same club.'], ['am Stück', 'in a row'], ['Konstanz', 'Consistency'], ['Geringste Streuung der Einzelergebnisse (Standardabweichung in Ringen)', 'Lowest spread of individual results (standard deviation in rings)'], ['heute', 'today'],
   ['Finalteilnahmen seit', 'Final appearances since'], ['Finalteilnahme', 'final appearance'],
   ['Hinweis:', 'Note:'], ['fehlen die Ergebnisse noch. Sie werden ergänzt, sobald die Daten vorliegen.', 'results are still missing. They will be added once the data is available.'], ['Für die Finals', 'For the finals'],
@@ -314,6 +322,7 @@ const I18N = [
   ['WK gezählt', 'matches counted'], ['Nicht gezählt', 'Not counted'], ['WK mit Ergebnis unter', 'match(es) with a score below'],
   ['ohne', 'excluding'], ['gegen', 'vs.'], ['gg.', 'vs.'], ['bis', 'to'], ['und', 'and'], ['nur', 'only'],
   ['WK', 'MD'], ['S:N', 'W:L'], ['Best', 'Best'],
+  ['Direkte Duelle', 'Head-to-head duels'], ['Direkter Vergleich', 'Head-to-head'], ['Vergleich', 'Compare'], ['Siegquote', 'Win rate'], ['Links', 'Left'], ['Rechts', 'Right'], ['zuletzt', 'most recently'], ['Unentschieden', 'draws'], ['Duelle', 'duels'], ['Duell', 'duel'],
 ];
 const L_ = 'A-Za-zÄÖÜäöüß';
 const I18N_RE = I18N.map(([de, en]) => {
@@ -377,7 +386,8 @@ document.querySelectorAll('svg.bump').forEach(svg => svg.addEventListener('click
   svg.classList.toggle('picking', on);
 }));
 // Suche mit Autovervollständigung (Personen und Vereine)
-document.querySelectorAll('.gsearch').forEach(box => {
+// opts.filter(eintrag) schränkt die Treffer ein, opts.pick(eintrag) ersetzt das Öffnen der Seite
+const setupSearch = (box, opts = {}) => {
   const inp = box.querySelector('input'), list = box.querySelector('.gs-list'), base = inp.dataset.base;
   let loaded = false, sel = -1, hits = [];
   const load = () => { if (loaded) return; loaded = true; const sc = document.createElement('script'); sc.src = base + 'search.js'; sc.onload = () => run(); document.head.appendChild(sc); };
@@ -396,6 +406,7 @@ document.querySelectorAll('.gsearch').forEach(box => {
     if (!toks.length) { hits = []; sel = -1; show(); return; }
     const res = [];
     for (const it of window.SEARCH) {
+      if (opts.filter && !opts.filter(it)) continue;
       if (!it._w) { it._w = it[4].split(' ').filter(Boolean); it._a = it._w.map(alt); }
       let ok = true, exact = 0;
       for (const t of toks) {
@@ -409,13 +420,185 @@ document.querySelectorAll('.gsearch').forEach(box => {
     res.sort((a, b) => b[0] - a[0] || b[1][5] - a[1][5]);
     hits = res.slice(0, 10).map(r => r[1]); sel = hits.length ? 0 : -1; show();
   };
+  const choose = it => { hits = []; sel = -1; inp.value = ''; show(); opts.pick(it); };
+  if (opts.pick) list.addEventListener('click', e => {
+    const li = e.target.closest('li'), i = [...list.children].indexOf(li);
+    if (!hits[i] || e.ctrlKey || e.metaKey) return;
+    e.preventDefault(); e.stopPropagation(); choose(hits[i]);
+  });
   inp.addEventListener('focus', load);
   inp.addEventListener('input', () => { load(); run(); });
   inp.addEventListener('keydown', e => {
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (hits.length) { sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + hits.length) % hits.length; show(); } }
-    else if (e.key === 'Enter' && hits[sel]) { location.href = base + hits[sel][1]; }
+    else if (e.key === 'Enter' && hits[sel]) { if (opts.pick) { e.preventDefault(); choose(hits[sel]); } else location.href = base + hits[sel][1]; }
     else if (e.key === 'Escape') { list.hidden = true; inp.blur(); }
   });
   document.addEventListener('click', e => { if (!box.contains(e.target)) list.hidden = true; });
   inp.addEventListener('focus', () => { if (hits.length) list.hidden = false; });
+};
+document.querySelectorAll('.gsearch:not(.cmp-s)').forEach(box => setupSearch(box));
+// Vergleichsseite: links und rechts je ein Team oder je eine Person. Auswahl steht in der Adresse (#verein/a/b).
+document.querySelectorAll('#cmp').forEach(root => {
+  const base = root.dataset.base, out = root.querySelector('.cmp-out'), hint = root.querySelector('.cmp-hint');
+  const sides = {}; root.querySelectorAll('.cmp-side').forEach(el => sides[el.dataset.side] = el);
+  const pick = {a: null, b: null};  // je "verein/<key>" oder "schuetze/<key>"
+  const other = s => s === 'a' ? 'b' : 'a', kindOf = ref => ref.split('/')[0];
+  const refOf = it => it[1].replace(/\.html$/, '');
+  let view = 'all', run = 0;
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  const num = (v, nd) => v == null ? '–' : v.toLocaleString('de-DE', {minimumFractionDigits: nd, maximumFractionDigits: nd});
+  const sf = s => s.slice(0, 4) + '/' + s.slice(5);
+  const loads = {};
+  const load = ref => loads[ref] = loads[ref] || new Promise((ok, no) => {
+    const sc = document.createElement('script');
+    sc.src = `${base}vergleich/${ref}.js`;
+    sc.onload = () => window.CMP && window.CMP[ref] ? ok(window.CMP[ref]) : no(new Error(ref));
+    sc.onerror = () => { delete loads[ref]; no(new Error(ref)); };
+    document.head.appendChild(sc);
+  });
+  const viewOf = (d, id) => d.views[id] === 'all' ? d.views.all : d.views[id];
+  const link = (ref, name) => `<a href="${base}${ref}.html">${esc(name)}</a>`;
+
+  const statRows = (kind, x, y) => {
+    const pct = v => v.n ? 100 * v.w / v.n : null, rate = r => r && r[1] ? 100 * r[0] / r[1] : null;
+    const bil = v => `${v.w}:${v.n - v.w}`, rec = r => r[1] ? `${r[0]}:${r[1] - r[0]} (${num(rate(r), 0)}&nbsp;%)` : '–';
+    const pc = v => v == null ? '–' : num(v, 0) + '&nbsp;%', int = v => v == null ? '–' : String(v);
+    // [Beschriftung, Wert zum Vergleichen (null = nicht werten), Anzeige, kleiner ist besser]
+    const f = kind === 'schuetze' ? [
+      ['Ewiger Schnitt', v => v.avg, v => num(v.avg, 2)], ['Bestleistung', v => v.best, v => int(v.best)],
+      ['Antritte', null, v => v.n], ['Siege:Niederlagen', null, bil], ['Siegquote', pct, v => pc(pct(v))],
+      ['Längste Siegesserie', v => v.streak, v => v.streak], ['Aktuelle Siegesserie', v => v.cur, v => int(v.cur)],
+      ['Ergebnisse 380+', v => v.n380, v => v.n380], ['Ergebnisse 390+', v => v.n390, v => v.n390],
+      ['Stechen', v => rate(v.so), v => rec(v.so)], ['Knappe Duelle (≤ 2 Ringe)', v => rate(v.close), v => rec(v.close)],
+      ['Saisons', null, v => Object.keys(v.seasons).length],
+    ] : [
+      ['Ø Teamergebnis', v => v.avg, v => num(v.avg, 1)], ['Bestes Teamergebnis', v => v.best, v => int(v.best)],
+      ['Wettkämpfe', null, v => v.n], ['Siege:Niederlagen', null, bil], ['Siegquote', pct, v => pc(pct(v))],
+      ['Längste Siegesserie', v => v.streak, v => v.streak], ['Saisons', null, v => v.nseasons],
+      ...(x.t1 == null || y.t1 == null ? [] : [['Saisons 1. BL', null, v => v.t1],
+        ['Beste Platzierung 1. BL', v => v.top1, v => v.top1 == null ? '–' : v.top1 + '.', true],
+        ['Finalteilnahmen', v => v.finals, v => v.finals], ['Deutsche Meistertitel', v => v.titles, v => v.titles]]),
+    ];
+    return f.map(([lab, val, txt, low]) => {
+      const p = val && val(x), q = val && val(y), cmp = p == null || q == null ? 0 : (p - q) * (low ? -1 : 1);
+      const cell = (v, on) => `<td>${on ? `<span class="bt">${txt(v)}</span>` : txt(v)}</td>`;
+      return `<tr>${cell(x, cmp > 0)}<td>${lab}</td>${cell(y, cmp < 0)}</tr>`;
+    }).join('');
+  };
+
+  const chart = (seasons, A, B, x, y, nd) => {
+    const get = v => seasons.map(s => v.seasons[s] ? v.seasons[s].avg : null);
+    const series = [[A.name, '--c-nord', get(x)], [B.name, '--c-sued', get(y)]];
+    const vals = series.flatMap(s => s[2]).filter(v => v != null);
+    if (seasons.length < 2 || !vals.length) return '';
+    let lo = Math.min(...vals), hi = Math.max(...vals); const pad = Math.max(1, (hi - lo) * .15); lo -= pad; hi += pad;
+    const W = 720, H = 260, L = 48, R = 16, T = 16, B_ = 34, w = W - L - R, h = H - T - B_;
+    const px = i => (L + w * i / (seasons.length - 1)).toFixed(1), py = v => (T + h - (v - lo) / (hi - lo) * h).toFixed(1);
+    const step = [1, 2, 5, 10, 20, 50, 100, 200, 500].find(s => (hi - lo) / s <= 6) || 1000;
+    let g = '';
+    for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) g += `<line class="grid" x1="${L}" x2="${W - R}" y1="${py(v)}" y2="${py(v)}"/><text class="axis" x="${L - 6}" y="${+py(v) + 4}" text-anchor="end">${v}</text>`;
+    seasons.forEach((s, i) => { g += `<text class="axis" x="${px(i)}" y="${H - 10}" text-anchor="middle">${s.slice(2, 4)}/${s.slice(5)}</text>`; });
+    for (const [, c, vs] of series) {
+      let seg = [];
+      const flush = () => { if (seg.length > 1) g += `<polyline fill="none" stroke="var(${c})" stroke-width="2" points="${seg.join(' ')}"/>`; seg = []; };
+      vs.forEach((v, i) => v == null ? flush() : seg.push(px(i) + ',' + py(v))); flush();
+    }
+    for (const [name, c, vs] of series) vs.forEach((v, i) => {
+      if (v != null) g += `<g data-tip="${esc(name)} · ${sf(seasons[i])}: ${num(v, nd)}"><circle cx="${px(i)}" cy="${py(v)}" r="12" fill="transparent"/><circle class="pt" cx="${px(i)}" cy="${py(v)}" r="4" fill="var(${c})" stroke="var(--surface)" stroke-width="2"/></g>`;
+    });
+    return `<div class="legend">${series.map(([n, c]) => `<span><i style="background:var(${c})"></i><span class="team">${esc(n)}</span></span>`).join('')}</div><svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Schnitt pro Saison">${g}</svg>`;
+  };
+
+  const seasonTable = (kind, seasons, x, y, head) => {
+    const cell = (e, o) => {
+      if (!e) return '<td class="muted">–</td>';
+      const v = num(e.avg, kind === 'verein' ? 1 : 2), better = o && e.avg != null && o.avg != null && e.avg > o.avg;
+      const sub = kind === 'verein' ? `Platz ${e.rank} · ${e.ln}` : `${e.n} ${e.n === 1 ? 'Antritt' : 'Antritte'} · ${e.w}:${e.n - e.w}`;
+      return `<td>${better ? `<span class="bt">${v}</span>` : v}<br><span class="small muted">${sub}</span></td>`;
+    };
+    return `<table class="data cmpt">${head}<tbody>${[...seasons].reverse().map(s => `<tr>${cell(x.seasons[s], y.seasons[s])}<td>${sf(s)}</td>${cell(y.seasons[s], x.seasons[s])}</tr>`).join('')}</tbody></table>`;
+  };
+
+  const h2h = (kind, rows, head) => {
+    const team = kind === 'verein';
+    if (!rows.length) return `<p class="muted">${team ? 'Die beiden Teams sind in dieser Auswahl noch nicht aufeinandergetroffen.' : 'Die beiden sind in dieser Auswahl noch nicht gegeneinander angetreten.'}</p>`;
+    const wa = r => team ? r.pa > r.pb : r.w, wb = r => team ? r.pb > r.pa : !r.w;
+    const a = rows.filter(wa).length, b = rows.filter(wb).length, draw = rows.length - a - b;
+    const mean = k => { const v = rows.map(r => r[k]).filter(n => n >= (team ? 1500 : 300)); return v.length ? v.reduce((s, n) => s + n, 0) / v.length : null; };
+    const line = (lab, p, q, f) => `<tr><td>${p != null && q != null && p > q ? `<span class="bt">${f(p)}</span>` : f(p)}</td><td>${lab}</td><td>${p != null && q != null && q > p ? `<span class="bt">${f(q)}</span>` : f(q)}</td></tr>`;
+    const max = k => Math.max(...rows.map(r => r[k] || 0)) || null, sum = k => rows.reduce((s, r) => s + r[k], 0), int = v => v == null ? '–' : v;
+    const so = v => v == null ? '' : `<sup title="Stechen">${v}</sup>`;
+    const list = rows.map(r => {
+      const href = `${base}liga/${r.s}-${r.l}.html#${r.x}`, res = w => `<span class="res ${w ? 'w' : 'l'}">${w ? 'S' : 'N'}</span>`;
+      const mid = `<a class="rl" href="${esc(href)}" title="Zum Wettkampf">${sf(r.s)}, ${r.d}. WK</a><br><span class="small">${r.ln}</span>`;
+      return team
+        ? `<tr><td><b>${r.pa}</b> ${res(wa(r))}<br><span class="small muted">${int(r.a)}</span></td><td>${mid}</td><td>${res(wb(r))} <b>${r.pb}</b><br><span class="small muted">${int(r.b)}</span></td></tr>`
+        : `<tr><td><b>${int(r.a)}</b>${so(r.sa)} ${res(wa(r))}<br><span class="small muted team">${esc(r.ta)}</span></td><td>${mid}</td><td>${res(wb(r))} <b>${int(r.b)}</b>${so(r.sb)}<br><span class="small muted team">${esc(r.tb)}</span></td></tr>`;
+    }).join('');
+    return `<p class="cmp-big">${a}:${b}</p><p class="small muted" style="text-align:center">${rows.length} ${team ? (rows.length === 1 ? 'Begegnung' : 'Begegnungen') : (rows.length === 1 ? 'Duell' : 'Duelle')}${draw ? ` · ${draw} Unentschieden` : ''}</p>
+<table class="data cmpt">${head}<tbody>${line('Siege', a, b, int)}${team ? line('Einzelpunkte', sum('pa'), sum('pb'), int) : ''}${line(team ? 'Ø Teamergebnis' : 'Schnitt', mean('a'), mean('b'), v => num(v, 1))}${line(team ? 'Bestes Teamergebnis' : 'Bestes Ergebnis', max('a'), max('b'), int)}</tbody></table>
+<details class="sub"${rows.length <= 10 ? ' open' : ''}><summary>${team ? 'Alle Begegnungen' : 'Alle Duelle'} (${rows.length})</summary><table class="data cmpt"><tbody>${list}</tbody></table></details>`;
+  };
+
+  const renderResult = (A, B) => {
+    const kind = kindOf(pick.a);
+    const both = ['t1', 't2'].filter(t => A.views[t] && B.views[t]);
+    // Umschalter nur, wenn eine Liga-Ansicht etwas anderes zeigt als Gesamt
+    const ids = both.some(t => A.views[t] !== 'all' || B.views[t] !== 'all') ? ['all', ...both] : ['all'];
+    if (!ids.includes(view)) view = 'all';
+    const x = viewOf(A, view), y = viewOf(B, view);
+    const seasons = [...new Set([...Object.keys(x.seasons), ...Object.keys(y.seasons)])].sort();
+    const rows = (A.vs[pick.b.split('/')[1]] || []).filter(r => view === 'all' || 't' + r.t === view);
+    const head = `<thead><tr><th>${link(pick.a, A.name)}</th><th></th><th>${link(pick.b, B.name)}</th></tr></thead>`;
+    const team = kind === 'verein', title = team ? 'Ø Teamergebnis pro Saison' : 'Schnitt pro Saison';
+    out.innerHTML = (ids.length > 1 ? `<div class="tsel cmp-view" role="group" aria-label="Liga">${ids.map(i => `<button type="button" data-id="${i}"${i === view ? ' class="on"' : ''}>${i === 'all' ? 'Gesamt' : `nur ${i[1]}. BL`}</button>`).join('')}</div>` : '')
+      + `<div class="grid2"><section class="card"><h2>${team ? 'Direkter Vergleich seit 2010/11' : 'Direkte Duelle'}</h2>${h2h(kind, rows, head)}</section>`
+      + `<section class="card"><h2>Statistik im Vergleich</h2><table class="data cmpt">${head}<tbody>${statRows(kind, x, y)}</tbody></table><p class="small muted">Der bessere Wert ist hervorgehoben.</p></section></div>`
+      + `<section class="card"><h2>${title}</h2>${chart(seasons, A, B, x, y, team ? 1 : 2)}<details class="sub"><summary>Als Tabelle</summary>${seasonTable(kind, seasons, x, y, head)}</details></section>`;
+  };
+
+  const update = async () => {
+    const my = ++run;
+    history.replaceState(null, '', pick.a || pick.b ? `#${kindOf(pick.a || pick.b)}/${pick.a ? pick.a.split('/')[1] : ''}/${pick.b ? pick.b.split('/')[1] : ''}` : location.pathname + location.search);
+    let D;
+    try { D = await Promise.all(['a', 'b'].map(s => pick[s] ? load(pick[s]) : null)); }
+    catch (e) { if (my === run) { out.innerHTML = ''; hint.textContent = 'Die Daten konnten nicht geladen werden. Bitte Seite neu laden.'; if (LANG === 'en') applyLang('en'); } return; }
+    if (my !== run) return;
+    ['a', 'b'].forEach((s, i) => {
+      const d = D[i], sel = sides[s].querySelector('.cmp-sel'), box = sides[s].querySelector('.gsearch'), inp = box.querySelector('input'), o = pick[other(s)];
+      box.hidden = !!d; sel.hidden = !d;
+      sel.innerHTML = d ? `<div><b>${link(pick[s], d.name)}</b><span class="small muted">${d.sub ? (d.active || kindOf(pick[s]) === 'verein' ? '' : 'zuletzt ') + `<span class="${kindOf(pick[s]) === 'verein' ? '' : 'team'}">${esc(d.sub)}</span>` : ''}</span></div><button type="button" class="cmp-x" title="Auswahl entfernen" aria-label="Auswahl entfernen">×</button>` : '';
+      const text = !o ? 'Team oder Name suchen' : kindOf(o) === 'verein' ? 'Team suchen' : 'Schütz*in suchen';
+      inp.placeholder = text; inp.setAttribute('aria-label', text);
+      delete inp.dataset.origplaceholder; delete inp.dataset.origarialabel;
+    });
+    const one = pick.a || pick.b;
+    hint.textContent = one && !(pick.a && pick.b) ? (kindOf(one) === 'verein' ? 'Jetzt auf der anderen Seite ein Team auswählen.' : 'Jetzt auf der anderen Seite eine*n Schütz*in auswählen.') : '';
+    if (D[0] && D[1]) renderResult(D[0], D[1]); else out.innerHTML = '';
+    if (LANG === 'en') applyLang('en');
+  };
+
+  const fromHash = () => {
+    const m = decodeURIComponent(location.hash).match(/^#(verein|schuetze)\/([a-z0-9-]*)(?:\/([a-z0-9-]*))?$/);
+    pick.a = m && m[2] ? `${m[1]}/${m[2]}` : null;
+    pick.b = m && m[3] && m[3] !== m[2] ? `${m[1]}/${m[3]}` : null;
+    view = 'all'; update();
+  };
+  ['a', 'b'].forEach(s => {
+    setupSearch(sides[s].querySelector('.gsearch'), {
+      filter: it => { const o = pick[other(s)]; return !o || (kindOf(refOf(it)) === kindOf(o) && refOf(it) !== o); },
+      pick: it => {
+        pick[s] = refOf(it); view = 'all';
+        update().then(() => { if (!pick[other(s)]) sides[other(s)].querySelector('input').focus(); });
+      },
+    });
+    sides[s].addEventListener('click', e => {
+      if (!e.target.closest('.cmp-x')) return;
+      pick[s] = null; view = 'all';
+      update().then(() => sides[s].querySelector('input').focus());
+    });
+  });
+  out.addEventListener('click', e => { const b = e.target.closest('.cmp-view button'); if (b) { view = b.dataset.id; update(); } });
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
 });

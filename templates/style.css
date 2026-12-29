@@ -162,3 +162,19 @@ main.finmode>*:not(.tview):not(.tsel):not(h1):not(.lede):not(.crumbs){display:no
 .note{background:color-mix(in srgb,var(--accent) 8%,var(--surface));border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));border-radius:8px;padding:10px 14px;margin:0 0 16px;font-size:14px}
 :root{--m1:#cfe0f7;--m2:#9cc0ee;--m3:#5f98df;--m4:#2f6fc2;--m5:#16447f}@media (prefers-color-scheme:dark){:root{--m1:#1d3557;--m2:#25508a;--m3:#3470bb;--m4:#5d97e0;--m5:#a5c8f5}}
 svg.worldmap{max-height:none}svg.worldmap path{fill:color-mix(in srgb,var(--text) 9%,var(--surface));stroke:var(--surface);stroke-width:.5}svg.worldmap path.on{cursor:pointer}svg.worldmap path.on:hover{stroke:var(--text);stroke-width:1}
+
+/* Vergleichsseite */
+.cmp-pick,.cmp-heads{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 18px}
+.cmp-side{overflow:visible;border-top:3px solid var(--c-nord)}.cmp-side[data-side="b"]{border-top-color:var(--c-sued)}
+.gsearch.cmp-s{max-width:none}.gsearch.cmp-s input{padding:10px 12px;font-size:16px}
+.cmp-sel{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.cmp-sel[hidden]{display:none}
+.cmp-sel b{display:block;font-size:19px;line-height:1.25;overflow-wrap:anywhere}
+.cmp-x{flex:none;font:inherit;font-size:18px;line-height:1;width:32px;height:32px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text2);cursor:pointer}.cmp-x:hover{color:var(--text)}
+.cmp-big{text-align:center;font-size:34px;font-weight:700;font-variant-numeric:tabular-nums;margin:0;line-height:1.2}
+.cmp-hint:empty{display:none}
+table.cmpt{table-layout:fixed}table.cmpt td,table.cmpt th{text-align:center!important;vertical-align:middle}table.cmpt th{white-space:normal;overflow-wrap:anywhere}
+table.cmpt td:nth-child(2){color:var(--text2)}
+table.cmpt .bt{display:inline-block;font-weight:700;padding:1px 10px;border-radius:99px;background:color-mix(in srgb,var(--c-nord) 18%,transparent)}
+table.cmpt td:last-child .bt{background:color-mix(in srgb,var(--c-sued) 22%,transparent)}
+#cmp .legend{flex-wrap:wrap}
+@media (max-width:640px){.cmp-pick{gap:0 8px}.cmp-sel b{font-size:16px}.cmp-side .gs-list{width:calc(100vw - 48px)}.cmp-side[data-side="b"] .gs-list{left:auto;right:0}.gsearch.cmp-s input{padding:9px 8px}}

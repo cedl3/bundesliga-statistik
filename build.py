@@ -1125,6 +1125,76 @@ def search_index(persons, team_list):
     return items
 
 
+# ---------------------------------------------------------------- Vergleichsseite
+def _lshort(r):
+    return f"{r['tier']}. BL {r['group']}"
+
+
+def write_compare(kind, key, data):
+    """Daten für vergleich.html, eine Datei je Team/Person. Als Skript statt JSON, damit es auch ohne Server (file://) lädt."""
+    ref = f"{kind}/{key}"
+    f = OUT / "vergleich" / f"{ref}.js"
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(f"(window.CMP=window.CMP||{{}})[{json.dumps(ref)}]=" +
+                 json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";", encoding="utf-8")
+
+
+def _r(x, nd=2):
+    return None if x is None else round(x, nd)
+
+
+def compare_person(p, views, cur_tier, current):
+    """views: Ansichten aus dem Profil (id, tier, v). Ein-Liga-Profile bekommen die Liga-Ansicht als Verweis auf „all“."""
+    def view(v, tier):
+        by = defaultdict(list)
+        for r in v["duels"]:
+            by[r["season"]].append(r)
+        return {"n": v["n"], "w": v["wins"], "avg": _r(v["avg"]), "best": v["best"] or None,
+                "streak": v["streak"], "cur": v["cur_streak"] if tier in (None, cur_tier) else None,
+                "n380": v["n380"], "n390": v["n390"], "so": [v["so_w"], v["so_n"]], "close": [v["close_w"], v["close_n"]],
+                "seasons": {s: {"avg": _r(avg([r["total"] for r in rl])), "n": len(rl), "w": sum(r["win"] for r in rl)}
+                            for s, rl in by.items()}}
+    out = {vw["id"]: view(vw["v"], vw["tier"]) for vw in views}
+    if len(out) == 1:
+        out[f"t{p['duels'][0]['tier']}"] = "all"
+    vs = defaultdict(list)
+    for r in reversed(p["duels"]):
+        if r["opk"]:
+            vs[r["opk"]].append({"s": r["season"], "l": r["league"], "ln": _lshort(r), "t": r["tier"], "d": r["day"], "dt": r["date"],
+                                 "x": r["anchor"], "a": r["total"], "b": r["opp_total"], "sa": r["shootoff"], "sb": r["opp_shootoff"],
+                                 "w": bool(r["win"]), "ta": r["team"], "tb": r["opp_team"]})
+    return {"name": p["name"], "sub": p["last_team"], "active": p["last"] == current, "views": out, "vs": vs}
+
+
+def compare_team(t, current):
+    def view(v, tier):
+        ms = [m for m in v["matches"] if m["played"]]
+        seasons = {}
+        for h in t["history"]:
+            sm = [m for m in ms if m["season"] == h["season"] and m["league"] == h["league"]]
+            if sm:
+                seasons[h["season"]] = {"avg": _r(team_season_avg(t["key"], sm)["avg"], 1), "rank": h["rank"], "ln": _lshort(sm[0]), "tier": h["tier"]}
+        t1 = [h for h in t["history"] if h["tier"] == 1]
+        done1 = [h["rank"] for h in t1 if h["season"] != current]
+        d = {"n": v["n"], "w": v["w"], "avg": _r(v["avg_all"]["avg"], 1), "best": v["best_total"][0] if v["best_total"] else None,
+             "streak": v["streak"]["streak"] if v["streak"] else 0, "nseasons": len({m["season"] for m in ms}), "seasons": seasons}
+        if tier != 2:
+            d.update(t1=len(t1), top1=min(done1) if done1 else None, finals=len(t["final_apps"]), titles=len(t["titles"]))
+        return d
+    tiers = sorted({m["tier"] for m in t["matches"] if m["played"]})
+    out = {vw["id"]: view(vw["v"], vw["tier"]) for vw in t["views"]}
+    if len(out) == 1 and tiers:
+        out[f"t{tiers[0]}"] = "all"
+    vs = defaultdict(list)
+    for m in sorted(t["matches"], key=lambda m: -m["seq"]):
+        if m["played"]:
+            sd = team_side(m, t["key"])
+            vs[m["ak"] if m["hk"] == t["key"] else m["hk"]].append(
+                {"s": m["season"], "l": m["league"], "ln": _lshort(m), "t": m["tier"], "d": m["day"], "dt": m["date"], "x": m["anchor"],
+                 "a": sd["total"], "b": sd["opp_total"], "pa": sd["points"] or 0, "pb": sd["opp_points"] or 0})
+    return {"name": t["name"], "sub": t["current"]["league_name"] if t["current"] else "", "active": bool(t["current"]), "views": out, "vs": vs}
+
+
 # ---------------------------------------------------------------- Bundesliga-Finale
 FIN_ROUNDS = [("viertel", "Viertelfinale"), ("halb", "Halbfinale"), ("bronze", "Bronzefinale"), ("gold", "Finale")]
 
@@ -1628,6 +1698,7 @@ def main():
                                          "h-verein" + ("" if vw["id"] == "all" else vw["id"]))
         bump = rank_chart(league_tables[(current, t["current"]["league"])], hl=t["key"]) if t.get("current") else ""
         render("verein.html", f"verein/{t['key']}.html", t=t, bump=bump)
+        write_compare("verein", t["key"], compare_team(t, current))
     render("vereine.html", "vereine.html", teams=team_list)
     def person_charts(p, hid):
         chart = ""
@@ -1665,6 +1736,7 @@ def main():
             views = sorted(views[1:], key=lambda v: v["tier"] != cur_tier) + views[:1]
         info = roster.get(slugify(" ".join(reversed([x.strip() for x in p["name"].split(",", 1)]))))
         render("schuetze.html", f"schuetze/{p['pk']}.html", p=p, views=views, info=info, cur_tier=cur_tier)
+        write_compare("schuetze", p["pk"], compare_person(p, views, cur_tier, current))
     for thr in (390, 395):
         rows = []
         for p in plist:
@@ -1697,6 +1769,7 @@ def main():
     wmap = world_map({NATION_ISO[k]: (k, len(v)) for k, v in nations if k in NATION_ISO})
     render("schuetzen.html", "schuetzen.html", plist=sorted(plist, key=lambda p: p["name"].lower()), wmap=wmap,
            nations=nations, nat_unknown=len(nat.get("unbekannt", [])), nat_nomap=[k for k, _ in nations if NATION_ISO.get(k) not in WORLD_IDS])
+    render("vergleich.html", "vergleich.html")
     render("rekorde.html", "rekorde.html", recsets=recsets, eternal={e["group"]: e for e in eternal_tables})
     render("wechsel.html", "wechsel.html", moves=sorted(moves, key=lambda mv: mv["season"], reverse=True),
            move_seasons=sorted({mv["season"] for mv in moves}, reverse=True))

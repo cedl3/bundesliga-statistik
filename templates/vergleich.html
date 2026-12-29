@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Vergleich{% endblock %}
+{% block content %}
+<h1>Direkter Vergleich</h1>
+<p class="lede">Zwei Teams oder zwei Schütz*innen gegenüberstellen: links und rechts suchen und auswählen.</p>
+<div id="cmp" data-base="{{ base }}">
+<div class="cmp-pick">
+{% for side, lab in (('a', 'Links'), ('b', 'Rechts')) %}
+<section class="card cmp-side" data-side="{{ side }}">
+<div class="gsearch cmp-s"><input type="search" placeholder="Team oder Name suchen" aria-label="{{ lab }}: Team oder Name suchen" autocomplete="off" data-base="{{ base }}"><ul class="gs-list" hidden></ul></div>
+<div class="cmp-sel" hidden></div>
+</section>
+{% endfor %}
+</div>
+<p class="small muted cmp-hint" aria-live="polite"></p>
+<div class="cmp-out"></div>
+</div>
+<noscript><p class="note">Für den Vergleich muss JavaScript aktiviert sein.</p></noscript>
+<p class="muted small">Alle Werte ohne Bundesliga-Finale, dort liegen nur einzelne Jahre vor.</p>
+{% endblock %}
