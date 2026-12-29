@@ -133,6 +133,8 @@ const I18N = [
   ['Die Daten konnten nicht geladen werden. Bitte Seite neu laden.', 'The data could not be loaded. Please reload the page.'],
   ['Die beiden Teams sind in dieser Auswahl noch nicht aufeinandergetroffen.', 'The two teams have not met in this selection.'],
   ['Die beiden sind in dieser Auswahl noch nicht gegeneinander angetreten.', 'The two have not competed against each other in this selection.'],
+  ['Gegen diese Schütz*innen gab es die meisten Duelle.', 'Most duels were against these shooters.'], ['Gegen diese Teams gab es die meisten Begegnungen.', 'Most matches were against these teams.'],
+  ['Zum Vergleichen antippen.', 'Tap to compare.'], ['Häufigste Gegner*innen', 'Most frequent opponents'], ['Häufigste Gegner', 'Most frequent opponents'],
   ['Der bessere Wert ist hervorgehoben.', 'The better value is highlighted.'], ['Statistik im Vergleich', 'Statistics compared'],
   ['Beste Platzierung 1. BL', 'Best placing 1st BL'],  ['Herkunft', 'Origin'], ['Alle Länder mit Namen', 'All countries with names'], ['Land antippen für die Anzahl.', 'Tap a country for the count.'], ['Ohne Angabe', 'Not specified'], ['Auf der Karte zu klein', 'Too small for the map'], ['Länder', 'countries'], ['Land', 'Country'],
   ['Teamtreue', 'Club loyalty'], ['Meiste Saisons für denselben Verein.', 'Most seasons for the same club.'], ['am Stück', 'in a row'], ['Konstanz', 'Consistency'], ['Geringste Streuung der Einzelergebnisse (Standardabweichung in Ringen)', 'Lowest spread of individual results (standard deviation in rings)'], ['heute', 'today'],
@@ -557,6 +559,15 @@ document.querySelectorAll('#cmp').forEach(root => {
       + `<section class="card"><h2>${title}</h2>${chart(seasons, A, B, x, y, team ? 1 : 2)}<details class="sub"><summary>Als Tabelle</summary>${seasonTable(kind, seasons, x, y, head)}</details></section>`;
   };
 
+  // Nur eine Seite gewählt: häufigste Gegner*innen als Vorschläge, Antippen wählt sie für die andere Seite
+  const suggest = (ref, d) => {
+    const kind = kindOf(ref), team = kind === 'verein';
+    if (!d.top.length) return '';
+    return `<section class="card cmp-top"><h2>${team ? 'Häufigste Gegner' : 'Häufigste Gegner*innen'}</h2><p class="small muted">${team ? 'Gegen diese Teams gab es die meisten Begegnungen.' : 'Gegen diese Schütz*innen gab es die meisten Duelle.'} Zum Vergleichen antippen.</p>`
+      + `<table class="data"><thead><tr><th>Name</th><th class="num">${team ? 'Begegnungen' : 'Duelle'}</th><th class="num">Bilanz</th></tr></thead><tbody>`
+      + d.top.map(([k, name, n, w]) => `<tr data-ref="${kind}/${k}"><td><button type="button" class="team">${esc(name)}</button></td><td class="num">${n}</td><td class="num">${w}:${n - w}</td></tr>`).join('') + '</tbody></table></section>';
+  };
+
   const update = async () => {
     const my = ++run;
     history.replaceState(null, '', pick.a || pick.b ? `#${kindOf(pick.a || pick.b)}/${pick.a ? pick.a.split('/')[1] : ''}/${pick.b ? pick.b.split('/')[1] : ''}` : location.pathname + location.search);
@@ -574,7 +585,7 @@ document.querySelectorAll('#cmp').forEach(root => {
     });
     const one = pick.a || pick.b;
     hint.textContent = one && !(pick.a && pick.b) ? (kindOf(one) === 'verein' ? 'Jetzt auf der anderen Seite ein Team auswählen.' : 'Jetzt auf der anderen Seite eine*n Schütz*in auswählen.') : '';
-    if (D[0] && D[1]) renderResult(D[0], D[1]); else out.innerHTML = '';
+    if (D[0] && D[1]) renderResult(D[0], D[1]); else out.innerHTML = one ? suggest(one, D[0] || D[1]) : '';
     if (LANG === 'en') applyLang('en');
   };
 
@@ -589,7 +600,8 @@ document.querySelectorAll('#cmp').forEach(root => {
       filter: it => { const o = pick[other(s)]; return !o || (kindOf(refOf(it)) === kindOf(o) && refOf(it) !== o); },
       pick: it => {
         pick[s] = refOf(it); view = 'all';
-        update().then(() => { if (!pick[other(s)]) sides[other(s)].querySelector('input').focus(); });
+        // Auf Touchgeräten nicht fokussieren, sonst verdeckt die Tastatur die Vorschläge
+        update().then(() => { if (!pick[other(s)] && matchMedia('(hover: hover)').matches) sides[other(s)].querySelector('input').focus(); });
       },
     });
     sides[s].addEventListener('click', e => {
@@ -597,6 +609,10 @@ document.querySelectorAll('#cmp').forEach(root => {
       pick[s] = null; view = 'all';
       update().then(() => sides[s].querySelector('input').focus());
     });
+  });
+  out.addEventListener('click', e => {
+    const tr = e.target.closest('.cmp-top tr[data-ref]'); if (!tr) return;
+    pick[pick.a ? 'b' : 'a'] = tr.dataset.ref; view = 'all'; update().then(() => window.scrollTo(0, 0));
   });
   out.addEventListener('click', e => { const b = e.target.closest('.cmp-view button'); if (b) { view = b.dataset.id; update(); } });
   window.addEventListener('hashchange', fromHash);
