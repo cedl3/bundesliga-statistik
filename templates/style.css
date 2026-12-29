@@ -178,3 +178,6 @@ table.cmpt .bt{display:inline-block;font-weight:700;padding:1px 10px;border-radi
 table.cmpt td:last-child .bt{background:color-mix(in srgb,var(--c-sued) 22%,transparent)}
 #cmp .legend{flex-wrap:wrap}
 @media (max-width:640px){.cmp-pick{gap:0 8px}.cmp-sel b{font-size:16px}.cmp-side .gs-list{width:calc(100vw - 48px)}.cmp-side[data-side="b"] .gs-list{left:auto;right:0}.gsearch.cmp-s input{padding:9px 8px}}
+.cmp-top tr[data-ref]{cursor:pointer}.cmp-top tr[data-ref]:hover{background:color-mix(in srgb,var(--text) 5%,transparent)}
+.cmp-top button{font:inherit;font-weight:600;color:inherit;background:none;border:0;padding:4px 0;text-align:left;cursor:pointer}
+.cmp-top table.data td{vertical-align:middle}

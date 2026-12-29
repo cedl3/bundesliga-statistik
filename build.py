@@ -1143,7 +1143,14 @@ def _r(x, nd=2):
     return None if x is None else round(x, nd)
 
 
-def compare_person(p, views, cur_tier, current):
+def _top(vs, own, name, won):
+    """Vorschläge: häufigste Gegner, bei Gleichstand das jüngste Duell zuerst. vs-Listen sind neueste zuerst."""
+    rows = sorted(((k, rl) for k, rl in vs.items() if k != own), key=lambda x: (x[1][0]["s"], x[1][0]["d"]), reverse=True)
+    rows.sort(key=lambda x: -len(x[1]))
+    return [[k, name(k), len(rl), sum(1 for r in rl if won(r))] for k, rl in rows[:10]]
+
+
+def compare_person(p, views, cur_tier, current, persons):
     """views: Ansichten aus dem Profil (id, tier, v). Ein-Liga-Profile bekommen die Liga-Ansicht als Verweis auf „all“."""
     def view(v, tier):
         by = defaultdict(list)
@@ -1163,10 +1170,11 @@ def compare_person(p, views, cur_tier, current):
             vs[r["opk"]].append({"s": r["season"], "l": r["league"], "ln": _lshort(r), "t": r["tier"], "d": r["day"], "dt": r["date"],
                                  "x": r["anchor"], "a": r["total"], "b": r["opp_total"], "sa": r["shootoff"], "sb": r["opp_shootoff"],
                                  "w": bool(r["win"]), "ta": r["team"], "tb": r["opp_team"]})
-    return {"name": p["name"], "sub": p["last_team"], "active": p["last"] == current, "views": out, "vs": vs}
+    return {"name": p["name"], "sub": p["last_team"], "active": p["last"] == current, "views": out, "vs": vs,
+            "top": _top(vs, p["pk"], lambda k: persons[k]["name"], lambda r: r["w"])}
 
 
-def compare_team(t, current):
+def compare_team(t, current, team_names):
     def view(v, tier):
         ms = [m for m in v["matches"] if m["played"]]
         seasons = {}
@@ -1192,7 +1200,8 @@ def compare_team(t, current):
             vs[m["ak"] if m["hk"] == t["key"] else m["hk"]].append(
                 {"s": m["season"], "l": m["league"], "ln": _lshort(m), "t": m["tier"], "d": m["day"], "dt": m["date"], "x": m["anchor"],
                  "a": sd["total"], "b": sd["opp_total"], "pa": sd["points"] or 0, "pb": sd["opp_points"] or 0})
-    return {"name": t["name"], "sub": t["current"]["league_name"] if t["current"] else "", "active": bool(t["current"]), "views": out, "vs": vs}
+    return {"name": t["name"], "sub": t["current"]["league_name"] if t["current"] else "", "active": bool(t["current"]), "views": out, "vs": vs,
+            "top": _top(vs, t["key"], lambda k: team_names[k], lambda r: r["pa"] > r["pb"])}
 
 
 # ---------------------------------------------------------------- Bundesliga-Finale
@@ -1698,7 +1707,7 @@ def main():
                                          "h-verein" + ("" if vw["id"] == "all" else vw["id"]))
         bump = rank_chart(league_tables[(current, t["current"]["league"])], hl=t["key"]) if t.get("current") else ""
         render("verein.html", f"verein/{t['key']}.html", t=t, bump=bump)
-        write_compare("verein", t["key"], compare_team(t, current))
+        write_compare("verein", t["key"], compare_team(t, current, team_names))
     render("vereine.html", "vereine.html", teams=team_list)
     def person_charts(p, hid):
         chart = ""
@@ -1736,7 +1745,7 @@ def main():
             views = sorted(views[1:], key=lambda v: v["tier"] != cur_tier) + views[:1]
         info = roster.get(slugify(" ".join(reversed([x.strip() for x in p["name"].split(",", 1)]))))
         render("schuetze.html", f"schuetze/{p['pk']}.html", p=p, views=views, info=info, cur_tier=cur_tier)
-        write_compare("schuetze", p["pk"], compare_person(p, views, cur_tier, current))
+        write_compare("schuetze", p["pk"], compare_person(p, views, cur_tier, current, persons))
     for thr in (390, 395):
         rows = []
         for p in plist:
