@@ -24,7 +24,7 @@
 <summary>
   <span class="muted small">{{ m.time or '' }}</span>
   <span class="team home">{{ m.home }}</span>
-  <span class="vs">gegen</span>
+  <span class="vs">:</span>
   <span class="team away">{{ m.away }}</span>
 </summary>
 <div class="pv">
@@ -65,9 +65,9 @@
   <details class="sub"><summary>Direkte Duelle zwischen den aktuellen Schütz*innen ({{ it.pairs|length }} Paarungen)</summary>
   <p class="small muted">Alle Einzelduelle zwischen Schütz*innen beider Kader seit 2010/11, auch für frühere Vereine.</p>
   {% for p in it.pairs %}
-  <details class="sh"><summary><span>{{ persons[p.a].name }} <span class="muted">gegen</span> {{ persons[p.b].name }}</span><span class="small muted">{{ p.n }} Duell{{ "e" if p.n != 1 }}</span><span class="small strong">{{ p.w }}:{{ p.n - p.w }}</span></summary>
+  <details class="sh"><summary><span>{{ persons[p.a].name }} <span class="muted">:</span> {{ persons[p.b].name }}</span><span class="small muted">{{ p.n }} Duell{{ "e" if p.n != 1 }}</span><span class="small strong">{{ p.w }}:{{ p.n - p.w }}</span></summary>
   <div class="shbody"><table class="data small"><tbody>
-  {% for r in p.recs %}<tr><td>{{ M.L(r.season, r.league, r.season) }} · {{ r.day }}. WK</td><td class="num strong">{{ r.total }}{% if r.shootoff is not none %}<sup>{{ r.shootoff }}</sup>{% endif %}</td><td class="num"><span class="res {{ 'w' if r.win else 'l' }}">{{ 'S' if r.win else 'N' }}</span></td><td class="num">{{ r.opp_total }}{% if r.opp_shootoff is not none %}<sup>{{ r.opp_shootoff }}</sup>{% endif %}</td><td class="muted">{{ r.team }} gg. {{ r.opp_team }}</td></tr>{% endfor %}
+  {% for r in p.recs %}<tr><td>{{ M.L(r.season, r.league, r.season) }} · {{ r.day }}. WK</td><td class="num strong">{{ r.total }}{% if r.shootoff is not none %}<sup>{{ r.shootoff }}</sup>{% endif %}</td><td class="num"><span class="res {{ 'w' if r.win else 'l' }}">{{ 'S' if r.win else 'N' }}</span></td><td class="num">{{ r.opp_total }}{% if r.opp_shootoff is not none %}<sup>{{ r.opp_shootoff }}</sup>{% endif %}</td><td class="muted">{{ r.team }} : {{ r.opp_team }}</td></tr>{% endfor %}
   </tbody></table></div></details>
   {% endfor %}
   </details>

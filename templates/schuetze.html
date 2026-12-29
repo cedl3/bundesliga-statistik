@@ -42,7 +42,7 @@
 </tbody></table></section>
 <section class="card"><h2>Alle Ergebnisse</h2>
 <table class="data"><thead><tr><th>Saison</th><th>WK</th><th>Verein</th><th class="num">Pos.</th><th class="num"></th><th class="num"></th><th class="num"></th><th>Gegner*in</th></tr></thead><tbody>
-{% for r in p.duels|reverse %}<tr><td class="small">{{ M.L(r.season, r.league, r.season) }}</td><td class="small muted">{{ r.day }}.{% if r.date %} <span class="hide-s">{{ r.date|date }}</span>{% endif %}</td><td class="small">{{ M.T(r.tk, r.team) }} <span class="muted">gg.</span> {{ M.T(r.otk, r.opp_team) }}</td>
+{% for r in p.duels|reverse %}<tr><td class="small">{{ M.L(r.season, r.league, r.season) }}</td><td class="small muted">{{ r.day }}.{% if r.date %} <span class="hide-s">{{ r.date|date }}</span>{% endif %}</td><td class="small">{{ M.T(r.tk, r.team) }} <span class="muted">:</span> {{ M.T(r.otk, r.opp_team) }}</td>
 <td class="num muted">{{ r.pos }}</td><td class="num strong">{{ M.R(r, r.total) }}{% if r.shootoff is not none %}<sup>{{ r.shootoff }}</sup>{% endif %}</td>
 <td class="num"><span class="res {{ 'w' if r.win else 'l' }}">{{ 'S' if r.win else 'N' }}</span></td>
 <td class="num">{{ r.opp_total }}{% if r.opp_shootoff is not none %}<sup>{{ r.opp_shootoff }}</sup>{% endif %}</td><td class="small">{% if r.opk %}{{ M.P(r.opk) }}{% endif %}</td></tr>{% endfor %}
