@@ -1,6 +1,6 @@
 {
  "season": "2026-27",
- "scraped_at": "2026-12-16T13:39:39+00:00",
+ "scraped_at": "2026-12-30T12:39:51+00:00",
  "source": "https://bundesliga.dsb.de/luftpistole",
  "leagues": {
   "1-bl-nord": {
@@ -19478,6 +19478,15 @@
        "display": "Daniela Röthlisberger",
        "jahrgang": 1998,
        "nation": "Schweiz",
+       "team": "ESV Weil am Rhein II",
+       "verein": "ESV Weil am Rhein 1926 e.V.",
+       "liga": "Luftpistole 2. Bundesliga Südwest"
+      },
+      {
+       "person_id": "351B5297-C979-4360-ABA5-D0CB195D157B",
+       "display": "Nathalie Schelken",
+       "jahrgang": 1979,
+       "nation": "Deutschland",
        "team": "ESV Weil am Rhein II",
        "verein": "ESV Weil am Rhein 1926 e.V.",
        "liga": "Luftpistole 2. Bundesliga Südwest"
@@ -39016,6 +39025,15 @@
        "display": "Daniela Röthlisberger",
        "jahrgang": 1998,
        "nation": "Schweiz",
+       "team": "ESV Weil am Rhein II",
+       "verein": "ESV Weil am Rhein 1926 e.V.",
+       "liga": "Luftpistole 2. Bundesliga Südwest"
+      },
+      {
+       "person_id": "351B5297-C979-4360-ABA5-D0CB195D157B",
+       "display": "Nathalie Schelken",
+       "jahrgang": 1979,
+       "nation": "Deutschland",
        "team": "ESV Weil am Rhein II",
        "verein": "ESV Weil am Rhein 1926 e.V.",
        "liga": "Luftpistole 2. Bundesliga Südwest"
